@@ -1,13 +1,13 @@
-# Maths en jeu, du CP au CM1
+# Maths en jeu, du CP au CM2
 
-> Jeux de mathématiques pour le CP et le CM1 (programme de l'école primaire) : compter, nombres jusqu'à 100 à l'oral, dizaines et unités, compléments à 10, petits problèmes, formes, doubles et moitiés, monnaie, heure ; fractions, fractions décimales, nombres décimaux, droite graduée, grands nombres, calcul mental × 10 × 100, division avec reste, mesures, durées, périmètre et aire. Sans inscription ni publicité, sur téléphone, tablette ou ordinateur. 3 parties gratuites ; version complète 4,99 € à vie ; Pass tous les jeux 14,99 €. Édité par WG Conseil (France).
+> Jeux de mathématiques du CP au CM2 (programme de l'école primaire) : au CP, compter, nombres jusqu'à 100 à l'oral, dizaines et unités, compléments à 10, petits problèmes, formes, doubles et moitiés, monnaie, heure ; au CE1, nombres jusqu'à 1 000, centaines, suites, partages, rendu de monnaie, heure et quarts, longueurs, solides ; au CM1, fractions, fractions décimales, nombres décimaux, droite graduée, grands nombres, × 10 × 100, division avec reste, mesures, durées, périmètre et aire ; au CM2, fraction d'une quantité, proportionnalité, pourcentages, arrondis, très grands nombres, angles, aires, durées et siècles. Sans inscription ni publicité, sur téléphone, tablette ou ordinateur. 3 parties gratuites ; version complète 4,99 € à vie ; Pass tous les jeux 14,99 €. Édité par WG Conseil (France).
 
 ## Pages
-- [Maths en jeu, du CP au CM1](https://maths.wagramconseil.fr/): les jeux du CP (https://maths.wagramconseil.fr/#cp) et du CM1 (https://maths.wagramconseil.fr/#cm1).
+- [Maths en jeu, du CP au CM2](https://maths.wagramconseil.fr/): les jeux du CP (https://maths.wagramconseil.fr/#cp), du CE1 (#ce1), du CM1 (#cm1) et du CM2 (#cm2).
 - [Mentions légales, conditions de vente et confidentialité](https://maths.wagramconseil.fr/legal.html)
 
 ## Du même éditeur
-- [Français en jeu](https://francais.wagramconseil.fr/): Lire au CP, conjugaison et grammaire au CM1.
+- [Français en jeu](https://francais.wagramconseil.fr/): Lire, conjuguer, accorder, du CP au CM2.
 - [Anglais en jeu](https://anglais.wagramconseil.fr/): Écouter et apprendre les premiers mots.
 - [Sciences en jeu](https://sciences.wagramconseil.fr/): Le vivant, l'eau, le ciel, l'électricité.
 - [Ma dictée](https://dictee.wagramconseil.fr/): Des dictées lues à voix haute, du CP au CM2.

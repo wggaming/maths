@@ -1,0 +1,108 @@
+/* « Aller plus loin » : la règle ou l'astuce derrière chaque jeu, repliée sous le jeu (ouverte seulement si on la touche). */
+window.PLUS = {
+  /* ---------- CP ---------- */
+  'compter': `<p>Pour bien compter, on touche chaque objet <b>une seule fois</b> et on dit un nombre à chaque fois. Le dernier nombre dit, c'est combien il y en a.</p>
+<p>Astuce : regroupe par 2 ou par 5 (comme les doigts de la main), c'est plus rapide et on se trompe moins.</p>`,
+  'entendre': `<p>Les nombres de 11 à 16 ont un nom à apprendre par cœur : onze, douze, treize, quatorze, quinze, seize.</p>
+<ul><li>Après, on dit les dizaines puis les unités : <b>dix-sept</b> = 10 + 7, <b>vingt-trois</b> = 20 + 3.</li>
+<li>Attention aux nombres « bizarres » : <b>soixante-dix</b> = 60 + 10 (70), <b>quatre-vingts</b> = 4 × 20 (80), <b>quatre-vingt-dix</b> = 80 + 10 (90).</li></ul>`,
+  'dizaines': `<p>Une <b>dizaine</b>, c'est un paquet de 10. Dans 34, le <b>3</b> compte les dizaines (3 paquets de 10 = 30) et le <b>4</b> les unités (4 cubes tout seuls).</p>
+<p>Le chiffre de gauche vaut toujours plus : 43 n'est pas 34 !</p>`,
+  'complements': `<p>Les « amis de 10 » sont à connaître par cœur : <b>1+9, 2+8, 3+7, 4+6, 5+5</b>.</p>
+<p>Ils servent tout le temps : pour calculer 8 + 5, on fait 8 + 2 = 10, puis 10 + 3 = 13.</p>`,
+  'problemes': `<p>Pour résoudre un problème, on se demande : <b>est-ce que ça augmente ou est-ce que ça diminue ?</b></p>
+<ul><li>On ajoute, on gagne, on reçoit, « en tout » : c'est une <b>addition</b>.</li>
+<li>On perd, on mange, on donne, « il reste » : c'est une <b>soustraction</b>.</li></ul>
+<p>Un petit dessin aide beaucoup : des ronds pour les objets, on barre ceux qui partent.</p>`,
+  'formes': `<ul><li>Le <b>carré</b> a 4 côtés de la même longueur et 4 coins droits.</li>
+<li>Le <b>rectangle</b> a 4 coins droits, avec 2 grands côtés et 2 petits.</li>
+<li>Le <b>triangle</b> a 3 côtés et 3 coins.</li>
+<li>Le <b>rond</b> (le cercle) n'a ni côté ni coin.</li></ul>
+<p>Une forme tournée reste la même forme : un carré penché est toujours un carré.</p>`,
+  'pluspetit': `<p>Pour comparer deux nombres, on regarde d'abord les <b>dizaines</b> : 52 est plus grand que 48, car 5 dizaines, c'est plus que 4 dizaines.</p>
+<p>Si les dizaines sont pareilles, on regarde les unités : 36 est plus grand que 34.</p>
+<p>Les signes : <b>&lt;</b> veut dire « plus petit que », <b>&gt;</b> « plus grand que ». La pointe montre toujours le plus petit.</p>`,
+  'doubles': `<p>Le <b>double</b>, c'est le nombre ajouté à lui-même : le double de 6, c'est 6 + 6 = 12.</p>
+<p>La <b>moitié</b>, c'est partager en 2 parts égales : la moitié de 12, c'est 6. Le double et la moitié se défont l'un l'autre.</p>
+<p>À savoir par cœur : 1+1, 2+2, 3+3… jusqu'à 10+10 = 20.</p>`,
+  'monnaie': `<p>En euros, il y a des <b>pièces</b> (1 €, 2 €, et les centimes) et des <b>billets</b> (5 €, 10 €, 20 €, 50 €…).</p>
+<p>Pour payer une somme, on commence par la plus grosse pièce ou le plus gros billet possible : 17 € = 10 € + 5 € + 2 €.</p>`,
+  'heure-cp': `<p>Sur une horloge, la <b>petite aiguille</b> montre les heures et la <b>grande aiguille</b> les minutes.</p>
+<ul><li>Grande aiguille sur le 12 : heure pile (3 heures).</li>
+<li>Grande aiguille sur le 6 : et demie (3 heures et demie, 3 h 30). La petite aiguille est alors entre deux nombres.</li></ul>`,
+  /* ---------- CM1 ---------- */
+  'fractions': `<p>Dans une fraction, le nombre du bas (le <b>dénominateur</b>) dit en combien de parts égales on a coupé. Le nombre du haut (le <b>numérateur</b>) dit combien de parts on prend.</p>
+<p>3/4 d'une pizza : on la coupe en 4 parts égales et on en prend 3. Si le haut et le bas sont égaux (4/4), c'est l'unité entière.</p>`,
+  'decimaux': `<p>Dans un nombre décimal, la <b>virgule</b> sépare la partie entière de la partie décimale.</p>
+<ul><li>1er chiffre après la virgule : les <b>dixièmes</b> (0,1 = 1/10).</li>
+<li>2e chiffre : les <b>centièmes</b> (0,01 = 1/100).</li></ul>
+<p>3,45 = 3 unités, 4 dixièmes et 5 centièmes.</p>`,
+  'frac-dec': `<p>Une fraction décimale a 10, 100 ou 1 000 en bas. On l'écrit facilement avec une virgule :</p>
+<ul><li>7/10 = 0,7 (un chiffre après la virgule, comme un zéro dans 10)</li>
+<li>37/100 = 0,37 (deux chiffres, comme deux zéros dans 100)</li>
+<li>5/100 = 0,05 (on n'oublie pas le zéro des dixièmes)</li></ul>`,
+  'comparer-dec': `<p>Pour comparer deux décimaux, on compare d'abord la partie entière, puis les dixièmes, puis les centièmes, chiffre par chiffre.</p>
+<p>Piège : 2,5 est plus grand que 2,45, car 5 dixièmes, c'est plus que 4 dixièmes. Astuce : ajoute un zéro pour avoir autant de chiffres, 2,50 et 2,45.</p>`,
+  'droite': `<p>Sur une droite graduée, cherche d'abord <b>combien vaut un petit trait</b> : regarde deux nombres écrits et compte les intervalles entre eux.</p>
+<p>Exemple : de 0 à 1 il y a 10 intervalles, donc chaque trait vaut 0,1. La flèche 3 traits après 2 montre 2,3.</p>`,
+  'grands': `<p>Pour lire un grand nombre, on fait des <b>classes de 3 chiffres</b> en partant de la droite : unités, milliers, millions.</p>
+<p>2 405 300 se lit « deux millions quatre cent cinq mille trois cents ». Les zéros gardent la place d'un chiffre absent.</p>
+<p>« Mille » ne prend jamais de s. « Cent » et « vingt » prennent un s seulement quand ils sont multipliés et à la fin du nombre : deux cents, mais deux cent trois.</p>`,
+  'fois10': `<p>Multiplier par 10, c'est rendre chaque chiffre <b>10 fois plus grand</b> : chaque chiffre avance d'un rang vers la gauche. 3,7 × 10 = 37.</p>
+<ul><li>× 100 : deux rangs. 0,25 × 100 = 25.</li>
+<li>÷ 10 : un rang vers la droite. 48 ÷ 10 = 4,8.</li></ul>
+<p>« Ajouter un zéro » ne marche que pour les nombres entiers : 3,7 × 10 ne fait pas 3,70 !</p>`,
+  'division': `<p>Diviser 47 par 5, c'est chercher combien de fois 5 entre dans 47. On cherche dans la table de 5 le plus grand résultat qui ne dépasse pas 47 : 5 × 9 = 45.</p>
+<p>Le <b>quotient</b> est 9 et le <b>reste</b> est 47 − 45 = 2. Le reste est toujours plus petit que le diviseur.</p>
+<p>Vérification : 5 × 9 + 2 = 47.</p>`,
+  'mesures': `<p>Les mesures suivent le même tableau de 10 en 10 :</p>
+<ul><li>Longueur : 1 km = 1 000 m, 1 m = 100 cm, 1 cm = 10 mm.</li>
+<li>Masse : 1 kg = 1 000 g.</li>
+<li>Contenance : 1 L = 100 cL = 1 000 mL.</li></ul>
+<p>« Kilo » veut toujours dire mille, « centi » un centième, « milli » un millième.</p>`,
+  'durees': `<p>Une heure fait <b>60 minutes</b>, pas 100 ! Pour ajouter une durée, on ajoute les minutes, et dès qu'on arrive à 60, on passe à l'heure suivante.</p>
+<p>Exemple : 9 h 45 + 30 min = 9 h 75 min = 10 h 15. Astuce : passe par l'heure ronde (9 h 45 + 15 min = 10 h, + 15 min = 10 h 15).</p>`,
+  'perimetre': `<p>Le <b>périmètre</b>, c'est la longueur du tour de la figure : on additionne tous les côtés. Rectangle : (longueur + largeur) × 2.</p>
+<p>L'<b>aire</b>, c'est la surface à l'intérieur : on compte les carreaux. Rectangle : longueur × largeur.</p>
+<p>Un périmètre se mesure en cm ou en m, une aire en carreaux ou en cm².</p>`
+};
+Object.assign(window.PLUS, {
+  /* ---------- CE1 ---------- */
+  'nombres-1000': `<p>Au-delà de 100, on dit d'abord les <b>centaines</b> : 347 = « trois cent quarante-sept ».</p>
+<p>« Cent » prend un s quand il est multiplié et termine le nombre : deux cent<b>s</b>, mais deux cent trois. Et on dit « cent », jamais « un cent ».</p>`,
+  'centaines': `<p>Dans un nombre à 3 chiffres, chaque chiffre a une valeur selon sa place : <b>centaines</b>, <b>dizaines</b>, <b>unités</b>.</p>
+<p>458 = 4 centaines (400) + 5 dizaines (50) + 8 unités. Une centaine, c'est 10 dizaines, ou 100 unités.</p>`,
+  'suites': `<p>Pour trouver la règle d'une suite, calcule l'<b>écart</b> entre deux nombres qui se suivent. Si l'écart est toujours le même, tu as trouvé le « pas ».</p>
+<p>De 5 en 5, les nombres finissent par 0 ou 5. De 10 en 10, seul le chiffre des dizaines change.</p>`,
+  'partages': `<p>Partager en parts égales, c'est distribuer un par un, à tour de rôle, jusqu'à ce qu'il n'en reste plus.</p>
+<p>On peut vérifier avec une addition : si 3 enfants ont chacun 4 bonbons, 4 + 4 + 4 = 12. Au CE2, on écrira ce partage avec une division : 12 ÷ 3 = 4.</p>`,
+  'monnaie-ce1': `<p>Pour rendre la monnaie, on part du prix et on <b>avance</b> jusqu'à la somme donnée : prix 13 €, billet de 20 € → 13 + 7 = 20, on rend 7 €.</p>
+<p>Les billets : 5, 10, 20, 50, 100 €. Les pièces : 1 et 2 €, et 1, 2, 5, 10, 20, 50 centimes. 100 centimes = 1 euro.</p>`,
+  'heure-ce1': `<p>La grande aiguille fait le tour en 60 minutes. Entre deux chiffres, il y a <b>5 minutes</b> : sur le 3, c'est 15 min, sur le 9, 45 min.</p>
+<ul><li>15 min : « et quart » · 30 min : « et demie » · 45 min : « moins le quart » de l'heure suivante.</li>
+<li>8 h 45, c'est donc aussi 9 h moins le quart.</li></ul>`,
+  'longueurs': `<p>1 m = 100 cm et 1 km = 1 000 m.</p>
+<p>Pour te faire une idée : 1 cm, c'est la largeur d'un ongle ; 1 m, un grand pas d'adulte ; 1 km, environ 15 minutes de marche.</p>`,
+  'solides': `<p>Un <b>solide</b> est un objet en 3 dimensions. On le décrit par ses <b>faces</b> (les surfaces plates), ses <b>arêtes</b> (les bords) et ses <b>sommets</b> (les coins).</p>
+<p>Le cube et le pavé ont 6 faces, 12 arêtes et 8 sommets. La boule, le cylindre et le cône ont des surfaces courbes : ils peuvent rouler.</p>`,
+  /* ---------- CM2 ---------- */
+  'fraction-de': `<p>Pour calculer une fraction d'une quantité, on <b>divise par le dénominateur</b>, puis on <b>multiplie par le numérateur</b>.</p>
+<p>3/4 de 20 : 20 ÷ 4 = 5 (un quart), puis 5 × 3 = 15.</p>`,
+  'proportion': `<p>Deux grandeurs sont <b>proportionnelles</b> quand on passe de l'une à l'autre en multipliant toujours par le même nombre.</p>
+<p>Si 3 cahiers coûtent 6 €, 6 cahiers (2 fois plus) coûtent 2 fois plus : 12 €. On peut aussi passer par l'unité : 1 cahier coûte 2 €.</p>`,
+  'pourcentages': `<p>« Pour cent » veut dire « sur 100 ». 30 % d'une classe, c'est 30 élèves sur 100.</p>
+<ul><li>50 % = la moitié · 25 % = le quart · 75 % = les trois quarts</li>
+<li>10 % = diviser par 10 · 20 % = 2 fois 10 %</li></ul>
+<p>Pendant les soldes, « − 20 % » sur 50 €, c'est 10 € de moins.</p>`,
+  'arrondir': `<p>Arrondir à l'unité, c'est chercher le nombre entier le plus <b>proche</b>. On regarde seulement le chiffre des dixièmes :</p>
+<ul><li>0, 1, 2, 3 ou 4 : on garde l'unité (7,38 → 7).</li>
+<li>5, 6, 7, 8 ou 9 : on passe à l'unité suivante (7,62 → 8).</li></ul>`,
+  'tres-grands': `<p>Les classes, de droite à gauche : unités, <b>mille</b>, <b>millions</b>, <b>milliards</b>. Chaque classe a 3 chiffres : centaines, dizaines, unités.</p>
+<p>« Million » et « milliard » sont des noms : ils prennent un s (trois millions), contrairement à « mille » qui ne change jamais.</p>`,
+  'angles': `<p>Un angle droit se vérifie avec l'<b>équerre</b> : il mesure 90°. Un angle <b>aigu</b> est plus petit qu'un droit, un angle <b>obtus</b> est plus grand (mais moins qu'un demi-tour, 180°).</p>
+<p>Astuce : le coin d'une feuille de papier est un angle droit. Pose-le sur l'angle pour comparer.</p>`,
+  'aires': `<ul><li>Rectangle : <b>longueur × largeur</b>.</li><li>Carré : <b>côté × côté</b>.</li><li>Triangle rectangle : la moitié du rectangle, donc <b>(côté × côté) ÷ 2</b>.</li></ul>
+<p>L'aire se mesure en cm² : le nombre de carrés de 1 cm de côté qu'on peut poser dedans. Ne la confonds pas avec le périmètre, qui mesure le tour en cm.</p>`,
+  'conversions-temps': `<p>Le temps ne se compte pas de 10 en 10 : 1 min = <b>60 s</b>, 1 h = <b>60 min</b>, 1 jour = 24 h.</p>
+<p>Un <b>siècle</b> dure 100 ans. Le XXIe siècle (21e) va de 2001 à 2100. Pour trouver le siècle d'une année, on prend ses centaines et on ajoute 1 : 1789 → 17 + 1 = XVIIIe siècle (sauf pour les années rondes : 1900 est encore au XIXe).</p>`
+});

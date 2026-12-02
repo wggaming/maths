@@ -1,4 +1,4 @@
-/* Maths en jeu : les ateliers du CP et du CM1 (programme de l'école primaire).
+/* Maths en jeu : les ateliers du CP, du CE1, du CM1 et du CM2 (programme de l'école primaire).
    Chaque atelier fabrique ses questions au hasard (gen). 3 parties gratuites par appareil (moteur.js).
    Les dessins (dizaines, fractions, horloge, pièces, droite graduée) sont en SVG, faits ici. */
 (function () {
@@ -62,6 +62,15 @@
     if (!grille) c += '<text x="' + (60 + w / 2) + '" y="' + (h + 34) + '" text-anchor="middle">' + L + ' cm</text><text x="52" y="' + (17 + h / 2) + '" text-anchor="end">' + l + ' cm</text>';
     return svg(Math.max((grille ? 30 : 60) + w + 10, 120), h + (grille ? 20 : 44), c);
   }
+
+  function angle(deg) {
+    var ox = deg > 90 ? 130 : 20, r = 110, a = -deg * Math.PI / 180, x = ox + r * Math.cos(a), y = 130 + r * Math.sin(a), c = '';
+    c += '<line x1="' + ox + '" y1="130" x2="' + (ox + 120) + '" y2="130" class="t" stroke-width="4"/><line x1="' + ox + '" y1="130" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" class="t" stroke-width="4"/>';
+    if (deg === 90) c += '<path d="M' + ox + ' 112 h18 v18" fill="none" stroke="#ef476f" stroke-width="3"/>';
+    else c += '<path d="M' + (ox + 30) + ' 130 A30 30 0 0 0 ' + (ox + 30 * Math.cos(a)).toFixed(1) + ' ' + (130 + 30 * Math.sin(a)).toFixed(1) + '" fill="none" stroke="#ef476f" stroke-width="3"/>';
+    return svg(ox + 130, 140, c);
+  }
+  var SOLIDES = [['le cube', '🎲', 'J\'ai 6 faces carrées, toutes pareilles.'], ['le pavé', '📦', 'J\'ai 6 faces rectangulaires, comme une boîte à chaussures.'], ['la boule', '⚽', 'Je suis toute ronde : je n\'ai ni face plate, ni arête.'], ['le cylindre', '🥫', 'J\'ai 2 faces plates en forme de disque et je peux rouler.'], ['le cône', '🍦', 'J\'ai une face plate en disque et une pointe.'], ['la pyramide', '🔺', 'Ma base est un polygone et mes autres faces sont des triangles qui se rejoignent en un sommet.']];
   var OBJ = [['🍎', 'pommes'], ['⭐', 'étoiles'], ['🐟', 'poissons'], ['🚗', 'voitures'], ['🎈', 'ballons'], ['🐞', 'coccinelles'], ['🍓', 'fraises'], ['🦆', 'canards']];
   function grille(e, n) { var s = ''; for (var i = 0; i < n; i++) s += (i && i % 5 === 0 ? '<span style="width:100%"></span>' : '') + '<span>' + e + '</span>'; return '<div class="em-grille">' + s + '</div>'; }
   var ch = function (l) { return l.map(function (v) { return { t: nb(v), v: v }; }); };
@@ -103,6 +112,36 @@
     { id: 'heure-cp', niv: 'CP', emoji: '🕒', titre: 'Lire l\'heure', desc: 'Les heures pile et la demie', audio: true,
       gen: function (R) { var h = R.ent(1, 12), m = R.un([0, 0, 30]); var t = function (h, m) { return h + ' h' + (m ? ' ' + m : ''); }; return { cle: 'h' + h + ':' + m, vis: horloge(h, m), q: 'Quelle heure est-il ?', dit: 'Quelle heure est-il ? La petite aiguille montre les heures.', rep: t(h, m), choix: R.qcm(t(h, m), [t(h, m ? 0 : 30), t(h % 12 + 1, m), t(m / 5 || 12, h === 12 ? 0 : h * 5 > 55 ? 0 : h * 5)], 4).map(function (x) { return { t: x, v: x, dit: x.replace(' h', ' heures') }; }), expl: 'La petite aiguille (rouge) montre ' + h + ', la grande (bleue) montre ' + (m ? 'le 6 : et demie.' : 'le 12 : pile.') }; } },
 
+    /* ===================== CE1 ===================== */
+    { id: 'nombres-1000', niv: 'CE1', emoji: '💯', titre: 'Les nombres jusqu\'à 1 000', desc: 'J\'entends un nombre, je le trouve', audio: true,
+      gen: function (R) { var n = R.ent(101, 999); if (R.ent(0, 2) === 0) n = Math.floor(n / 10) * 10 + R.un([0, 1, 7]); var s = String(n), inv = +(s[0] + s[2] + s[1]);
+        return { cle: 'n1k' + n, vis: '<span aria-hidden="true">🔊</span>', q: 'Touche le nombre que tu entends.', dit: R.lettres(n), rep: n, choix: ch(R.qcm(n, [inv !== n ? inv : n + 100, n + 100 < 1000 ? n + 100 : n - 100, n + 10 < 1000 ? n + 10 : n - 10, n - 1], 4)), expl: nb(n) + ' : ' + R.lettres(n) + '.' }; } },
+    { id: 'centaines', niv: 'CE1', emoji: '🧱', titre: 'Centaines, dizaines, unités', desc: 'Que vaut chaque chiffre ?', audio: true,
+      gen: function (R) { var c = R.ent(1, 9), d = R.ent(0, 9), u = R.ent(0, 9), n = c * 100 + d * 10 + u, k = R.ent(0, 2), mot = ['centaines', 'dizaines', 'unités'][k], rep = [c, d, u][k];
+        if (R.ent(0, 1)) return { cle: 'cdu' + n + k, vis: '<b style="font-size:44px">' + n + '</b>', q: 'Quel est le chiffre des <b>' + mot + '</b> ?', rep: rep, choix: ch(R.qcm(rep, [c, d, u, (rep + 1) % 10], 4)), cols: 2, expl: n + ' = ' + c + ' centaines, ' + d + ' dizaines et ' + u + ' unités.' };
+        return { cle: 'cdu2' + n, q: '<b>' + c + ' centaines, ' + d + ' dizaines et ' + u + ' unités</b>, c\'est…', rep: n, choix: ch(R.qcm(n, [u * 100 + d * 10 + c, c * 100 + u * 10 + d, c * 10 + d + u * 100, n + 100 < 1000 ? n + 100 : n - 100], 4)), cols: 2, expl: c + ' × 100 + ' + d + ' × 10 + ' + u + ' = ' + n + '.' }; } },
+    { id: 'suites', niv: 'CE1', emoji: '🪜', titre: 'Les suites de nombres', desc: 'De 2 en 2, de 5 en 5, de 10 en 10…', audio: true,
+      gen: function (R) { var pas = R.un([2, 5, 10, 100, 3]), a = pas === 100 ? R.ent(1, 5) * 100 + R.un([0, 20, 50]) : R.ent(1, 60), sens = pas === 3 ? 1 : R.un([1, 1, -1]); if (sens < 0) a += 4 * pas;
+        var l = [0, 1, 2, 3].map(function (i) { return a + sens * i * pas; }), rep = a + sens * 4 * pas;
+        return { cle: 'su' + a + pas + sens, vis: l.join(' · ') + ' · ?', q: 'Quel nombre vient ensuite ?', rep: rep, saisie: 'nombre', expl: 'On ' + (sens > 0 ? 'ajoute ' : 'enlève ') + pas + ' à chaque fois : ' + l[3] + (sens > 0 ? ' + ' : ' − ') + pas + ' = ' + rep + '.' }; } },
+    { id: 'partages', niv: 'CE1', emoji: '🍪', titre: 'Partager', desc: 'Des parts égales pour chacun', audio: true,
+      gen: function (R) { var k = R.ent(2, 5), p = R.ent(2, 5), n = k * p, o = R.un(OBJ);
+        return { cle: 'pa' + n + '/' + k + o[0], vis: grille(o[0], n), q: 'On partage ces ' + n + ' ' + o[1] + ' entre <b>' + k + ' enfants</b>, chacun autant. Combien chacun en reçoit-il ?', rep: p, saisie: 'nombre', expl: 'On distribue un par un : chaque enfant reçoit ' + p + ' ' + o[1] + ', car ' + k + ' fois ' + p + ' font ' + n + '.' }; } },
+    { id: 'monnaie-ce1', niv: 'CE1', emoji: '💶', titre: 'Payer et rendre la monnaie', desc: 'Les euros et les billets', audio: true,
+      gen: function (R) { var prix = R.ent(3, 18), b = prix < 10 ? R.un([10, 20]) : 20, o = R.un([['un livre', '📕'], ['un ballon', '⚽'], ['une peluche', '🧸'], ['un jeu', '🎲'], ['une boîte de feutres', '🖍️']]);
+        if (R.ent(0, 1)) return { cle: 'mr' + prix + '/' + b + o[1], vis: '<span style="font-size:48px">' + o[1] + '</span><div class="petit">' + prix + ' €</div>', q: 'Tu paies ' + o[0] + ' à ' + prix + ' € avec un billet de ' + b + ' €. Combien te rend-on ?', rep: b - prix, saisie: 'nombre', expl: 'On compte de ' + prix + ' jusqu\'à ' + b + ' : ' + prix + ' + ' + (b - prix) + ' = ' + b + '. On te rend ' + (b - prix) + ' €.' };
+        var l = [], t = 0; for (var i = R.ent(3, 5); i > 0; i--) { var v = R.un([1, 2, 5, 10, 20]); l.push(v); t += v; } l.sort(function (a, b) { return b - a; });
+        return { cle: 'mt' + l.join(','), vis: argent(l), q: 'Combien d\'euros en tout ?', rep: t, saisie: 'nombre', expl: l.join(' + ') + ' = ' + t + ' €' }; } },
+    { id: 'heure-ce1', niv: 'CE1', emoji: '🕓', titre: 'Lire l\'heure (quarts)', desc: 'Et quart, et demie, moins le quart', audio: true,
+      gen: function (R) { var h = R.ent(1, 12), m = R.un([0, 15, 30, 45, 5, 10, 20, 25, 35, 40, 50, 55]); var t = function (h, m) { return h + ' h ' + (m < 10 ? '0' : '') + m; };
+        return { cle: 'h1' + h + ':' + m, vis: horloge(h, m), q: 'Quelle heure est-il ?', dit: 'Quelle heure est-il ?', rep: t(h, m), choix: R.qcm(t(h, m), [t(h % 12 + 1, m), t(h, (m + 30) % 60), t(m / 5 || 12, h * 5 % 60), t(h, (m + 5) % 60)], 4).map(function (x) { return { t: x, v: x, dit: x.replace(' h ', ' heures ') }; }), expl: 'La grande aiguille sur le ' + (m / 5 || 12) + ' : ' + m + ' minutes (5 minutes par chiffre).' }; } },
+    { id: 'longueurs', niv: 'CE1', emoji: '📏', titre: 'Mesurer des longueurs', desc: 'cm, m ou km ?', audio: true,
+      gen: function (R) { var L = [['un crayon', 'cm', '15'], ['la longueur de ta classe', 'm', '8'], ['la distance entre deux villes', 'km', '30'], ['une gomme', 'cm', '4'], ['la hauteur d\'une porte', 'm', '2'], ['un trajet en voiture', 'km', '100'], ['un livre', 'cm', '25'], ['une piscine', 'm', '25'], ['un marathon', 'km', '42'], ['un ongle', 'cm', '1']], x = R.un(L);
+        return { cle: 'lo' + x[0], q: 'Pour mesurer <b>' + x[0] + '</b>, quelle unité choisis-tu ?', rep: x[1], choix: R.mel(['cm', 'm', 'km']).map(function (u) { return { t: u, v: u, dit: { cm: 'centimètre', m: 'mètre', km: 'kilomètre' }[u] }; }), cols: 1, expl: 'Environ ' + x[2] + ' ' + x[1] + '. Le cm pour les petits objets, le m pour une pièce ou un bâtiment, le km pour les longues distances.' }; } },
+    { id: 'solides', niv: 'CE1', emoji: '🎲', titre: 'Les solides', desc: 'Cube, pavé, boule, cylindre…', audio: true,
+      gen: function (R) { var x = R.un(SOLIDES), autres = R.tirer(SOLIDES, 3, x);
+        return { cle: 'so' + x[0], q: x[2] + ' Qui suis-je ?', rep: x[0], choix: R.mel([x].concat(autres)).map(function (y) { return { t: '<span style="font-size:28px">' + y[1] + '</span> ' + y[0], v: y[0], dit: y[0] }; }), cols: 1, expl: x[1] + ' ' + x[0] + ' : ' + x[2] }; } },
+
     /* ===================== CM1 ===================== */
     { id: 'fractions', niv: 'CM1', emoji: '🍕', titre: 'Les fractions', desc: 'Quelle part est coloriée ?',
       gen: function (R) { var d = R.un([2, 3, 4, 5, 6, 8, 10]), n = R.ent(1, d - 1); var c = [[n, d], [d, n], [n, d + 1], [d - n, d], [n + 1, d]].filter(function (x, i) { return i === 0 || x[0] !== n || x[1] !== d; });
@@ -141,8 +180,41 @@
         return { cle: 'du' + h + m + dh + dm, q: act + ' commence à <b>' + t(h * 60 + m) + '</b> et dure <b>' + (dh ? dh + ' h ' : '') + dm + ' min</b>. À quelle heure finit-il ?', rep: t(f), choix: R.qcm(t(f), [t(f - 60), t(h * 60 + m + dh * 100 + dm), t(f + 10), t(f - 40)], 4).map(function (x) { return { t: x, v: x }; }), expl: 'On ajoute d\'abord les heures, puis les minutes ; 60 minutes font une heure.' }; } },
     { id: 'perimetre', niv: 'CM1', emoji: '🟦', titre: 'Périmètre et aire', desc: 'Le tour et la surface',
       gen: function (R) { var L = R.ent(3, 9), l = R.ent(2, Math.min(L, 5)); if (R.ent(0, 1)) return { cle: 'pe' + L + 'x' + l, vis: rectangle(L, l), q: 'Quel est le <b>périmètre</b> de ce rectangle ?', rep: 2 * (L + l), choix: R.qcm(2 * (L + l), [L * l, L + l, 2 * L + l, 2 * (L + l) + 2].filter(function (x) { return x !== 2 * (L + l); }), 4).map(function (x) { return { t: x + ' cm', v: x }; }), expl: 'Périmètre = le tour : ' + L + ' + ' + l + ' + ' + L + ' + ' + l + ' = ' + 2 * (L + l) + ' cm.' };
-        return { cle: 'ai' + L + 'x' + l, vis: rectangle(L, l, true), q: 'Combien de carreaux mesure l\'<b>aire</b> de ce rectangle ?', rep: L * l, saisie: 'nombre', expl: l + ' rangées de ' + L + ' carreaux : ' + l + ' × ' + L + ' = ' + L * l + '.' }; } }
+        return { cle: 'ai' + L + 'x' + l, vis: rectangle(L, l, true), q: 'Combien de carreaux mesure l\'<b>aire</b> de ce rectangle ?', rep: L * l, saisie: 'nombre', expl: l + ' rangées de ' + L + ' carreaux : ' + l + ' × ' + L + ' = ' + L * l + '.' }; } },
+
+    /* ===================== CM2 ===================== */
+    { id: 'fraction-de', niv: 'CM2', emoji: '🍫', titre: 'Fraction d\'une quantité', desc: 'Les 3/4 de 20, c\'est combien ?',
+      gen: function (R) { var d = R.un([2, 3, 4, 5, 10]), n = R.ent(1, d - 1), k = R.ent(2, 12), q = d * k;
+        return { cle: 'fq' + n + '/' + d + 'x' + q, vis: fr(n, d) + ' de ' + q, q: 'Combien font les ' + n + '/' + d + ' de ' + q + ' ?', rep: n * k, saisie: 'nombre', expl: 'On partage ' + q + ' en ' + d + ' : ' + q + ' ÷ ' + d + ' = ' + k + ', puis on en prend ' + n + ' : ' + n + ' × ' + k + ' = ' + n * k + '.' }; } },
+    { id: 'proportion', niv: 'CM2', emoji: '🛒', titre: 'La proportionnalité', desc: '3 cahiers pour 6 euros, et 6 cahiers ?',
+      gen: function (R) { var o = R.un([['cahiers', 'coûtent', '€'], ['gâteaux', 'demandent', 'œufs'], ['tours de piste', 'font', 'minutes'], ['bouteilles', 'contiennent', 'litres']]), a = R.ent(2, 5), u = R.ent(2, 9), f = R.un([2, 3, 4, 5, 10]), b = a * f;
+        return { cle: 'pr' + o[0] + a + 'x' + u + 'x' + f, q: a + ' ' + o[0] + ' ' + o[1] + ' <b>' + a * u + ' ' + o[2] + '</b>. Combien pour <b>' + b + ' ' + o[0] + '</b> ?', rep: b * u, saisie: 'nombre', expl: b + ' ' + o[0] + ', c\'est ' + f + ' fois plus que ' + a + ', donc ' + f + ' × ' + a * u + ' = ' + b * u + ' ' + o[2] + '.' }; } },
+    { id: 'pourcentages', niv: 'CM2', emoji: '💯', titre: 'Les pourcentages', desc: '50 %, 25 %, 10 % d\'un nombre',
+      gen: function (R) { var p = R.un([50, 25, 10, 20, 75]), n = R.un([20, 40, 60, 80, 100, 120, 200, 300, 400]), rep = n * p / 100;
+        return { cle: 'pc' + p + 'x' + n, vis: p + ' % de ' + n, q: 'Combien font ' + p + ' % de ' + n + ' ?', rep: rep, saisie: 'nombre', expl: { 50: '50 % = la moitié', 25: '25 % = le quart', 10: '10 % = un dixième', 20: '20 % = un cinquième', 75: '75 % = les trois quarts' }[p] + ' : ' + rep + '.' }; } },
+    { id: 'arrondir', niv: 'CM2', emoji: '🎯', titre: 'Arrondir un décimal', desc: 'À l\'unité la plus proche',
+      gen: function (R) { var u = R.ent(0, 49), d = R.ent(0, 9), c = R.ent(0, 9), x = +(u + d / 10 + c / 100).toFixed(2); if (d === 5 && c === 0) c = 1, x = +(u + 0.51).toFixed(2); var rep = Math.round(x);
+        return { cle: 'ar' + x, vis: nb(x.toFixed(2)), q: 'Quel est l\'arrondi de ce nombre <b>à l\'unité</b> ?', rep: rep, choix: ch(R.qcm(rep, [u, u + 1, u + 2, u > 0 ? u - 1 : 3], 4)), cols: 2, expl: 'On regarde le chiffre des dixièmes : ' + d + (d >= 5 ? ' (5 ou plus), on arrondit au-dessus : ' : ' (moins de 5), on garde l\'unité : ') + rep + '.' }; } },
+    { id: 'tres-grands', niv: 'CM2', emoji: '🌍', titre: 'Les très grands nombres', desc: 'Les millions et plus',
+      gen: function (R) { var n = R.ent(10, 999) * 1000000 + R.un([0, R.ent(1, 999) * 1000, R.ent(1, 999) * 1000 + R.ent(1, 999)]); var s = String(n);
+        var l = [n, +(s.slice(0, -6) + '000' + s.slice(-6)), Math.floor(n / 1000), n + 100000, +(s.replace(/^(\d)(\d)/, '$2$1')) || n + 1].filter(function (x) { return x > 0 && x !== n; });
+        return { cle: 'tg' + n, q: 'Écris en chiffres : <b>' + R.lettres(n) + '</b>', dit: R.lettres(n), rep: n, choix: ch(R.qcm(n, l, 4)), cols: 1, expl: nb(n) + ' : classe des millions, puis des mille, puis des unités.' }; } },
+    { id: 'angles', niv: 'CM2', emoji: '📐', titre: 'Les angles', desc: 'Droit, aigu ou obtus ?',
+      gen: function (R) { var deg = R.un([90, 90, R.ent(25, 70), R.ent(110, 160)]), rep = deg === 90 ? 'droit' : deg < 90 ? 'aigu' : 'obtus';
+        return { cle: 'an' + deg, vis: angle(deg), q: 'Cet angle est-il droit, aigu ou obtus ?', rep: rep, choix: ['droit', 'aigu', 'obtus'].map(function (x) { return { t: x, v: x }; }), cols: 1, expl: 'Droit : comme le coin d\'une feuille. Aigu : plus petit (plus « pointu »). Obtus : plus grand, plus ouvert. Celui-ci mesure environ ' + deg + '°.' }; } },
+    { id: 'aires', niv: 'CM2', emoji: '🟩', titre: 'Aires en cm²', desc: 'Carré, rectangle, triangle rectangle',
+      gen: function (R) { var L = R.ent(3, 12), l = R.ent(2, 9), t = R.ent(0, 2);
+        if (t === 0) return { cle: 'aR' + L + 'x' + l, vis: rectangle(L, l), q: 'Quelle est l\'aire de ce rectangle ?', rep: L * l, choix: R.qcm(L * l, [2 * (L + l), L + l, L * l + L, L * l - l].filter(function (x) { return x !== L * l; }), 4).map(function (x) { return { t: x + ' cm²', v: x }; }), expl: 'Aire du rectangle = longueur × largeur = ' + L + ' × ' + l + ' = ' + L * l + ' cm².' };
+        if (t === 1) return { cle: 'aC' + l, vis: rectangle(l, l), q: 'Quelle est l\'aire de ce carré ?', rep: l * l, choix: R.qcm(l * l, [4 * l, 2 * l, l * l + l, (l + 1) * (l + 1)].filter(function (x) { return x !== l * l; }), 4).map(function (x) { return { t: x + ' cm²', v: x }; }), expl: 'Aire du carré = côté × côté = ' + l + ' × ' + l + ' = ' + l * l + ' cm².' };
+        L = 2 * R.ent(2, 6); return { cle: 'aT' + L + 'x' + l, q: 'Un triangle rectangle a deux côtés de l\'angle droit de <b>' + L + ' cm</b> et <b>' + l + ' cm</b>. Quelle est son aire ?', rep: L * l / 2, choix: R.qcm(L * l / 2, [L * l, L + l, L * l / 2 + l, L * l / 4].filter(function (x) { return x !== L * l / 2 && x % 1 === 0; }), 4).map(function (x) { return { t: x + ' cm²', v: x }; }), cols: 2, expl: 'C\'est la moitié d\'un rectangle de ' + L + ' sur ' + l + ' : ' + L + ' × ' + l + ' ÷ 2 = ' + L * l / 2 + ' cm².' }; } },
+    { id: 'conversions-temps', niv: 'CM2', emoji: '⏳', titre: 'Convertir les durées', desc: 'Heures, minutes, secondes, siècles',
+      gen: function (R) { var t = R.ent(0, 3), a, rep, q, ex;
+        if (t === 0) { a = R.ent(1, 4); var m = R.un([10, 15, 20, 30, 45]); rep = a * 60 + m; q = 'Combien de minutes dans <b>' + a + ' h ' + m + ' min</b> ?'; ex = a + ' × 60 + ' + m + ' = ' + rep + ' min.'; }
+        else if (t === 1) { rep = R.ent(2, 5); var r = R.un([0, 10, 30]); a = rep * 60 + r; q = 'Combien d\'heures <b>entières</b> dans <b>' + a + ' min</b> ?'; ex = a + ' min = ' + rep + ' h ' + r + ' min (60 min par heure).'; }
+        else if (t === 2) { a = R.ent(2, 5); rep = a * 60; q = 'Combien de secondes dans <b>' + a + ' min</b> ?'; ex = '1 min = 60 s, donc ' + a + ' min = ' + rep + ' s.'; }
+        else { a = R.ent(5, 20) * 100 + R.ent(1, 99); rep = Math.floor(a / 100) + 1; q = 'L\'année <b>' + a + '</b> est dans quel siècle ? (écris le numéro)'; ex = 'Le ' + rep + 'e siècle va de ' + ((rep - 1) * 100 + 1) + ' à ' + rep * 100 + '.'; }
+        return { cle: 'ct' + t + a, q: q, rep: rep, saisie: 'nombre', expl: ex }; } }
   ];
 
-  window.MATIERE = { id: 'maths', niveaux: ['CP', 'CM1'], ateliers: A };
+  window.MATIERE = { id: 'maths', niveaux: ['CP', 'CE1', 'CM1', 'CM2'], ateliers: A };
 })();
