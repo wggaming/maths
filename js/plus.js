@@ -106,3 +106,19 @@ Object.assign(window.PLUS, {
   'conversions-temps': `<p>Le temps ne se compte pas de 10 en 10 : 1 min = <b>60 s</b>, 1 h = <b>60 min</b>, 1 jour = 24 h.</p>
 <p>Un <b>siècle</b> dure 100 ans. Le XXIe siècle (21e) va de 2001 à 2100. Pour trouver le siècle d'une année, on prend ses centaines et on ajoute 1 : 1789 → 17 + 1 = XVIIIe siècle (sauf pour les années rondes : 1900 est encore au XIXe).</p>`
 });
+Object.assign(window.PLUS, {
+  /* ---------- CE2 ---------- */
+  'nombres-10000': `<p>Au-delà de 1 000, on lit d'abord les <b>milliers</b> : 4 352 = « quatre mille trois cent cinquante-deux ».</p>
+<p>« Mille » ne prend jamais de s : trois mille. On laisse un petit espace entre les milliers et les centaines pour bien lire : 4 352.</p>`,
+  'encadrer': `<p>Encadrer un nombre entre deux centaines, c'est trouver la centaine juste avant et juste après : 437 est entre <b>400</b> et <b>500</b>.</p>
+<p>Il suffit de garder le chiffre des centaines et de mettre des zéros après, puis d'ajouter 100. Pareil avec les milliers : 6 280 est entre 6 000 et 7 000.</p>`,
+  'paquets': `<p>Faire des paquets égaux, c'est le début de la <b>division</b>. 23 œufs par boîtes de 6 : 3 boîtes complètes (18 œufs), et il en reste 5.</p>
+<p>On écrit : 23 = (6 × 3) + 5. Le reste est toujours plus petit que la taille d'un paquet, sinon on pourrait faire un paquet de plus.</p>`,
+  'mesures-ce2': `<ul><li>Masse : le <b>gramme</b> (g) pour les objets légers, le <b>kilogramme</b> (kg) pour les lourds. 1 kg = 1 000 g.</li>
+<li>Contenance : le <b>litre</b> (L) et le <b>centilitre</b> (cL). 1 L = 100 cL.</li></ul>
+<p>Repères : un litre, c'est une grande bouteille d'eau ; une plaquette de beurre pèse 250 g.</p>`,
+  'symetrie': `<p>Une figure a un <b>axe de symétrie</b> quand on peut la plier en deux et que les deux moitiés se superposent exactement, comme les ailes d'un papillon.</p>
+<p>Certaines lettres ont un axe vertical (A, M, T), d'autres un axe horizontal (B, C, E, D), certaines les deux (H, O, X), d'autres aucun (F, G, R).</p>`,
+  'durees-ce2': `<p>Pour calculer une durée, on compte de l'heure de début jusqu'à l'heure de fin, en passant par les heures rondes : de 14 h 30 à 16 h, c'est 30 min + 1 h = 1 h 30.</p>
+<p>N'oublie pas : 1 h = <b>60</b> minutes, une demi-heure = 30 min, un quart d'heure = 15 min.</p>`
+});

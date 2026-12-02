@@ -1,4 +1,4 @@
-/* Maths en jeu : les ateliers du CP, du CE1, du CM1 et du CM2 (programme de l'école primaire).
+/* Maths en jeu : les ateliers du CP au CM2 (programme de l'école primaire).
    Chaque atelier fabrique ses questions au hasard (gen). 3 parties gratuites par appareil (moteur.js).
    Les dessins (dizaines, fractions, horloge, pièces, droite graduée) sont en SVG, faits ici. */
 (function () {
@@ -142,6 +142,27 @@
       gen: function (R) { var x = R.un(SOLIDES), autres = R.tirer(SOLIDES, 3, x);
         return { cle: 'so' + x[0], q: x[2] + ' Qui suis-je ?', rep: x[0], choix: R.mel([x].concat(autres)).map(function (y) { return { t: '<span style="font-size:28px">' + y[1] + '</span> ' + y[0], v: y[0], dit: y[0] }; }), cols: 1, expl: x[1] + ' ' + x[0] + ' : ' + x[2] }; } },
 
+    /* ===================== CE2 ===================== */
+    { id: 'nombres-10000', niv: 'CE2', emoji: '🔟', titre: 'Les nombres jusqu\'à 10 000', desc: 'J\'entends, je trouve', audio: true,
+      gen: function (R) { var n = R.ent(1001, 9999); if (R.ent(0, 2) === 0) n = Math.floor(n / 100) * 100 + R.un([0, 5, 20]); var s = String(n);
+        return { cle: 'n10k' + n, vis: '<span aria-hidden="true">🔊</span>', q: 'Touche le nombre que tu entends.', dit: R.lettres(n), rep: n, choix: ch(R.qcm(n, [+(s[0] + s[2] + s[1] + s[3]), n + 1000 < 10000 ? n + 1000 : n - 1000, n + 100 < 10000 ? n + 100 : n - 100, +(s[0] + '0' + s.slice(2))].filter(function (x) { return x > 999 && x !== n; }).concat([n + 10, n - 10]), 4)), expl: nb(n) + ' : ' + R.lettres(n) + '.' }; } },
+    { id: 'encadrer', niv: 'CE2', emoji: '📦', titre: 'Encadrer un nombre', desc: 'Entre quelles centaines ?', audio: true,
+      gen: function (R) { var big = R.ent(0, 1), pas = big ? 1000 : 100, n = big ? R.ent(1001, 9998) : R.ent(101, 998); if (n % pas === 0) n++; var a = Math.floor(n / pas) * pas, t = function (x) { return nb(x) + ' et ' + nb(x + pas); };
+        return { cle: 'en' + n + pas, vis: '<b style="font-size:40px">' + nb(n) + '</b>', q: 'Ce nombre est entre…', rep: t(a), choix: R.qcm(t(a), [t(a + pas), t(a - pas), t(a + pas / 10)].filter(function (x, i) { return i !== 1 || a - pas >= 0; }), 4).map(function (x) { return { t: x, v: x }; }), cols: 1, expl: 'On regarde le chiffre des ' + (big ? 'milliers' : 'centaines') + ' : ' + nb(a) + ' < ' + nb(n) + ' < ' + nb(a + pas) + '.' }; } },
+    { id: 'paquets', niv: 'CE2', emoji: '🥚', titre: 'Faire des paquets', desc: 'Combien de paquets, combien en reste ?', audio: true,
+      gen: function (R) { var t = R.ent(2, 6), k = R.ent(2, 6), r = R.ent(0, t - 1), n = t * k + r, o = R.un(OBJ), quoi = r ? R.ent(0, 1) : 0;
+        return { cle: 'pq' + n + '/' + t + quoi, vis: grille(o[0], n), q: 'On range ces ' + n + ' ' + o[1] + ' par paquets de <b>' + t + '</b>. ' + (quoi ? 'Combien en <b>reste</b>-t-il ?' : 'Combien de paquets <b>complets</b> ?'), rep: quoi ? r : k, saisie: 'nombre', expl: k + ' paquets de ' + t + ' font ' + t * k + (r ? ', et il en reste ' + r + '.' : ', il n\'en reste aucun.') }; } },
+    { id: 'mesures-ce2', niv: 'CE2', emoji: '⚖️', titre: 'Masses et contenances', desc: 'g ou kg ? L ou cL ?', audio: true,
+      gen: function (R) { var L = [['une pomme', 'g', '150 g'], ['un sac de pommes de terre', 'kg', '5 kg'], ['une plume', 'g', '1 g'], ['un enfant de 8 ans', 'kg', '25 kg'], ['une gomme', 'g', '20 g'], ['une voiture', 'kg', '1 200 kg (ou 1,2 t)'], ['une bouteille d\'eau', 'L', '1 L'], ['une cuillère de sirop', 'cL', '1 cL'], ['une baignoire', 'L', '150 L'], ['un verre', 'cL', '20 cL'], ['un seau', 'L', '10 L'], ['une canette', 'cL', '33 cL']], x = R.un(L), masse = /g$/.test(x[1]);
+        if (R.ent(0, 3) === 0) { var a = R.ent(2, 9), kg = R.ent(0, 1); return { cle: 'cv' + a + kg, vis: a + (kg ? ' kg = ? g' : ' L = ? cL'), q: 'Combien de ' + (kg ? 'grammes' : 'centilitres') + ' ?', rep: a * (kg ? 1000 : 100), saisie: 'nombre', expl: kg ? '1 kg = 1 000 g' : '1 L = 100 cL' }; }
+        return { cle: 'ms' + x[0], q: 'Pour <b>' + x[0] + '</b>, quelle unité choisis-tu ?', rep: x[1], choix: (masse ? ['g', 'kg'] : ['cL', 'L']).map(function (u) { return { t: u, v: u, dit: { g: 'gramme', kg: 'kilogramme', cL: 'centilitre', L: 'litre' }[u] }; }), cols: 2, expl: 'Environ ' + x[2] + '.' }; } },
+    { id: 'symetrie', niv: 'CE2', emoji: '🦋', titre: 'La symétrie', desc: 'Un axe qui coupe en deux moitiés pareilles', audio: true,
+      gen: function (R) { var oui = 'AHIMOTUVWXY', non = 'FGJLNPRSZ', l = R.ent(0, 1) ? R.un(oui.split('')) : R.un(non.split('')), b = oui.indexOf(l) >= 0 ? 'oui' : 'non';
+        return { cle: 'sy' + l, vis: '<b style="font-size:96px;font-family:Arial,sans-serif;line-height:1">' + l + '</b>', q: 'Si on plie cette lettre par le milieu, de haut en bas, les deux moitiés se superposent-elles ?', rep: b, choix: [{ t: 'oui', v: 'oui' }, { t: 'non', v: 'non' }], cols: 2, expl: 'La lettre ' + l + (b === 'oui' ? ' a un axe de symétrie vertical : la moitié gauche est le reflet de la droite.' : ' n\'a pas d\'axe de symétrie vertical.') }; } },
+    { id: 'durees-ce2', niv: 'CE2', emoji: '⏰', titre: 'Combien de temps ?', desc: 'Calculer une durée', audio: true,
+      gen: function (R) { var h = R.ent(8, 17), m = R.un([0, 0, 30]), d = R.un([30, 60, 90, 120, 15, 45]), f = h * 60 + m + d; var t = function (x) { return Math.floor(x / 60) + ' h' + (x % 60 ? ' ' + x % 60 : ''); }, td = function (x) { return x < 60 ? x + ' min' : Math.floor(x / 60) + ' h' + (x % 60 ? ' ' + x % 60 + ' min' : ''); };
+        return { cle: 'dc' + h + m + d, q: 'Le goûter commence à <b>' + t(h * 60 + m) + '</b> et finit à <b>' + t(f) + '</b>. Combien de temps dure-t-il ?', rep: td(d), choix: R.qcm(td(d), [30, 60, 90, 120, 15, 45, 100].filter(function (x) { return x !== d; }).map(td), 4).map(function (x) { return { t: x, v: x }; }), cols: 2, expl: 'De ' + t(h * 60 + m) + ' à ' + t(f) + ' : ' + td(d) + '. Rappel : 1 h = 60 min.' }; } },
+
     /* ===================== CM1 ===================== */
     { id: 'fractions', niv: 'CM1', emoji: '🍕', titre: 'Les fractions', desc: 'Quelle part est coloriée ?',
       gen: function (R) { var d = R.un([2, 3, 4, 5, 6, 8, 10]), n = R.ent(1, d - 1); var c = [[n, d], [d, n], [n, d + 1], [d - n, d], [n + 1, d]].filter(function (x, i) { return i === 0 || x[0] !== n || x[1] !== d; });
@@ -216,5 +237,5 @@
         return { cle: 'ct' + t + a, q: q, rep: rep, saisie: 'nombre', expl: ex }; } }
   ];
 
-  window.MATIERE = { id: 'maths', niveaux: ['CP', 'CE1', 'CM1', 'CM2'], ateliers: A };
+  window.MATIERE = { id: 'maths', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'], ateliers: A };
 })();
