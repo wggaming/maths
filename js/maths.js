@@ -1,0 +1,135 @@
+/* Maths en jeu : les ateliers du CP et du CM1 (programme de l'école primaire).
+   Chaque atelier fabrique ses questions au hasard (gen). gratuit: true = jouable sans code.
+   Les dessins (dizaines, fractions, horloge, pièces, droite graduée) sont en SVG, faits ici. */
+(function () {
+  'use strict';
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var nb = function (x) { return String(x).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+  var dec = function (x, k) { return nb(Number(x.toFixed(k === undefined ? 3 : k)).toString()); };
+  var fr = function (n, d) { return '<span class="fr"><span>' + n + '</span><span>' + d + '</span></span>'; };
+  var svg = function (w, h, c) { return '<svg class="sch" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" role="img">' + c + '</svg>'; };
+
+  /* ---------- dessins ---------- */
+  function dizaines(n) {
+    var d = Math.floor(n / 10), u = n % 10, c = '', x = 6, s = 14;
+    for (var i = 0; i < d; i++) { for (var j = 0; j < 10; j++) c += '<rect x="' + x + '" y="' + (6 + j * s) + '" width="' + (s - 2) + '" height="' + (s - 2) + '" rx="2" fill="#4d96ff"/>'; c += '<rect x="' + (x - 2) + '" y="4" width="' + (s + 2) + '" height="' + (10 * s + 2) + '" rx="4" fill="none" stroke="#23264a" stroke-width="1.5"/>'; x += s + 10; }
+    x += 6;
+    for (var k = 0; k < u; k++) c += '<rect x="' + (x + (k % 2) * s) + '" y="' + (6 + (9 - Math.floor(k / 2)) * s) + '" width="' + (s - 2) + '" height="' + (s - 2) + '" rx="2" fill="#ff8c42"/>';
+    return svg(Math.max(x + 2 * s + 6, 60), 152, c);
+  }
+  function barre(n, d) {
+    var w = 300, c = '';
+    for (var i = 0; i < d; i++) c += '<rect x="' + (4 + i * w / d) + '" y="6" width="' + (w / d) + '" height="56" class="f' + (i < n ? ' on' : '') + '"/>';
+    return svg(308, 68, c);
+  }
+  function disque(n, d) {
+    var c = '', r = 70, cx = 76, cy = 76;
+    if (d === 1) return svg(152, 152, '<circle cx="76" cy="76" r="70" class="f' + (n ? ' on' : '') + '"/>');
+    for (var i = 0; i < d; i++) {
+      var a0 = -Math.PI / 2 + i * 2 * Math.PI / d, a1 = a0 + 2 * Math.PI / d;
+      c += '<path d="M' + cx + ' ' + cy + 'L' + (cx + r * Math.cos(a0)).toFixed(1) + ' ' + (cy + r * Math.sin(a0)).toFixed(1) + 'A' + r + ' ' + r + ' 0 ' + (d === 2 ? 1 : 0) + ' 1 ' + (cx + r * Math.cos(a1)).toFixed(1) + ' ' + (cy + r * Math.sin(a1)).toFixed(1) + 'Z" class="f' + (i < n ? ' on' : '') + '"/>';
+    }
+    return svg(152, 152, c);
+  }
+  function horloge(h, m) {
+    var c = '<circle cx="80" cy="80" r="74" class="f" stroke-width="4"/>';
+    for (var i = 1; i <= 12; i++) { var a = i * Math.PI / 6 - Math.PI / 2; c += '<text x="' + (80 + 56 * Math.cos(a)).toFixed(1) + '" y="' + (86 + 56 * Math.sin(a)).toFixed(1) + '" text-anchor="middle" style="font-size:17px">' + i + '</text>'; }
+    for (var k = 0; k < 60; k++) { var b = k * Math.PI / 30, l = k % 5 ? 4 : 8; c += '<line x1="' + (80 + 72 * Math.cos(b)).toFixed(1) + '" y1="' + (80 + 72 * Math.sin(b)).toFixed(1) + '" x2="' + (80 + (72 - l) * Math.cos(b)).toFixed(1) + '" y2="' + (80 + (72 - l) * Math.sin(b)).toFixed(1) + '" class="t" stroke-width="' + (k % 5 ? 1 : 2) + '"/>'; }
+    var ah = ((h % 12) + m / 60) * Math.PI / 6 - Math.PI / 2, am = m * Math.PI / 30 - Math.PI / 2;
+    c += '<line x1="80" y1="80" x2="' + (80 + 38 * Math.cos(ah)).toFixed(1) + '" y2="' + (80 + 38 * Math.sin(ah)).toFixed(1) + '" stroke="#ef476f" stroke-width="7" stroke-linecap="round"/>';
+    c += '<line x1="80" y1="80" x2="' + (80 + 60 * Math.cos(am)).toFixed(1) + '" y2="' + (80 + 60 * Math.sin(am)).toFixed(1) + '" stroke="#4d96ff" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="80" r="5" fill="#23264a"/>';
+    return svg(160, 160, c);
+  }
+  function argent(l) {
+    var c = '', x = 6, y = 8, H = 0;
+    l.forEach(function (v) {
+      if (v >= 5) { if (x + 92 > 330) { x = 6; y += H + 8; H = 0; } c += '<rect x="' + x + '" y="' + y + '" width="88" height="48" rx="6" fill="' + (v === 5 ? '#b9c3cf' : v === 10 ? '#f4a3a3' : '#8fb8ec') + '" stroke="#23264a" stroke-width="1.5"/><text x="' + (x + 44) + '" y="' + (y + 31) + '" text-anchor="middle" style="font-size:20px;fill:#23264a">' + v + ' €</text>'; x += 96; H = Math.max(H, 48); }
+      else { var r = v === 2 ? 26 : v === 1 ? 23 : 20; if (x + 2 * r + 4 > 330) { x = 6; y += H + 8; H = 0; } c += '<circle cx="' + (x + r) + '" cy="' + (y + r) + '" r="' + r + '" fill="' + (v >= 1 ? '#e6c35c' : '#d98b4a') + '" stroke="#8a6d1f" stroke-width="' + (v >= 1 ? 5 : 2) + '"/><text x="' + (x + r) + '" y="' + (y + r + 6) + '" text-anchor="middle" style="font-size:' + (v >= 1 ? 17 : 13) + 'px;fill:#23264a">' + (v >= 1 ? v + ' €' : Math.round(v * 100) + ' c') + '</text>'; x += 2 * r + 8; H = Math.max(H, 2 * r); }
+    });
+    return svg(336, y + H + 8, c);
+  }
+  function droite(a, pas, k) {
+    var c = '<line x1="14" y1="40" x2="326" y2="40" class="t"/>';
+    for (var i = 0; i <= 10; i++) { var x = 20 + i * 30; c += '<line x1="' + x + '" y1="' + (i % 10 ? 32 : 24) + '" x2="' + x + '" y2="' + (i % 10 ? 48 : 56) + '" class="t"/>'; }
+    c += '<text x="20" y="76" text-anchor="middle">' + nb(a) + '</text><text x="320" y="76" text-anchor="middle">' + dec(a + 10 * pas) + '</text>';
+    c += '<path d="M' + (20 + k * 30) + ' 30 l-8 -14 h16z" fill="#ef476f"/><text x="' + (20 + k * 30) + '" y="12" text-anchor="middle" style="fill:#ef476f">?</text>';
+    return svg(340, 84, c);
+  }
+  function rectangle(L, l, grille) {
+    var u = Math.min(28, 280 / L, 150 / l), w = L * u, h = l * u, c = '';
+    if (grille) { for (var i = 0; i < L; i++) for (var j = 0; j < l; j++) c += '<rect x="' + (30 + i * u) + '" y="' + (12 + j * u) + '" width="' + u + '" height="' + u + '" class="f on" style="opacity:.75"/>'; }
+    else c += '<rect x="60" y="12" width="' + w + '" height="' + h + '" class="f" stroke-width="3"/>';
+    if (!grille) c += '<text x="' + (60 + w / 2) + '" y="' + (h + 34) + '" text-anchor="middle">' + L + ' cm</text><text x="52" y="' + (17 + h / 2) + '" text-anchor="end">' + l + ' cm</text>';
+    return svg(Math.max((grille ? 30 : 60) + w + 10, 120), h + (grille ? 20 : 44), c);
+  }
+  var OBJ = [['🍎', 'pommes'], ['⭐', 'étoiles'], ['🐟', 'poissons'], ['🚗', 'voitures'], ['🎈', 'ballons'], ['🐞', 'coccinelles'], ['🍓', 'fraises'], ['🦆', 'canards']];
+  function grille(e, n) { var s = ''; for (var i = 0; i < n; i++) s += (i && i % 5 === 0 ? '<span style="width:100%"></span>' : '') + '<span>' + e + '</span>'; return '<div class="em-grille">' + s + '</div>'; }
+  var ch = function (l) { return l.map(function (v) { return { t: nb(v), v: v }; }); };
+  var permute = function (n) { var s = String(n); return s.length === 2 && s[0] !== s[1] && s[1] !== '0' ? +(s[1] + s[0]) : n + 20; };
+
+  var A = [
+    /* ===================== CP ===================== */
+    { id: 'compter', niv: 'CP', emoji: '🍎', titre: 'Compter', desc: 'Combien d\'objets ?', gratuit: true, audio: true,
+      gen: function (R) { var o = R.un(OBJ), n = R.ent(3, 20); return { cle: 'c' + n + o[0], vis: grille(o[0], n), q: 'Combien y a-t-il de ' + o[1] + ' ?', rep: n, choix: ch(R.qcm(n, R.mel([n - 1, n + 1, n - 2, n + 2, n + 5].filter(function (x) { return x > 0; })), 4)) }; } },
+    { id: 'entendre', niv: 'CP', emoji: '👂', titre: 'Les nombres jusqu\'à 100', desc: 'J\'entends un nombre, je le trouve', gratuit: true, audio: true,
+      gen: function (R) { var n = R.ent(11, 99); return { cle: 'e' + n, vis: '<span aria-hidden="true">🔊</span>', q: 'Touche le nombre que tu entends.', dit: R.lettres(n), rep: n, choix: ch(R.qcm(n, [permute(n), n + 10 < 100 ? n + 10 : n - 10, n % 10 ? n - 1 : n + 1, n + 2], 4)) }; } },
+    { id: 'dizaines', niv: 'CP', emoji: '🧱', titre: 'Dizaines et unités', desc: 'Les barres de 10 et les cubes', audio: true,
+      gen: function (R) { var n = R.ent(12, 69); return { cle: 'd' + n, vis: dizaines(n), q: 'Quel nombre est dessiné ?', dit: 'Une barre, c\'est une dizaine. Un cube, c\'est une unité. Quel nombre est dessiné ?', rep: n, choix: ch(R.qcm(n, [permute(n), n + 10, n - 1, n + 1], 4)), expl: Math.floor(n / 10) + ' dizaines et ' + n % 10 + ' unités font ' + n + '.' }; } },
+    { id: 'complements', niv: 'CP', emoji: '🔟', titre: 'Faire 10', desc: 'Combien pour aller à 10 ?', audio: true,
+      gen: function (R) { var a = R.ent(1, 9); return { cle: 'k' + a, vis: grille('🔵', a) + '<div class="petit">+ ? = 10</div>', q: a + ' + ? = 10', dit: a + ' plus combien égale dix ?', rep: 10 - a, saisie: 'nombre', expl: a + ' + ' + (10 - a) + ' = 10' }; } },
+    { id: 'additions', niv: 'CP', emoji: '➕', titre: 'Additions', desc: 'Jusqu\'à 20', audio: true,
+      gen: function (R) { var a = R.ent(1, 12), b = R.ent(1, 20 - a); return { cle: a + '+' + b, vis: a + ' + ' + b + ' = ?', q: 'Combien font ' + a + ' + ' + b + ' ?', dit: a + ' plus ' + b, rep: a + b, saisie: 'nombre' }; } },
+    { id: 'soustractions', niv: 'CP', emoji: '➖', titre: 'Soustractions', desc: 'Jusqu\'à 20', audio: true,
+      gen: function (R) { var a = R.ent(4, 20), b = R.ent(1, Math.min(a, 10)); return { cle: a + '-' + b, vis: a + ' − ' + b + ' = ?', q: 'Combien font ' + a + ' − ' + b + ' ?', dit: a + ' moins ' + b, rep: a - b, saisie: 'nombre' }; } },
+    { id: 'pluspetit', niv: 'CP', emoji: '⚖️', titre: 'Le plus grand', desc: 'Comparer deux nombres', audio: true,
+      gen: function (R) { var a = R.ent(5, 99), b = R.un([permute(a), a + R.ent(1, 9), a - R.ent(1, 9)]); if (b === a || b < 0 || b > 100) b = a + 3; var g = R.ent(0, 1); return { cle: 'g' + Math.min(a, b) + '-' + Math.max(a, b) + g, q: g ? 'Touche le nombre le plus <b>grand</b>.' : 'Touche le nombre le plus <b>petit</b>.', rep: g ? Math.max(a, b) : Math.min(a, b), choix: ch(R.mel([a, b])), cols: 2 }; } },
+    { id: 'doubles', niv: 'CP', emoji: '👯', titre: 'Doubles et moitiés', desc: '2 fois plus, 2 fois moins', audio: true,
+      gen: function (R) { var n = R.ent(1, 10); return R.ent(0, 1) ? { cle: 'db' + n, vis: grille('🟣', n) + grille('🟣', n), q: 'Quel est le double de ' + n + ' ?', rep: 2 * n, saisie: 'nombre', expl: n + ' + ' + n + ' = ' + 2 * n } : { cle: 'mo' + n, vis: grille('🟢', 2 * n), q: 'Quelle est la moitié de ' + 2 * n + ' ?', rep: n, saisie: 'nombre', expl: n + ' + ' + n + ' = ' + 2 * n + ', donc la moitié de ' + 2 * n + ' est ' + n + '.' }; } },
+    { id: 'monnaie', niv: 'CP', emoji: '💶', titre: 'La monnaie', desc: 'Pièces et billets en euros', audio: true,
+      gen: function (R) { var l = [], t = 0, k = R.ent(2, 4); for (var i = 0; i < k; i++) { var v = R.un([1, 1, 2, 2, 5, 10]); l.push(v); t += v; } l.sort(function (a, b) { return b - a; }); return { cle: 'm' + l.join(','), vis: argent(l), q: 'Combien d\'euros en tout ?', rep: t, saisie: 'nombre', expl: l.join(' + ') + ' = ' + t + ' €' }; } },
+    { id: 'heure-cp', niv: 'CP', emoji: '🕒', titre: 'Lire l\'heure', desc: 'Les heures pile et la demie', audio: true,
+      gen: function (R) { var h = R.ent(1, 12), m = R.un([0, 0, 30]); var t = function (h, m) { return h + ' h' + (m ? ' ' + m : ''); }; return { cle: 'h' + h + ':' + m, vis: horloge(h, m), q: 'Quelle heure est-il ?', dit: 'Quelle heure est-il ? La petite aiguille montre les heures.', rep: t(h, m), choix: R.qcm(t(h, m), [t(h, m ? 0 : 30), t(h % 12 + 1, m), t(m / 5 || 12, h === 12 ? 0 : h * 5 > 55 ? 0 : h * 5)], 4).map(function (x) { return { t: x, v: x, dit: x.replace(' h', ' heures') }; }), expl: 'La petite aiguille (rouge) montre ' + h + ', la grande (bleue) montre ' + (m ? 'le 6 : et demie.' : 'le 12 : pile.') }; } },
+
+    /* ===================== CM1 ===================== */
+    { id: 'fractions', niv: 'CM1', emoji: '🍕', titre: 'Les fractions', desc: 'Quelle part est coloriée ?', gratuit: true,
+      gen: function (R) { var d = R.un([2, 3, 4, 5, 6, 8, 10]), n = R.ent(1, d - 1); var c = [[n, d], [d, n], [n, d + 1], [d - n, d], [n + 1, d]].filter(function (x, i) { return i === 0 || x[0] !== n || x[1] !== d; });
+        var vu = {}, l = []; c.forEach(function (x) { var k = x[0] + '/' + x[1]; if (!vu[k] && l.length < 4) { vu[k] = 1; l.push({ t: fr(x[0], x[1]), v: k }); } });
+        return { cle: 'f' + n + '/' + d, vis: R.ent(0, 1) ? barre(n, d) : disque(n, d), q: 'Quelle fraction de la figure est coloriée ?', rep: n + '/' + d, choix: R.mel(l), expl: 'La figure est partagée en ' + d + ' parts égales (le dénominateur) et ' + n + ' sont coloriées (le numérateur).' }; } },
+    { id: 'decimaux', niv: 'CM1', emoji: '🔢', titre: 'Écrire un nombre décimal', desc: 'Dixièmes et centièmes', gratuit: true,
+      gen: function (R) { var u = R.ent(0, 30), d = R.ent(0, 9), c = R.ent(1, 9), dixiemes = R.ent(0, 1) && d;
+        if (dixiemes) return { cle: 'dx' + u + '.' + d, q: 'Comment écrit-on <b>' + u + ' unité' + (u > 1 ? 's' : '') + ' et ' + d + ' dixième' + (d > 1 ? 's' : '') + '</b> ?', rep: (u + d / 10).toFixed(1), choix: R.qcm((u + d / 10).toFixed(1), [(u + d / 100).toFixed(2), String(u * 10 + d), (u + d / 1000).toFixed(3), (u + 0.1 * d + 0.01).toFixed(2)], 4).map(function (x) { return { t: nb(x), v: x }; }), expl: 'Le chiffre des dixièmes est juste après la virgule.' };
+        var v = (u + d / 10 + c / 100).toFixed(2);
+        return { cle: 'dc' + v, q: 'Comment écrit-on <b>' + u + ' unité' + (u > 1 ? 's' : '') + (d ? ', ' + d + ' dixième' + (d > 1 ? 's' : '') : '') + ' et ' + c + ' centième' + (c > 1 ? 's' : '') + '</b> ?', rep: v, choix: R.qcm(v, [(u + c / 10 + d / 100).toFixed(2), (u + d / 100 + c / 1000).toFixed(3), u + '.' + d + '0' + c, (u + c / 100).toFixed(2) === v ? (u + c / 10).toFixed(1) : (u + c / 100).toFixed(2)], 4).map(function (x) { return { t: nb(x), v: x }; }), expl: 'Dixièmes : 1er chiffre après la virgule ; centièmes : 2e chiffre.' }; } },
+    { id: 'frac-dec', niv: 'CM1', emoji: '🔁', titre: 'Fractions décimales', desc: '37/100, c\'est 0,37',
+      gen: function (R) { var d = R.un([10, 100]), n = d === 10 ? R.ent(1, 39) : R.ent(1, 399); if (n % 10 === 0) n++; var v = n / d, s = dec(v);
+        if (R.ent(0, 1)) return { cle: 'fd' + n + '/' + d, vis: fr(n, d) + ' = ?', q: 'Quel nombre décimal est égal à cette fraction ?', rep: s, choix: R.qcm(s, [dec(n / (d === 10 ? 100 : 10)), dec(n / 1000), String(n) + ',' + d], 4).map(function (x) { return { t: x, v: x }; }), expl: fr(n, d) + ' = ' + n + ' ' + (d === 10 ? 'dixièmes' : 'centièmes') + ' = ' + s };
+        return { cle: 'df' + n + '/' + d, vis: s + ' = ?', q: 'Quelle fraction est égale à ce nombre ?', rep: n + '/' + d, choix: R.mel([[n, d], [n, d === 10 ? 100 : 10], [n, 1000], [d, n]].map(function (x) { return { t: fr(x[0], x[1]), v: x[0] + '/' + x[1] }; })), expl: s + ' = ' + n + ' ' + (d === 10 ? 'dixièmes' : 'centièmes') }; } },
+    { id: 'comparer-dec', niv: 'CM1', emoji: '⚖️', titre: 'Comparer les décimaux', desc: '2,5 ou 2,45 : lequel est le plus grand ?',
+      gen: function (R) { var u = R.ent(0, 20), a = R.ent(1, 9), b = R.ent(10, 99); if (Math.floor(b / 10) === a) b = (b + 13) % 90 + 10; var x = (u + a / 10).toFixed(1), y = (u + b / 100).toFixed(2), g = R.ent(0, 1); var grand = +x > +y ? x : y, petit = +x > +y ? y : x;
+        return { cle: 'cd' + x + y + g, q: 'Touche le nombre le plus <b>' + (g ? 'grand' : 'petit') + '</b>.', rep: g ? grand : petit, choix: R.mel([x, y]).map(function (z) { return { t: nb(z), v: z }; }), expl: 'Écris-les avec autant de chiffres après la virgule : ' + nb(x) + '0 et ' + nb(y) + ', puis compare. Le nombre de chiffres ne compte pas !' }; } },
+    { id: 'droite', niv: 'CM1', emoji: '📏', titre: 'La droite graduée', desc: 'Quel nombre montre la flèche ?',
+      gen: function (R) { var a = R.ent(0, 9), k = R.ent(1, 9), v = (a + k / 10).toFixed(1); return { cle: 'dg' + v, vis: droite(a, 0.1, k), q: 'Quel nombre montre la flèche ?', rep: v, choix: R.qcm(v, [(a + k / 100).toFixed(2), (a + (k + 1) / 10).toFixed(1), (a + (k - 1) / 10).toFixed(1), a + k + ''], 4).map(function (x) { return { t: nb(x), v: x }; }), expl: 'Entre ' + a + ' et ' + (a + 1) + ', il y a 10 petits intervalles : chacun vaut un dixième (0,1).' }; } },
+    { id: 'grands', niv: 'CM1', emoji: '🏔️', titre: 'Les grands nombres', desc: 'Des lettres aux chiffres',
+      gen: function (R) { var n = R.un([R.ent(1001, 9999), R.ent(10001, 99999), R.ent(100001, 999999), R.ent(1000001, 9999999)]); if (R.ent(0, 1)) n = Math.floor(n / 100) * 100 + R.un([0, 1, 5, 10]); var s = String(n);
+        var l = [n, +(s.slice(0, -3).replace(/0$/, '') + s.slice(-3)) || n + 1, +(s + '0'), +(s.slice(0, 1) + '0' + s.slice(1, -1))].filter(function (x) { return x > 0; });
+        return { cle: 'gn' + n, q: 'Écris en chiffres : <b>' + R.lettres(n) + '</b>', dit: R.lettres(n), rep: n, choix: ch(R.qcm(n, l.concat([n + 1000, n - 100]), 4)), cols: 1, expl: 'Range par classes de 3 chiffres : millions, mille, unités. ' + nb(n) }; } },
+    { id: 'fois10', niv: 'CM1', emoji: '✖️', titre: '× 10, × 100, ÷ 10', desc: 'Calcul mental avec les décimaux',
+      gen: function (R) { var x = R.un([R.ent(2, 99), +(R.ent(11, 999) / 10).toFixed(1), +(R.ent(101, 999) / 100).toFixed(2)]), op = R.un(['×10', '×100', '÷10', '×1000']); var v = op === '×10' ? x * 10 : op === '×100' ? x * 100 : op === '×1000' ? x * 1000 : x / 10; v = +v.toFixed(4);
+        return { cle: 'm' + x + op, vis: nb(x) + ' ' + op.replace('×', '× ').replace('÷', '÷ ') + ' = ?', q: 'Calcule.', rep: v, saisie: 'decimal', expl: op[0] === '×' ? 'Chaque chiffre prend une valeur ' + op.slice(1) + ' fois plus grande : la virgule « recule » vers la droite.' : 'Chaque chiffre prend une valeur 10 fois plus petite.' }; } },
+    { id: 'division', niv: 'CM1', emoji: '➗', titre: 'Division : quotient et reste', desc: '47 ÷ 5 = 9, reste 2',
+      gen: function (R) { var d = R.ent(2, 9), q = R.ent(3, 12), r = R.ent(0, d - 1), n = d * q + r, quoi = R.ent(0, 1);
+        return { cle: 'dv' + n + '/' + d + quoi, vis: n + ' ÷ ' + d, q: quoi ? 'Quel est le <b>reste</b> ?' : 'Quel est le <b>quotient</b> ?', rep: quoi ? r : q, saisie: 'nombre', expl: n + ' = ' + d + ' × ' + q + ' + ' + r + ' : quotient ' + q + ', reste ' + r + ' (le reste est toujours plus petit que ' + d + ').' }; } },
+    { id: 'mesures', niv: 'CM1', emoji: '📐', titre: 'Les mesures', desc: 'km, m, cm, kg, g, L, cL',
+      gen: function (R) { var t = R.un([['km', 'm', 1000], ['m', 'cm', 100], ['m', 'mm', 1000], ['cm', 'mm', 10], ['kg', 'g', 1000], ['L', 'cL', 100], ['L', 'mL', 1000], ['h', 'min', 60]]), a = R.ent(2, 9), v = a * t[2];
+        return { cle: 'ms' + a + t[0] + t[1], vis: a + ' ' + t[0] + ' = ? ' + t[1], q: 'Combien de ' + t[1] + ' ?', rep: v, choix: ch(R.qcm(v, [a * 10, a * 100, a * 1000, a * 60, a * 10000].filter(function (x) { return x !== v; }), 4)), expl: '1 ' + t[0] + ' = ' + nb(t[2]) + ' ' + t[1] + ', donc ' + a + ' ' + t[0] + ' = ' + nb(v) + ' ' + t[1] + '.' }; } },
+    { id: 'durees', niv: 'CM1', emoji: '⏱️', titre: 'Heures et durées', desc: 'À quelle heure ça finit ?',
+      gen: function (R) { var h = R.ent(8, 18), m = R.un([0, 10, 15, 20, 30, 35, 40, 45, 50]), dh = R.ent(0, 2), dm = R.un([15, 20, 30, 40, 45, 50]); var f = h * 60 + m + dh * 60 + dm; var t = function (x) { var hh = Math.floor(x / 60), mm = x % 60; return hh + ' h ' + (mm < 10 ? '0' : '') + mm; };
+        var act = R.un(['Le film', 'Le match', 'La balade', 'Le spectacle', 'Le trajet en train']);
+        return { cle: 'du' + h + m + dh + dm, q: act + ' commence à <b>' + t(h * 60 + m) + '</b> et dure <b>' + (dh ? dh + ' h ' : '') + dm + ' min</b>. À quelle heure finit-il ?', rep: t(f), choix: R.qcm(t(f), [t(f - 60), t(h * 60 + m + dh * 100 + dm), t(f + 10), t(f - 40)], 4).map(function (x) { return { t: x, v: x }; }), expl: 'On ajoute d\'abord les heures, puis les minutes ; 60 minutes font une heure.' }; } },
+    { id: 'perimetre', niv: 'CM1', emoji: '🟦', titre: 'Périmètre et aire', desc: 'Le tour et la surface',
+      gen: function (R) { var L = R.ent(3, 9), l = R.ent(2, Math.min(L, 5)); if (R.ent(0, 1)) return { cle: 'pe' + L + 'x' + l, vis: rectangle(L, l), q: 'Quel est le <b>périmètre</b> de ce rectangle ?', rep: 2 * (L + l), choix: R.qcm(2 * (L + l), [L * l, L + l, 2 * L + l, 2 * (L + l) + 2].filter(function (x) { return x !== 2 * (L + l); }), 4).map(function (x) { return { t: x + ' cm', v: x }; }), expl: 'Périmètre = le tour : ' + L + ' + ' + l + ' + ' + L + ' + ' + l + ' = ' + 2 * (L + l) + ' cm.' };
+        return { cle: 'ai' + L + 'x' + l, vis: rectangle(L, l, true), q: 'Combien de carreaux mesure l\'<b>aire</b> de ce rectangle ?', rep: L * l, saisie: 'nombre', expl: l + ' rangées de ' + L + ' carreaux : ' + l + ' × ' + L + ' = ' + L * l + '.' }; } }
+  ];
+
+  window.MATIERE = { id: 'maths', niveaux: ['CP', 'CM1'], ateliers: A };
+})();
