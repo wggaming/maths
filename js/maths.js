@@ -1,5 +1,5 @@
 /* Maths en jeu : les ateliers du CP et du CM1 (programme de l'école primaire).
-   Chaque atelier fabrique ses questions au hasard (gen). gratuit: true = jouable sans code.
+   Chaque atelier fabrique ses questions au hasard (gen). 3 parties gratuites par appareil (moteur.js).
    Les dessins (dizaines, fractions, horloge, pièces, droite graduée) sont en SVG, faits ici. */
 (function () {
   'use strict';
@@ -69,9 +69,9 @@
 
   var A = [
     /* ===================== CP ===================== */
-    { id: 'compter', niv: 'CP', emoji: '🍎', titre: 'Compter', desc: 'Combien d\'objets ?', gratuit: true, audio: true,
+    { id: 'compter', niv: 'CP', emoji: '🍎', titre: 'Compter', desc: 'Combien d\'objets ?', audio: true,
       gen: function (R) { var o = R.un(OBJ), n = R.ent(3, 20); return { cle: 'c' + n + o[0], vis: grille(o[0], n), q: 'Combien y a-t-il de ' + o[1] + ' ?', rep: n, choix: ch(R.qcm(n, R.mel([n - 1, n + 1, n - 2, n + 2, n + 5].filter(function (x) { return x > 0; })), 4)) }; } },
-    { id: 'entendre', niv: 'CP', emoji: '👂', titre: 'Les nombres jusqu\'à 100', desc: 'J\'entends un nombre, je le trouve', gratuit: true, audio: true,
+    { id: 'entendre', niv: 'CP', emoji: '👂', titre: 'Les nombres jusqu\'à 100', desc: 'J\'entends un nombre, je le trouve', audio: true,
       gen: function (R) { var n = R.ent(11, 99); return { cle: 'e' + n, vis: '<span aria-hidden="true">🔊</span>', q: 'Touche le nombre que tu entends.', dit: R.lettres(n), rep: n, choix: ch(R.qcm(n, [permute(n), n + 10 < 100 ? n + 10 : n - 10, n % 10 ? n - 1 : n + 1, n + 2], 4)) }; } },
     { id: 'dizaines', niv: 'CP', emoji: '🧱', titre: 'Dizaines et unités', desc: 'Les barres de 10 et les cubes', audio: true,
       gen: function (R) { var n = R.ent(12, 69); return { cle: 'd' + n, vis: dizaines(n), q: 'Quel nombre est dessiné ?', dit: 'Une barre, c\'est une dizaine. Un cube, c\'est une unité. Quel nombre est dessiné ?', rep: n, choix: ch(R.qcm(n, [permute(n), n + 10, n - 1, n + 1], 4)), expl: Math.floor(n / 10) + ' dizaines et ' + n % 10 + ' unités font ' + n + '.' }; } },
@@ -91,11 +91,11 @@
       gen: function (R) { var h = R.ent(1, 12), m = R.un([0, 0, 30]); var t = function (h, m) { return h + ' h' + (m ? ' ' + m : ''); }; return { cle: 'h' + h + ':' + m, vis: horloge(h, m), q: 'Quelle heure est-il ?', dit: 'Quelle heure est-il ? La petite aiguille montre les heures.', rep: t(h, m), choix: R.qcm(t(h, m), [t(h, m ? 0 : 30), t(h % 12 + 1, m), t(m / 5 || 12, h === 12 ? 0 : h * 5 > 55 ? 0 : h * 5)], 4).map(function (x) { return { t: x, v: x, dit: x.replace(' h', ' heures') }; }), expl: 'La petite aiguille (rouge) montre ' + h + ', la grande (bleue) montre ' + (m ? 'le 6 : et demie.' : 'le 12 : pile.') }; } },
 
     /* ===================== CM1 ===================== */
-    { id: 'fractions', niv: 'CM1', emoji: '🍕', titre: 'Les fractions', desc: 'Quelle part est coloriée ?', gratuit: true,
+    { id: 'fractions', niv: 'CM1', emoji: '🍕', titre: 'Les fractions', desc: 'Quelle part est coloriée ?',
       gen: function (R) { var d = R.un([2, 3, 4, 5, 6, 8, 10]), n = R.ent(1, d - 1); var c = [[n, d], [d, n], [n, d + 1], [d - n, d], [n + 1, d]].filter(function (x, i) { return i === 0 || x[0] !== n || x[1] !== d; });
         var vu = {}, l = []; c.forEach(function (x) { var k = x[0] + '/' + x[1]; if (!vu[k] && l.length < 4) { vu[k] = 1; l.push({ t: fr(x[0], x[1]), v: k }); } });
         return { cle: 'f' + n + '/' + d, vis: R.ent(0, 1) ? barre(n, d) : disque(n, d), q: 'Quelle fraction de la figure est coloriée ?', rep: n + '/' + d, choix: R.mel(l), expl: 'La figure est partagée en ' + d + ' parts égales (le dénominateur) et ' + n + ' sont coloriées (le numérateur).' }; } },
-    { id: 'decimaux', niv: 'CM1', emoji: '🔢', titre: 'Écrire un nombre décimal', desc: 'Dixièmes et centièmes', gratuit: true,
+    { id: 'decimaux', niv: 'CM1', emoji: '🔢', titre: 'Écrire un nombre décimal', desc: 'Dixièmes et centièmes',
       gen: function (R) { var u = R.ent(0, 30), d = R.ent(0, 9), c = R.ent(1, 9), dixiemes = R.ent(0, 1) && d;
         if (dixiemes) return { cle: 'dx' + u + '.' + d, q: 'Comment écrit-on <b>' + u + ' unité' + (u > 1 ? 's' : '') + ' et ' + d + ' dixième' + (d > 1 ? 's' : '') + '</b> ?', rep: (u + d / 10).toFixed(1), choix: R.qcm((u + d / 10).toFixed(1), [(u + d / 100).toFixed(2), String(u * 10 + d), (u + d / 1000).toFixed(3), (u + 0.1 * d + 0.01).toFixed(2)], 4).map(function (x) { return { t: nb(x), v: x }; }), expl: 'Le chiffre des dixièmes est juste après la virgule.' };
         var v = (u + d / 10 + c / 100).toFixed(2);

@@ -1,6 +1,6 @@
 # Maths en jeu, du CP au CM1 (maths.wagramconseil.fr)
 
-Site statique (GitHub Pages, branche `main` = production). Jeux du CP et du CM1 par ateliers : parties de 10 questions, étoiles, contrôle noté sur 20, révision des erreurs, profils (jusqu'à 4 enfants). Gratuit : les ateliers marqués `gratuit: true`. Version complète 4,99 € (code MA-) ; Pass tous les jeux 14,99 € (code PA-).
+Site statique (GitHub Pages, branche `main` = production). Jeux du CP et du CM1 par ateliers : parties de 10 questions, étoiles, contrôle noté sur 20, révision des erreurs, profils (jusqu'à 4 enfants). Gratuit : 3 parties par appareil (compteur `wg-parties-<site>` dans localStorage, moteur.js). Version complète 4,99 € (code MA-) ; Pass tous les jeux 14,99 € (code PA-).
 
 | Je veux changer… | Fichier |
 | --- | --- |
