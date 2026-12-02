@@ -77,10 +77,23 @@
       gen: function (R) { var n = R.ent(12, 69); return { cle: 'd' + n, vis: dizaines(n), q: 'Quel nombre est dessiné ?', dit: 'Une barre, c\'est une dizaine. Un cube, c\'est une unité. Quel nombre est dessiné ?', rep: n, choix: ch(R.qcm(n, [permute(n), n + 10, n - 1, n + 1], 4)), expl: Math.floor(n / 10) + ' dizaines et ' + n % 10 + ' unités font ' + n + '.' }; } },
     { id: 'complements', niv: 'CP', emoji: '🔟', titre: 'Faire 10', desc: 'Combien pour aller à 10 ?', audio: true,
       gen: function (R) { var a = R.ent(1, 9); return { cle: 'k' + a, vis: grille('🔵', a) + '<div class="petit">+ ? = 10</div>', q: a + ' + ? = 10', dit: a + ' plus combien égale dix ?', rep: 10 - a, saisie: 'nombre', expl: a + ' + ' + (10 - a) + ' = 10' }; } },
-    { id: 'additions', niv: 'CP', emoji: '➕', titre: 'Additions', desc: 'Jusqu\'à 20', audio: true,
-      gen: function (R) { var a = R.ent(1, 12), b = R.ent(1, 20 - a); return { cle: a + '+' + b, vis: a + ' + ' + b + ' = ?', q: 'Combien font ' + a + ' + ' + b + ' ?', dit: a + ' plus ' + b, rep: a + b, saisie: 'nombre' }; } },
-    { id: 'soustractions', niv: 'CP', emoji: '➖', titre: 'Soustractions', desc: 'Jusqu\'à 20', audio: true,
-      gen: function (R) { var a = R.ent(4, 20), b = R.ent(1, Math.min(a, 10)); return { cle: a + '-' + b, vis: a + ' − ' + b + ' = ?', q: 'Combien font ' + a + ' − ' + b + ' ?', dit: a + ' moins ' + b, rep: a - b, saisie: 'nombre' }; } },
+    { id: 'problemes', niv: 'CP', emoji: '🧺', titre: 'Petits problèmes', desc: 'Il en reste combien ? Combien en tout ?', audio: true,
+      gen: function (R) {
+        var noms = ['Léa', 'Tom', 'Inès', 'Hugo', 'Jade', 'Noé'], o = R.un([['🍬', 'bonbons'], ['🍎', 'pommes'], ['🎈', 'ballons'], ['🐟', 'poissons'], ['⭐', 'étoiles']]), n = R.un(noms), e = o[0], mot = o[1], t = R.ent(0, 3), a, b, q, rep, ex;
+        if (t === 0) { a = R.ent(2, 10); b = R.ent(1, 9); q = n + ' a ' + a + ' ' + mot + '. On lui en donne ' + b + '. Combien en a-t-' + (n === 'Léa' || n === 'Inès' || n === 'Jade' ? 'elle' : 'il') + ' maintenant ?'; rep = a + b; ex = a + ' + ' + b + ' = ' + rep; }
+        else if (t === 1) { a = R.ent(4, 15); b = R.ent(1, a - 1); q = n + ' a ' + a + ' ' + mot + '. ' + (n === 'Léa' || n === 'Inès' || n === 'Jade' ? 'Elle' : 'Il') + ' en donne ' + b + '. Combien lui en reste-t-il ?'; rep = a - b; ex = a + ' − ' + b + ' = ' + rep; }
+        else if (t === 2) { a = R.ent(2, 9); b = R.ent(2, 9); q = 'Il y a ' + a + ' ' + mot + ' dans une boîte et ' + b + ' dans une autre. Combien y en a-t-il en tout ?'; rep = a + b; ex = a + ' + ' + b + ' = ' + rep; }
+        else { b = R.ent(2, 9); rep = R.ent(1, 9); a = b + rep; q = n + ' veut ' + a + ' ' + mot + '. ' + (n === 'Léa' || n === 'Inès' || n === 'Jade' ? 'Elle' : 'Il') + ' en a déjà ' + b + '. Combien lui en manque-t-il ?'; ex = b + ' + ' + rep + ' = ' + a; }
+        return { cle: 'pb' + t + n + a + '-' + b, vis: grille(e, Math.min(a, 20)), q: q, rep: rep, saisie: 'nombre', expl: ex };
+      } },
+    { id: 'formes', niv: 'CP', emoji: '🔷', titre: 'Les formes', desc: 'Carré, rectangle, triangle, rond', audio: true,
+      gen: function (R) {
+        var F = { carre: ['un carré', '<rect x="45" y="20" width="110" height="110"/>'], rectangle: ['un rectangle', '<rect x="20" y="40" width="160" height="80"/>'], triangle: ['un triangle', '<polygon points="100,15 180,135 20,135"/>'], rond: ['un rond (un cercle)', '<circle cx="100" cy="75" r="60"/>'] };
+        var k = R.un(Object.keys(F)), coul = R.un(['#f5a623', '#4a90d9', '#7ed321', '#e94e77', '#9b59b6']), rot = k === 'rond' ? 0 : R.un([0, 0, 15, -20]);
+        var vis = '<svg class="sch" viewBox="0 0 200 150" width="200" height="150" role="img" aria-label="une forme"><g fill="' + coul + '" stroke="#333" stroke-width="3" transform="rotate(' + rot + ' 100 75)">' + F[k][1] + '</g></svg>';
+        var ex = { carre: 'Un carré a 4 côtés de la même longueur.', rectangle: 'Un rectangle a 4 côtés : 2 longs et 2 courts.', triangle: 'Un triangle a 3 côtés.', rond: 'Un rond n\'a pas de côté ni de coin.' }[k];
+        return { cle: 'fo' + k + coul + rot, vis: vis, q: 'Quelle est cette forme ?', rep: k, choix: R.mel(Object.keys(F)).map(function (x) { return { t: F[x][0].replace(/^un /, '').replace(' (un cercle)', ''), v: x, dit: F[x][0] }; }), cols: 2, expl: ex };
+      } },
     { id: 'pluspetit', niv: 'CP', emoji: '⚖️', titre: 'Le plus grand', desc: 'Comparer deux nombres', audio: true,
       gen: function (R) { var a = R.ent(5, 99), b = R.un([permute(a), a + R.ent(1, 9), a - R.ent(1, 9)]); if (b === a || b < 0 || b > 100) b = a + 3; var g = R.ent(0, 1); return { cle: 'g' + Math.min(a, b) + '-' + Math.max(a, b) + g, q: g ? 'Touche le nombre le plus <b>grand</b>.' : 'Touche le nombre le plus <b>petit</b>.', rep: g ? Math.max(a, b) : Math.min(a, b), choix: ch(R.mel([a, b])), cols: 2 }; } },
     { id: 'doubles', niv: 'CP', emoji: '👯', titre: 'Doubles et moitiés', desc: '2 fois plus, 2 fois moins', audio: true,
