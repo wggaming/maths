@@ -19,3 +19,7 @@ Prix discrets (consigne de Matthieu) : aucun prix sur la page ; il n'apparaît q
 Paiement et codes : Worker Cloudflare `dictee-ia` (dépôt wggaming/dictee, actions `acheter_jeu` avec `produit: 'maths'`, `retour`, `verifier`). Le code est enregistré dans le navigateur, par site.
 Statistiques : GoatCounter, chemins et événements préfixés `maths`.
 Tests : `python3 -m http.server 8080` puis `node test/test.mjs maths` (390 px, paiement simulé).
+
+## Pages par classe (référencement)
+
+`maths-cp.html` … `maths-cm2.html` sont générées par `romulus/seo/pages-classes.py` (fichiers du projet) à partir des sections « Au CP… » de `index.html`. Après chaque `build.py`, relancer ce script : sinon les liens « Par classe » et les 5 URL du sitemap disparaissent.
