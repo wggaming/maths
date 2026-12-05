@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://maths.wagramconseil.fr/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://maths.wagramconseil.fr/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://maths.wagramconseil.fr/legal.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://maths.wagramconseil.fr/maths-cp.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://maths.wagramconseil.fr/maths-cp.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://maths.wagramconseil.fr/maths-ce1.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://maths.wagramconseil.fr/maths-ce2.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://maths.wagramconseil.fr/maths-cm1.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://maths.wagramconseil.fr/maths-cm1.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://maths.wagramconseil.fr/maths-cm2.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://maths.wagramconseil.fr/suites-motifs-ordinaux-cp.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://maths.wagramconseil.fr/coder-un-deplacement-cp.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://maths.wagramconseil.fr/comparer-des-longueurs-cp.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://maths.wagramconseil.fr/probabilites-cm1.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://maths.wagramconseil.fr/algebre-nombre-cache-cm1.html</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>

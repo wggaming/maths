@@ -20,7 +20,12 @@ Clic sur un jeu verrouillé (`verrou()` dans moteur.js) : tant qu'il reste des p
 Paiement et codes : Worker Cloudflare `dictee-ia` (dépôt wggaming/dictee, actions `acheter_jeu` avec `produit: 'maths'`, `retour`, `verifier`). Le code est enregistré dans le navigateur, par site.
 Statistiques : GoatCounter, chemins et événements préfixés `maths`.
 Tests : `python3 -m http.server 8080` puis `node test/test.mjs maths` (390 px, paiement simulé).
+Fautes de français : `node test/accords.mjs` (génère 400 questions par atelier ; échoue sur « de le », « de étoiles », « 1 dizaines », « la boîte… laisse-t-il », espace avant un point). Lancé sur chaque PR (`.github/workflows/fautes.yml`). Règle : zéro faute dans un jeu d'apprentissage ; un gabarit à nom variable porte le genre et le nombre du nom (`'f'`, `'mp'`…) pour accorder pronoms et adjectifs, ou se tourne sans pronom.
 
 ## Pages par classe (référencement)
 
 `maths-cp.html` … `maths-cm2.html` sont générées par `romulus/seo/pages-classes.py` (fichiers du projet) à partir des sections « Au CP… » de `index.html`. Après chaque `build.py`, relancer ce script : sinon les liens « Par classe » et les 5 URL du sitemap disparaissent.
+
+## Pages « notion » (nouveaux programmes CP et CM1)
+
+Une page par nouveau jeu (ex. `probabilites-cm1.html`, `conducteurs-isolants-cm1.html`) : règle, exemples tirés du vrai jeu, FAQ, bouton « Jouer » vers `./?jeu=<id>#<classe>` (moteur.js ouvre la bonne classe et met le jeu en avant, mesure `lien-jeu-<id>`). Générées par `romulus/seo/pages-notions.py` (fichiers du projet), qui ajoute aussi le bloc « une fiche par notion » dans les pages de classe et les URL du sitemap. À relancer APRÈS `pages-classes.py`.
