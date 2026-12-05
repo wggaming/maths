@@ -122,3 +122,22 @@ Object.assign(window.PLUS, {
   'durees-ce2': `<p>Pour calculer une durée, on compte de l'heure de début jusqu'à l'heure de fin, en passant par les heures rondes : de 14 h 30 à 16 h, c'est 30 min + 1 h = 1 h 30.</p>
 <p>N'oublie pas : 1 h = <b>60</b> minutes, une demi-heure = 30 min, un quart d'heure = 15 min.</p>`
 });
+
+Object.assign(window.PLUS, {
+  /* ---------- nouveaux jeux CP et CM1 ---------- */
+  'motifs': `<p>Dans une <b>suite organisée</b>, un motif se répète toujours dans le même ordre (rouge, bleu, rouge, bleu…). Pour trouver le suivant, on cherche le motif, puis on le continue.</p>
+<p>Les <b>nombres ordinaux</b> disent la place : 1<sup>er</sup> (premier), 2<sup>e</sup> (deuxième), 3<sup>e</sup> (troisième)… On compte toujours depuis le point de départ.</p>`,
+  'deplacements': `<p>Un déplacement se <b>code</b> avec des flèches : chaque flèche fait avancer d'une case (→ à droite, ← à gauche, ↑ vers le haut, ↓ vers le bas).</p>
+<p>Astuce : suis le chemin avec le doigt, une flèche après l'autre. C'est aussi la base de la programmation des robots.</p>`,
+  'longueurs-cp': `<p>Pour comparer deux longueurs, il faut regarder où chaque objet <b>commence</b> et où il <b>finit</b>. Le plus simple : les aligner sur un même point de départ, comme avec une règle.</p>`,
+  'hasard': `<p>Une expérience est <b>aléatoire</b> quand on ne peut pas savoir à l'avance ce qui va sortir (dé, pièce, boule tirée d'un sac).</p>
+<ul><li><b>Impossible</b> : cela ne peut pas arriver (obtenir 7 avec un dé à 6 faces).</li>
+<li><b>Certain</b> : cela arrive à coup sûr.</li>
+<li><b>Une chance sur deux</b> : autant de chances que cela arrive ou non (pile ou face).</li>
+<li><b>Probable</b> ou <b>peu probable</b> : beaucoup ou peu de chances.</li></ul>
+<p>Plus il y a de boules d'une couleur dans le sac, plus elle a de chances de sortir.</p>`,
+  'nombre-cache': `<p>En algèbre, on cherche un <b>nombre inconnu</b>, représenté par un « ? » ou une lettre (n).</p>
+<ul><li>Égalité à trou : ? × 100 = 4 700, donc ? = 47.</li>
+<li>Programme de calcul : on fait les étapes dans l'ordre (× 5, puis + 3).</li>
+<li>Pour retrouver le nombre de départ, on remonte le programme en faisant l'inverse : on enlève ce qu'on a ajouté, puis on divise.</li></ul>`
+});
