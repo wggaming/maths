@@ -9,6 +9,24 @@
   var fr = function (n, d) { return '<span class="fr"><span>' + n + '</span><span>' + d + '</span></span>'; };
   var svg = function (w, h, c) { return '<svg class="sch" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" role="img">' + c + '</svg>'; };
 
+  /* ---------- nouveaux jeux CP et CM1 (programmes BO n° 41 du 31 octobre 2024 au CP ; cycle 3 en vigueur en CM1 depuis la rentrée 2025 : probabilités et algèbre) ---------- */
+  var MOTIFS = [['🔴', '🔵', '🟡', '🟢'], ['🐱', '🐶', '🐰', '🐻'], ['⭐', '🌙', '☀️', '☁️'], ['🍎', '🍌', '🍐', '🍇'], ['🔺', '🟦', '⚪', '🟩']];
+  var ORDS = ['premier', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième'];
+  var OBJ_D = ['🍎', '⭐', '🎈', '🌸', '🐟', '🍪', '⚽', '🎁'];
+  var DIRS = [[1, 0, '→', 'à droite'], [-1, 0, '←', 'à gauche'], [0, -1, '↑', 'vers le haut'], [0, 1, '↓', 'vers le bas']];
+  function quadrillage(sx, sy, pos) {
+    var u = 52, c = '';
+    for (var i = 0; i <= 5; i++) c += '<line x1="' + (4 + i * u) + '" y1="4" x2="' + (4 + i * u) + '" y2="' + (4 + 5 * u) + '" class="t"/><line x1="4" y1="' + (4 + i * u) + '" x2="' + (4 + 5 * u) + '" y2="' + (4 + i * u) + '" class="t"/>';
+    c += '<text x="' + (4 + sx * u + u / 2) + '" y="' + (4 + sy * u + u / 2 + 12) + '" text-anchor="middle" style="font-size:34px">🤖</text>';
+    pos.forEach(function (p) { c += '<text x="' + (4 + p[0] * u + u / 2) + '" y="' + (4 + p[1] * u + u / 2 + 11) + '" text-anchor="middle" style="font-size:30px">' + p[2] + '</text>'; });
+    return svg(268, 268, c);
+  }
+  var RUBANS = [['#ef476f', 'rouge'], ['#4d96ff', 'bleu'], ['#06d6a0', 'vert'], ['#ffc300', 'jaune']];
+  var COUL = [['🔴', 'rouge'], ['🔵', 'bleue'], ['🟢', 'verte'], ['🟡', 'jaune']];
+  var PROBA = ['impossible', 'peu probable', 'une chance sur deux', 'probable', 'certain'];
+  var DE = [['On lance un dé à 6 faces. Obtenir 7, c\'est…', 'impossible', 'Un dé à 6 faces va de 1 à 6 : le 7 ne peut pas sortir.'], ['On lance un dé à 6 faces. Obtenir un nombre entre 1 et 6, c\'est…', 'certain', 'Toutes les faces vont de 1 à 6 : ça arrive à coup sûr.'], ['On lance un dé à 6 faces. Obtenir un nombre pair, c\'est…', 'une chance sur deux', '3 faces paires (2, 4, 6) sur 6 faces : une chance sur deux.'], ['On lance un dé à 6 faces. Obtenir 6, c\'est…', 'peu probable', 'Une seule face sur 6.'], ['On lance un dé à 6 faces. Obtenir plus que 1, c\'est…', 'probable', '5 faces sur 6 conviennent (2, 3, 4, 5, 6).'], ['On lance une pièce. Obtenir pile, c\'est…', 'une chance sur deux', 'Pile ou face : deux issues qui ont autant de chances.'], ['On lance un dé à 6 faces. Obtenir 0, c\'est…', 'impossible', 'Il n\'y a pas de 0 sur un dé.']];
+  function sac(l) { return '<div style="font-size:30px;line-height:1.3;letter-spacing:3px;max-width:300px;margin:auto;padding:8px 10px;border:3px solid #a0522d;border-radius:18px 18px 40px 40px">' + l.join('') + '</div>'; }
+
   /* ---------- dessins ---------- */
   function dizaines(n) {
     var d = Math.floor(n / 10), u = n % 10, c = '', x = 6, s = 14;
@@ -107,6 +125,34 @@
       gen: function (R) { var a = R.ent(5, 99), b = R.un([permute(a), a + R.ent(1, 9), a - R.ent(1, 9)]); if (b === a || b < 0 || b > 100) b = a + 3; var g = R.ent(0, 1); return { cle: 'g' + Math.min(a, b) + '-' + Math.max(a, b) + g, q: g ? 'Touche le nombre le plus <b>grand</b>.' : 'Touche le nombre le plus <b>petit</b>.', rep: g ? Math.max(a, b) : Math.min(a, b), choix: ch(R.mel([a, b])), cols: 2 }; } },
     { id: 'doubles', niv: 'CP', emoji: '👯', titre: 'Doubles et moitiés', desc: '2 fois plus, 2 fois moins', audio: true,
       gen: function (R) { var n = R.ent(1, 10); return R.ent(0, 1) ? { cle: 'db' + n, vis: grille('🟣', n) + grille('🟣', n), q: 'Quel est le double de ' + n + ' ?', rep: 2 * n, saisie: 'nombre', expl: n + ' + ' + n + ' = ' + 2 * n } : { cle: 'mo' + n, vis: grille('🟢', 2 * n), q: 'Quelle est la moitié de ' + 2 * n + ' ?', rep: n, saisie: 'nombre', expl: n + ' + ' + n + ' = ' + 2 * n + ', donc la moitié de ' + 2 * n + ' est ' + n + '.' }; } },
+    { id: 'motifs', niv: 'CP', emoji: '🔁', titre: 'Les suites de motifs', desc: 'Qui vient après ? Le 3e, le 5e…', audio: true,
+      gen: function (R) { var set = R.mel(R.un(MOTIFS));
+        if (R.ent(0, 2) === 0) { var l = R.tirer(MOTIFS[0].concat(MOTIFS[1]), R.ent(5, 6)), k = R.ent(1, l.length);
+          return { cle: 'or' + l.join('') + k, vis: '<div style="font-size:34px">👉 ' + l.join(' ') + '</div>', q: 'Touche le ' + (k === 1 ? '1<sup>er</sup>' : k + '<sup>e</sup>') + ' en partant de la gauche.', dit: 'Touche le ' + ORDS[k - 1] + ', en partant de la gauche.', rep: l[k - 1], choix: R.mel(l.slice()).map(function (e) { return { t: '<span style="font-size:32px">' + e + '</span>', v: e }; }), cols: 3, expl: 'On compte à partir de la gauche : 1<sup>er</sup>, 2<sup>e</sup>, 3<sup>e</sup>… Le ' + (k === 1 ? '1<sup>er</sup>' : k + '<sup>e</sup>') + ' est ' + l[k - 1] + '.' }; }
+        var sch = R.un(['AB', 'ABC', 'AAB', 'ABB', 'ABC']), m = sch.split('').map(function (c) { return set[c.charCodeAt(0) - 65]; }), L = R.ent(5, 8), s = [];
+        for (var i = 0; i < L; i++) s.push(m[i % m.length]);
+        var rep = m[L % m.length];
+        return { cle: 'mo' + s.join(''), vis: '<div style="font-size:32px">' + s.join(' ') + ' ❓</div>', q: 'Qu\'est-ce qui vient après ?', dit: 'Regarde bien la suite. Qu\'est-ce qui vient après ?', rep: rep, choix: R.qcm(rep, set, 3).map(function (e) { return { t: '<span style="font-size:32px">' + e + '</span>', v: e }; }), cols: 3, expl: 'Le motif ' + m.join(' ') + ' se répète : après vient ' + rep + '.' }; } },
+    { id: 'deplacements', niv: 'CP', emoji: '🤖', titre: 'Coder un déplacement', desc: 'Le robot suit les flèches', audio: true,
+      gen: function (R) { var sx, sy, x, y, ch, essais = 0;
+        do { sx = R.ent(0, 4); sy = R.ent(0, 4); x = sx; y = sy; ch = []; var n = R.ent(2, 4), dern = null;
+          for (var k = 0; k < n; k++) { var ok = DIRS.filter(function (d) { var nx = x + d[0], ny = y + d[1]; return nx >= 0 && nx <= 4 && ny >= 0 && ny <= 4 && !(dern && d[0] === -dern[0] && d[1] === -dern[1]); }), d = R.un(ok); x += d[0]; y += d[1]; ch.push(d); dern = d; }
+        } while (x === sx && y === sy && essais++ < 50);
+        var obj = R.tirer(OBJ_D, 4), pos = [[x, y, obj[0]]], pris = {}; pris[sx + ',' + sy] = 1; pris[x + ',' + y] = 1;
+        /* leurres : d'abord les cases où l'on arrive en se trompant d'une flèche (droite/gauche ou haut/bas inversés) */
+        var pieges = [];
+        ch.forEach(function (d, i) { var px = sx, py = sy; ch.forEach(function (e, j) { var f = j === i ? [-e[0], -e[1]] : e; px += f[0]; py += f[1]; }); if (px >= 0 && px <= 4 && py >= 0 && py <= 4) pieges.push([px, py]); });
+        R.mel(pieges).concat(R.mel([[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [0, 4], [4, 0], [2, 0], [0, 2], [4, 2], [2, 4], [1, 3], [3, 1]])).forEach(function (p) { if (pos.length < 4 && !pris[p[0] + ',' + p[1]]) { pris[p[0] + ',' + p[1]] = 1; pos.push([p[0], p[1], obj[pos.length]]); } });
+        var code = ch.map(function (d) { return d[2]; }).join(' ');
+        return { cle: 'dp' + sx + sy + code, vis: quadrillage(sx, sy, pos) + '<div style="font-size:34px;font-weight:700;letter-spacing:6px">' + code + '</div>', q: 'Le robot avance d\'une case pour chaque flèche. Où arrive-t-il ?', dit: 'Le robot avance d\'une case pour chaque flèche. Sur quoi arrive-t-il ?', rep: obj[0], choix: R.mel(pos.map(function (p) { return p[2]; })).map(function (e) { return { t: '<span style="font-size:34px">' + e + '</span>', v: e }; }), expl: ch.map(function (d) { return 'une case ' + d[3]; }).join(', puis ') + ' : le robot arrive sur ' + obj[0] + '.' }; } },
+    { id: 'longueurs-cp', niv: 'CP', emoji: '🎀', titre: 'Le plus long', desc: 'Comparer des longueurs', audio: true,
+      gen: function (R) { var c = R.tirer(RUBANS, 3), L = [], g = R.ent(0, 1), aligne = R.ent(0, 2) === 0;
+        while (L.length < 3) { var v = R.ent(70, 290); if (L.every(function (w) { return Math.abs(w - v) >= 28; })) L.push(v); }
+        var s = '', x0 = [];
+        for (var i = 0; i < 3; i++) { var x = aligne ? 8 : R.ent(8, 318 - L[i]); x0.push(x); s += '<rect x="' + x + '" y="' + (10 + i * 42) + '" width="' + L[i] + '" height="20" rx="6" fill="' + c[i][0] + '"/>'; }
+        var k = L.indexOf(g ? Math.max.apply(null, L) : Math.min.apply(null, L));
+        return { cle: 'lg' + L.join('-') + g, vis: svg(326, 136, s), q: 'Touche le ruban le plus <b>' + (g ? 'long' : 'court') + '</b>.', dit: 'Touche le ruban le plus ' + (g ? 'long' : 'court') + '.', rep: c[k][1], choix: c.map(function (x) { return { t: '<span style="display:inline-block;width:30px;height:14px;border-radius:4px;background:' + x[0] + '"></span> ' + x[1], v: x[1] }; }), cols: 1, expl: 'Le ruban ' + c[k][1] + ' est le plus ' + (g ? 'long' : 'court') + '. Pour comparer, on regarde où chaque ruban commence ET où il finit.' }; } },
+
     { id: 'monnaie', niv: 'CP', emoji: '💶', titre: 'La monnaie', desc: 'Pièces et billets en euros', audio: true,
       gen: function (R) { var l = [], t = 0, k = R.ent(2, 4); for (var i = 0; i < k; i++) { var v = R.un([1, 1, 2, 2, 5, 10]); l.push(v); t += v; } l.sort(function (a, b) { return b - a; }); return { cle: 'm' + l.join(','), vis: argent(l), q: 'Combien d\'euros en tout ?', rep: t, saisie: 'nombre', expl: l.join(' + ') + ' = ' + t + ' €' }; } },
     { id: 'heure-cp', niv: 'CP', emoji: '🕒', titre: 'Lire l\'heure', desc: 'Les heures pile et la demie', audio: true,
@@ -195,6 +241,30 @@
     { id: 'mesures', niv: 'CM1', emoji: '📐', titre: 'Les mesures', desc: 'km, m, cm, kg, g, L, cL',
       gen: function (R) { var t = R.un([['km', 'm', 1000], ['m', 'cm', 100], ['m', 'mm', 1000], ['cm', 'mm', 10], ['kg', 'g', 1000], ['L', 'cL', 100], ['L', 'mL', 1000], ['h', 'min', 60]]), a = R.ent(2, 9), v = a * t[2];
         return { cle: 'ms' + a + t[0] + t[1], vis: a + ' ' + t[0] + ' = ? ' + t[1], q: 'Combien de ' + t[1] + ' ?', rep: v, choix: ch(R.qcm(v, [a * 10, a * 100, a * 1000, a * 60, a * 10000].filter(function (x) { return x !== v; }), 4)), expl: '1 ' + t[0] + ' = ' + nb(t[2]) + ' ' + t[1] + ', donc ' + a + ' ' + t[0] + ' = ' + nb(v) + ' ' + t[1] + '.' }; } },
+    { id: 'hasard', niv: 'CM1', emoji: '🎲', titre: 'Le hasard', desc: 'Impossible, probable, certain…',
+      gen: function (R) { var t = R.ent(0, 5);
+        if (t === 0) { var d = R.un(DE); return { cle: 'de' + d[0], vis: '<span style="font-size:60px">' + (/pièce/.test(d[0]) ? '🪙' : '🎲') + '</span>', q: esc(d[0]), rep: d[1], choix: R.qcm(d[1], R.mel(PROBA), 4).map(function (x) { return { t: x, v: x }; }), cols: 1, expl: esc(d[2]) }; }
+        var c = R.mel(COUL.slice());
+        if (t === 1) { var n = R.mel([1, 2, 3, 4, 5, 6]).slice(0, 3), m = Math.max.apply(null, n), b = [];
+          n.forEach(function (k, i) { for (var j = 0; j < k; j++) b.push(c[i][0]); });
+          return { cle: 'hm' + n.join('-'), vis: sac(R.mel(b)), q: 'On tire une boule sans regarder. Quelle couleur a le plus de chances de sortir ?', rep: c[n.indexOf(m)][1], choix: c.slice(0, 3).map(function (x) { return { t: x[0] + ' ' + x[1], v: x[1] }; }), cols: 1, expl: 'Il y a ' + m + ' boules ' + c[n.indexOf(m)][1] + 's, plus que de chaque autre couleur.' }; }
+        var cas = R.un(PROBA), X = c[0], bag = [], tot, nx;
+        if (cas === 'certain') { nx = R.ent(3, 8); tot = nx; }
+        else if (cas === 'impossible') { tot = R.ent(4, 9); nx = 0; }
+        else if (cas === 'une chance sur deux') { nx = R.ent(2, 5); tot = 2 * nx; }
+        else if (cas === 'probable') { tot = R.ent(5, 10); nx = R.ent(Math.ceil(3 * tot / 4), tot - 1); }
+        else { tot = R.ent(5, 10); nx = R.ent(1, Math.floor(tot / 4)); }
+        for (var i = 0; i < nx; i++) bag.push(X[0]);
+        for (var j = nx; j < tot; j++) bag.push(c[1 + (j % 2 && tot - nx > 1 ? 1 : 0)][0]);
+        return { cle: 'hs' + cas + nx + '/' + tot, vis: sac(R.mel(bag)), q: 'On tire une boule au hasard dans ce sac. Tirer une boule ' + X[1] + ', c\'est…', rep: cas, choix: R.qcm(cas, R.mel(PROBA), 4).map(function (x) { return { t: x, v: x }; }), cols: 1,
+          expl: nx + ' boule' + (nx > 1 ? 's' : '') + ' ' + X[1] + (nx > 1 ? 's' : '') + ' sur ' + tot + ' : ' + { impossible: 'il n\'y en a aucune, cela ne peut pas arriver.', certain: 'toutes les boules sont ' + X[1] + 's, cela arrive à coup sûr.', 'une chance sur deux': 'exactement la moitié des boules.', probable: 'presque toutes les boules, cela a beaucoup de chances d\'arriver.', 'peu probable': 'très peu de boules, cela a peu de chances d\'arriver.' }[cas] }; } },
+    { id: 'nombre-cache', niv: 'CM1', emoji: '🕵️', titre: 'Le nombre caché', desc: 'Égalités à trou, programmes de calcul',
+      gen: function (R) { var t = R.ent(0, 3), k, n, a;
+        if (t === 0) { k = R.un([10, 100, 1000]); n = R.ent(3, 99); return R.ent(0, 1) ? { cle: 'eg' + n + 'x' + k, q: '<b>? × ' + nb(k) + ' = ' + nb(n * k) + '</b><br>Quel est le nombre caché ?', rep: n, saisie: 'nombre', expl: nb(n) + ' × ' + nb(k) + ' = ' + nb(n * k) } : { cle: 'ek' + n + 'x' + k, q: '<b>' + nb(n) + ' × ? = ' + nb(n * k) + '</b><br>Quel est le nombre caché ?', rep: k, saisie: 'nombre', expl: nb(n) + ' × ' + nb(k) + ' = ' + nb(n * k) }; }
+        if (t === 1) { n = R.ent(11, 40); a = R.ent(1, 9); return { cle: 'pc' + n + '+' + a, q: 'Programme de calcul :<br>Je choisis <b>' + n + '</b>.<br>Je le multiplie par 5.<br>J\'ajoute ' + a + '.<br>Quel nombre j\'obtiens ?', rep: 5 * n + a, saisie: 'nombre', expl: n + ' × 5 = ' + 5 * n + ', puis ' + 5 * n + ' + ' + a + ' = ' + (5 * n + a) + '.' }; }
+        if (t === 2) { k = R.un([10, 100]); n = R.ent(3, 60); a = R.ent(1, 9); return { cle: 'pi' + n + 'x' + k + '+' + a, q: 'Je pense à un nombre. Je le multiplie par ' + k + ', puis j\'ajoute ' + a + ' : j\'obtiens <b>' + nb(n * k + a) + '</b>.<br>Quel est mon nombre ?', rep: n, saisie: 'nombre', expl: 'On remonte le programme : ' + nb(n * k + a) + ' − ' + a + ' = ' + nb(n * k) + ', puis ' + nb(n * k) + ' ÷ ' + k + ' = ' + n + '.' }; }
+        n = R.ent(3, 19); k = R.un([5, 10]); a = R.ent(1, 9); return { cle: 'le' + n + 'x' + k + '+' + a, q: 'On sait que <b>n = ' + n + '</b>.<br>Combien vaut <b>' + k + ' × n + ' + a + '</b> ?', rep: k * n + a, saisie: 'nombre', expl: k + ' × ' + n + ' = ' + k * n + ', puis + ' + a + ' = ' + (k * n + a) + '. La lettre n remplace un nombre.' }; } },
+
     { id: 'durees', niv: 'CM1', emoji: '⏱️', titre: 'Heures et durées', desc: 'À quelle heure ça finit ?',
       gen: function (R) { var h = R.ent(8, 18), m = R.un([0, 10, 15, 20, 30, 35, 40, 45, 50]), dh = R.ent(0, 2), dm = R.un([15, 20, 30, 40, 45, 50]); var f = h * 60 + m + dh * 60 + dm; var t = function (x) { var hh = Math.floor(x / 60), mm = x % 60; return hh + ' h ' + (mm < 10 ? '0' : '') + mm; };
         var act = R.un(['Le film', 'Le match', 'La balade', 'Le spectacle', 'Le trajet en train']);
