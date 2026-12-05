@@ -83,7 +83,7 @@
       var t = R.ent(0, 3), a, b, c, q, rep, ex, e;
       if (niv === 'CP') {
         if (t === 0) { a = R.ent(5, 12); b = R.ent(1, a - 1); e = '🎁'; q = 'Le Père Noël a ' + a + ' cadeaux dans sa hotte. Il en dépose ' + b + ' sous le sapin. Combien en reste-t-il dans la hotte ?'; rep = a - b; ex = a + ' − ' + b + ' = ' + rep; }
-        else if (t === 1) { a = R.ent(2, 9); b = R.ent(1, 9); e = '🎄'; q = 'Sur le sapin, il y a ' + a + ' boules rouges et ' + b + ' boules dorées. Combien de boules en tout ?'; rep = a + b; ex = a + ' + ' + b + ' = ' + rep; }
+        else if (t === 1) { a = R.ent(2, 9); b = R.ent(2, 9); e = '🎄'; q = 'Sur le sapin, il y a ' + a + ' boules rouges et ' + b + ' boules dorées. Combien de boules en tout ?'; rep = a + b; ex = a + ' + ' + b + ' = ' + rep; }
         else if (t === 2) { a = R.ent(1, 9); e = '⭐'; q = 'Il faut 10 étoiles pour décorer la classe. On en a déjà ' + a + '. Combien en manque-t-il ?'; rep = 10 - a; ex = a + ' + ' + rep + ' = 10'; }
         else { a = R.ent(2, 5); e = '🧦'; q = 'Il y a ' + a + ' chaussettes devant la cheminée. Dans chacune, 2 bonbons. Combien de bonbons en tout ?'; rep = a * 2; ex = a + ' fois 2 = ' + rep + ' (c\'est le double de ' + a + ')'; }
       } else if (niv === 'CE1') {
