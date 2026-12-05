@@ -76,8 +76,45 @@
   var ch = function (l) { return l.map(function (v) { return { t: nb(v), v: v }; }); };
   var permute = function (n) { var s = String(n); return s.length === 2 && s[0] !== s[1] && s[1] !== '0' ? +(s[1] + s[0]) : n + 20; };
 
+
+  /* ---------- Calculs de Noël (en tête de chaque classe en décembre ; réplique de l'atelier « L'hiver » de sciences) ---------- */
+  function noel(niv) {
+    return function (R) {
+      var t = R.ent(0, 3), a, b, c, q, rep, ex, e;
+      if (niv === 'CP') {
+        if (t === 0) { a = R.ent(5, 12); b = R.ent(1, a - 1); e = '🎁'; q = 'Le Père Noël a ' + a + ' cadeaux dans sa hotte. Il en dépose ' + b + ' sous le sapin. Combien en reste-t-il dans la hotte ?'; rep = a - b; ex = a + ' − ' + b + ' = ' + rep; }
+        else if (t === 1) { a = R.ent(2, 9); b = R.ent(1, 9); e = '🎄'; q = 'Sur le sapin, il y a ' + a + ' boules rouges et ' + b + ' boules dorées. Combien de boules en tout ?'; rep = a + b; ex = a + ' + ' + b + ' = ' + rep; }
+        else if (t === 2) { a = R.ent(1, 9); e = '⭐'; q = 'Il faut 10 étoiles pour décorer la classe. On en a déjà ' + a + '. Combien en manque-t-il ?'; rep = 10 - a; ex = a + ' + ' + rep + ' = 10'; }
+        else { a = R.ent(2, 5); e = '🧦'; q = 'Il y a ' + a + ' chaussettes devant la cheminée. Dans chacune, 2 bonbons. Combien de bonbons en tout ?'; rep = a * 2; ex = a + ' fois 2 = ' + rep + ' (c\'est le double de ' + a + ')'; }
+      } else if (niv === 'CE1') {
+        if (t === 0) { a = R.ent(21, 59); b = R.ent(11, 39); e = '🎄'; q = 'Il y a ' + a + ' boules sur le sapin et ' + b + ' encore dans la boîte. Combien de boules en tout ?'; rep = a + b; ex = a + ' + ' + b + ' = ' + rep; }
+        else if (t === 1) { a = R.ent(2, 9); e = '🦌'; q = 'Le traîneau est tiré par ' + a + ' rennes. Chaque renne a 4 pattes. Combien de pattes en tout ?'; rep = a * 4; ex = a + ' × 4 = ' + rep; }
+        else if (t === 2) { a = 24; b = R.ent(5, 20); e = '📅'; q = 'Le calendrier de l\'Avent a 24 cases. ' + (b) + ' sont déjà ouvertes. Combien en reste-t-il à ouvrir ?'; rep = a - b; ex = '24 − ' + b + ' = ' + rep; }
+        else { a = R.ent(2, 6) * 10; b = R.ent(1, 4) * 5; e = '🍪'; q = 'Maman a fait ' + a + ' petits sablés de Noël. On en mange ' + b + '. Combien en reste-t-il ?'; rep = a - b; ex = a + ' − ' + b + ' = ' + rep; }
+      } else if (niv === 'CE2') {
+        if (t === 0) { a = R.ent(3, 9); b = R.ent(4, 9); e = '🧝'; q = 'Un lutin emballe ' + a + ' cadeaux par heure. Combien en emballe-t-il en ' + b + ' heures ?'; rep = a * b; ex = a + ' × ' + b + ' = ' + rep; }
+        else if (t === 1) { a = R.ent(3, 8); b = R.ent(2, 4) * a; c = R.ent(2, 4); e = '🍫'; q = 'On partage ' + (a * c) + ' chocolats entre ' + c + ' enfants, à parts égales. Combien de chocolats pour chacun ?'; rep = a; ex = (a * c) + ' ÷ ' + c + ' = ' + a; }
+        else if (t === 2) { a = R.ent(12, 35); b = R.ent(5, 15); e = '💶'; q = 'Un jeu coûte ' + a + ' € et un livre ' + b + ' €. Combien coûtent les deux cadeaux ?'; rep = a + b; ex = a + ' + ' + b + ' = ' + rep + ' €'; }
+        else { a = R.ent(125, 480); b = R.ent(100, a - 20); e = '✉️'; q = 'Le Père Noël a reçu ' + a + ' lettres. Il en a lu ' + b + '. Combien lui en reste-t-il à lire ?'; rep = a - b; ex = a + ' − ' + b + ' = ' + rep; }
+      } else if (niv === 'CM1') {
+        if (t === 0) { c = R.ent(4, 9); a = c * R.ent(6, 12) + R.ent(1, c - 1); e = '🍬'; q = 'On range ' + a + ' papillotes par sachets de ' + c + '. Combien de sachets complets ?'; rep = Math.floor(a / c); ex = a + ' ÷ ' + c + ' = ' + rep + ', reste ' + (a % c); }
+        else if (t === 1) { a = R.ent(1, 3); b = R.un([15, 30, 45]); c = R.un([18, 19, 20]); e = '⏰'; q = 'Le repas de Noël commence à ' + c + ' h. Il dure ' + a + ' h ' + b + ' min. À quelle heure finit-il ? (donne l\'heure, sans les minutes)'; rep = c + a; ex = c + ' h + ' + a + ' h ' + b + ' min = ' + (c + a) + ' h ' + b + ' min'; }
+        else if (t === 2) { a = R.ent(3, 9); b = R.ent(11, 25); e = '🎁'; q = 'Chaque cadeau demande ' + b + ' cm de ruban. Combien de cm pour ' + a + ' cadeaux ?'; rep = a * b; ex = b + ' × ' + a + ' = ' + rep + ' cm'; }
+        else { a = R.ent(2, 9) * 100; e = '🎄'; b = R.ent(1, 3); q = 'Un sapin de ' + b + ' m mesure combien de centimètres ?'; rep = b * 100; ex = '1 m = 100 cm, donc ' + b + ' m = ' + rep + ' cm'; if (R.ent(0, 1)) { q = 'La guirlande mesure ' + a + ' cm. Combien de mètres ?'; rep = a / 100; ex = a + ' cm = ' + (a / 100) + ' m (100 cm = 1 m)'; } }
+      } else {
+        if (t === 0) { c = R.un([[4, 8], [4, 12], [4, 16], [6, 12], [8, 16], [6, 18]]); a = c[0]; c = c[1]; b = R.un([150, 200, 250]); e = '🍰'; q = 'Pour une bûche pour ' + a + ' personnes, il faut ' + b + ' g de chocolat. Combien de grammes pour ' + c + ' personnes ?'; rep = b / a * c; ex = b + ' ÷ ' + a + ' × ' + c + ' = ' + rep + ' g'; }
+        else if (t === 1) { a = R.un([20, 40, 60, 80]); b = R.un([10, 25, 50]); e = '🏷️'; q = 'Un jouet coûte ' + a + ' €. Il est soldé à −' + b + ' %. Combien coûte-t-il maintenant ?'; rep = a - a * b / 100; ex = b + ' % de ' + a + ' = ' + (a * b / 100) + ' €, donc ' + a + ' − ' + (a * b / 100) + ' = ' + rep + ' €'; }
+        else if (t === 2) { a = R.un([3, 4, 5]); b = R.ent(12, 30); e = '🛷'; q = 'Le traîneau parcourt ' + b + ' km en ' + a + ' minutes. À cette vitesse, combien de km en ' + (a * 4) + ' minutes ?'; rep = b * 4; ex = (a * 4) + ' min, c\'est 4 fois ' + a + ' min : ' + b + ' × 4 = ' + rep + ' km'; }
+        else { a = R.ent(2, 4); b = R.un([0.5, 0.25, 0.75]); e = '🥛'; q = 'Une recette de chocolat chaud demande ' + String(b).replace('.', ',') + ' L de lait par personne. Combien de litres pour ' + (a * 4) + ' personnes ?'; rep = b * a * 4; ex = String(b).replace('.', ',') + ' × ' + (a * 4) + ' = ' + nb(rep) + ' L'; }
+      }
+      var leurres = [rep + 1, rep - 1, rep + 10, rep - 10, rep + 2, rep * 2].filter(function (x) { return x > 0 && x !== rep; });
+      return { cle: 'noel' + niv + t + q.length + rep, vis: '<span style="font-size:clamp(56px,16vw,88px);line-height:1" aria-hidden="true">' + e + '</span>', q: q, rep: rep, choix: ch(R.qcm(rep, R.mel(leurres), 4)), cols: 2, expl: ex };
+    };
+  }
+
   var A = [
     /* ===================== CP ===================== */
+    { id: 'noel', niv: 'CP', emoji: '🎄', titre: 'Calculs de Noël', desc: 'Cadeaux, boules et chaussettes', audio: true, gen: noel('CP') },
     { id: 'compter', niv: 'CP', emoji: '🍎', titre: 'Compter', desc: 'Combien d\'objets ?', audio: true,
       gen: function (R) { var o = R.un(OBJ), n = R.ent(3, 20); return { cle: 'c' + n + o[0], vis: grille(o[0], n), q: 'Combien y a-t-il de ' + o[1] + ' ?', rep: n, choix: ch(R.qcm(n, R.mel([n - 1, n + 1, n - 2, n + 2, n + 5].filter(function (x) { return x > 0; })), 4)) }; } },
     { id: 'entendre', niv: 'CP', emoji: '👂', titre: 'Les nombres jusqu\'à 100', desc: 'J\'entends un nombre, je le trouve', audio: true,
@@ -113,6 +150,7 @@
       gen: function (R) { var h = R.ent(1, 12), m = R.un([0, 0, 30]); var t = function (h, m) { return h + ' h' + (m ? ' ' + m : ''); }; return { cle: 'h' + h + ':' + m, vis: horloge(h, m), q: 'Quelle heure est-il ?', dit: 'Quelle heure est-il ? La petite aiguille montre les heures.', rep: t(h, m), choix: R.qcm(t(h, m), [t(h, m ? 0 : 30), t(h % 12 + 1, m), t(m / 5 || 12, h === 12 ? 0 : h * 5 > 55 ? 0 : h * 5)], 4).map(function (x) { return { t: x, v: x, dit: x.replace(' h', ' heures') }; }), expl: 'La petite aiguille (rouge) montre ' + h + ', la grande (bleue) montre ' + (m ? 'le 6 : et demie.' : 'le 12 : pile.') }; } },
 
     /* ===================== CE1 ===================== */
+    { id: 'noel-ce1', niv: 'CE1', emoji: '🦌', titre: 'Calculs de Noël', desc: 'Rennes, calendrier de l\'Avent, sablés', audio: true, gen: noel('CE1') },
     { id: 'nombres-1000', niv: 'CE1', emoji: '💯', titre: 'Les nombres jusqu\'à 1 000', desc: 'J\'entends un nombre, je le trouve', audio: true,
       gen: function (R) { var n = R.ent(101, 999); if (R.ent(0, 2) === 0) n = Math.floor(n / 10) * 10 + R.un([0, 1, 7]); var s = String(n), inv = +(s[0] + s[2] + s[1]);
         return { cle: 'n1k' + n, vis: '<span aria-hidden="true">🔊</span>', q: 'Touche le nombre que tu entends.', dit: R.lettres(n), rep: n, choix: ch(R.qcm(n, [inv !== n ? inv : n + 100, n + 100 < 1000 ? n + 100 : n - 100, n + 10 < 1000 ? n + 10 : n - 10, n - 1], 4)), expl: nb(n) + ' : ' + R.lettres(n) + '.' }; } },
@@ -143,6 +181,7 @@
         return { cle: 'so' + x[0], q: x[2] + ' Qui suis-je ?', rep: x[0], choix: R.mel([x].concat(autres)).map(function (y) { return { t: '<span style="font-size:28px">' + y[1] + '</span> ' + y[0], v: y[0], dit: y[0] }; }), cols: 1, expl: x[1] + ' ' + x[0] + ' : ' + x[2] }; } },
 
     /* ===================== CE2 ===================== */
+    { id: 'noel-ce2', niv: 'CE2', emoji: '🧝', titre: 'Calculs de Noël', desc: 'L\'atelier des lutins', audio: true, gen: noel('CE2') },
     { id: 'nombres-10000', niv: 'CE2', emoji: '🔟', titre: 'Les nombres jusqu\'à 10 000', desc: 'J\'entends, je trouve', audio: true,
       gen: function (R) { var n = R.ent(1001, 9999); if (R.ent(0, 2) === 0) n = Math.floor(n / 100) * 100 + R.un([0, 5, 20]); var s = String(n);
         return { cle: 'n10k' + n, vis: '<span aria-hidden="true">🔊</span>', q: 'Touche le nombre que tu entends.', dit: R.lettres(n), rep: n, choix: ch(R.qcm(n, [+(s[0] + s[2] + s[1] + s[3]), n + 1000 < 10000 ? n + 1000 : n - 1000, n + 100 < 10000 ? n + 100 : n - 100, +(s[0] + '0' + s.slice(2))].filter(function (x) { return x > 999 && x !== n; }).concat([n + 10, n - 10]), 4)), expl: nb(n) + ' : ' + R.lettres(n) + '.' }; } },
@@ -164,6 +203,7 @@
         return { cle: 'dc' + h + m + d, q: 'Le goûter commence à <b>' + t(h * 60 + m) + '</b> et finit à <b>' + t(f) + '</b>. Combien de temps dure-t-il ?', rep: td(d), choix: R.qcm(td(d), [30, 60, 90, 120, 15, 45, 100].filter(function (x) { return x !== d; }).map(td), 4).map(function (x) { return { t: x, v: x }; }), cols: 2, expl: 'De ' + t(h * 60 + m) + ' à ' + t(f) + ' : ' + td(d) + '. Rappel : 1 h = 60 min.' }; } },
 
     /* ===================== CM1 ===================== */
+    { id: 'noel-cm1', niv: 'CM1', emoji: '🍬', titre: 'Problèmes de Noël', desc: 'Papillotes, ruban, repas de fête', gen: noel('CM1') },
     { id: 'fractions', niv: 'CM1', emoji: '🍕', titre: 'Les fractions', desc: 'Quelle part est coloriée ?',
       gen: function (R) { var d = R.un([2, 3, 4, 5, 6, 8, 10]), n = R.ent(1, d - 1); var c = [[n, d], [d, n], [n, d + 1], [d - n, d], [n + 1, d]].filter(function (x, i) { return i === 0 || x[0] !== n || x[1] !== d; });
         var vu = {}, l = []; c.forEach(function (x) { var k = x[0] + '/' + x[1]; if (!vu[k] && l.length < 4) { vu[k] = 1; l.push({ t: fr(x[0], x[1]), v: k }); } });
@@ -204,6 +244,7 @@
         return { cle: 'ai' + L + 'x' + l, vis: rectangle(L, l, true), q: 'Combien de carreaux mesure l\'<b>aire</b> de ce rectangle ?', rep: L * l, saisie: 'nombre', expl: l + ' rangées de ' + L + ' carreaux : ' + l + ' × ' + L + ' = ' + L * l + '.' }; } },
 
     /* ===================== CM2 ===================== */
+    { id: 'noel-cm2', niv: 'CM2', emoji: '🍰', titre: 'Problèmes de Noël', desc: 'Bûche, soldes et traîneau', gen: noel('CM2') },
     { id: 'fraction-de', niv: 'CM2', emoji: '🍫', titre: 'Fraction d\'une quantité', desc: 'Les 3/4 de 20, c\'est combien ?',
       gen: function (R) { var d = R.un([2, 3, 4, 5, 10]), n = R.ent(1, d - 1), k = R.ent(2, 12), q = d * k;
         return { cle: 'fq' + n + '/' + d + 'x' + q, vis: fr(n, d) + ' de ' + q, q: 'Combien font les ' + n + '/' + d + ' de ' + q + ' ?', rep: n * k, saisie: 'nombre', expl: 'On partage ' + q + ' en ' + d + ' : ' + q + ' ÷ ' + d + ' = ' + k + ', puis on en prend ' + n + ' : ' + n + ' × ' + k + ' = ' + n * k + '.' }; } },
