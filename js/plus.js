@@ -159,5 +159,23 @@ Object.assign(window.PLUS, {
   'nombre-cache': `<p>En algèbre, on cherche un <b>nombre inconnu</b>, représenté par un « ? » ou une lettre (n).</p>
 <ul><li>Égalité à trou : ? × 100 = 4 700, donc ? = 47.</li>
 <li>Programme de calcul : on fait les étapes dans l'ordre (× 5, puis + 3).</li>
-<li>Pour retrouver le nombre de départ, on remonte le programme en faisant l'inverse : on enlève ce qu'on a ajouté, puis on divise.</li></ul>`
+<li>Pour retrouver le nombre de départ, on remonte le programme en faisant l'inverse : on enlève ce qu'on a ajouté, puis on divise.</li></ul>`,
+  'diviseurs': `<p>Un <b>diviseur</b> de 24 est un nombre qui « tombe juste » dans 24 : 24 = 4 × 6, donc 4 et 6 sont des diviseurs de 24.</p>
+<ul><li>Pour trouver tous les diviseurs, on cherche les produits : 1 × 24, 2 × 12, 3 × 8, 4 × 6.</li>
+<li>Un <b>multiple commun</b> de 4 et de 6 est dans les deux tables : 12, 24, 36…</li></ul>`,
+  'fractions-calc': `<p>Pour additionner deux fractions de <b>même dénominateur</b>, on additionne les numérateurs et on garde le dénominateur : 2/7 + 3/7 = 5/7.</p>
+<p>Pour multiplier une fraction par un nombre entier, on multiplie le numérateur : 3 × 2/5 = 6/5 (6 parts de 1/5).</p>`,
+  'milliemes': `<p>Après la virgule, on trouve les <b>dixièmes</b>, puis les <b>centièmes</b>, puis les <b>millièmes</b> : dans 4,382, le 3 vaut 3 dixièmes, le 8 vaut 8 centièmes et le 2 vaut 2 millièmes.</p>
+<p>1 millième = 1/1 000 = 0,001. Pour comparer, on regarde chiffre par chiffre à partir de la gauche : 2,5 > 2,491.</p>`,
+  'parentheses': `<p>Dans un calcul sans parenthèses, la <b>multiplication passe avant</b> l'addition et la soustraction : 2 + 3 × 4 = 2 + 12 = 14.</p>
+<p>Les <b>parenthèses</b> passent avant tout : (2 + 3) × 4 = 5 × 4 = 20.</p>`,
+  'problemes-cm2': `<ul><li><b>Fois plus</b> : on multiplie ; <b>fois moins</b> : on divise.</li>
+<li><b>Combinaisons</b> : 3 hauts et 4 bas donnent 3 × 4 = 12 tenues.</li>
+<li><b>Boîtes</b> : s'il reste des objets après la division, il faut une boîte de plus.</li></ul>`,
+  'aires-unites': `<p>1 m² est un carré de 1 m de côté, soit 10 dm sur 10 dm : <b>1 m² = 100 dm²</b>. De même, 1 dm² = 100 cm² et 1 cm² = 100 mm².</p>
+<p>Pour les aires, on multiplie donc par <b>100</b> à chaque unité (et non par 10 comme pour les longueurs). 1 km² = 1 000 000 m².</p>`,
+  'issues': `<p>Les <b>issues</b> d'une expérience sont tous les résultats possibles. Un dé à 6 faces a 6 issues : 1, 2, 3, 4, 5, 6.</p>
+<p>Le hasard n'a pas de mémoire : après 5 « pile », « face » a toujours une chance sur deux de sortir.</p>`,
+  'diagramme-circulaire': `<p>Dans un <b>diagramme circulaire</b>, le disque entier représente tout le monde. Une part grande comme la moitié du disque représente la moitié des personnes.</p>
+<p>Pour trouver le nombre : le quart de 40, c'est 40 ÷ 4 = 10.</p>`
 });
