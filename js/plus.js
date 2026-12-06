@@ -64,7 +64,27 @@ window.PLUS = {
 <p>Exemple : 9 h 45 + 30 min = 9 h 75 min = 10 h 15. Astuce : passe par l'heure ronde (9 h 45 + 15 min = 10 h, + 15 min = 10 h 15).</p>`,
   'perimetre': `<p>Le <b>périmètre</b>, c'est la longueur du tour de la figure : on additionne tous les côtés. Rectangle : (longueur + largeur) × 2.</p>
 <p>L'<b>aire</b>, c'est la surface à l'intérieur : on compte les carreaux. Rectangle : longueur × largeur.</p>
-<p>Un périmètre se mesure en cm ou en m, une aire en carreaux ou en cm².</p>`
+<p>Un périmètre se mesure en cm ou en m, une aire en carreaux ou en cm².</p>`,
+
+  /* ---------- CM1 : nouveaux jeux (06/12) ---------- */
+  'cercle': `<p>Le <b>centre</b> O est le point du milieu. Le <b>rayon</b> va du centre jusqu'au cercle. Le <b>diamètre</b> traverse le cercle d'un bord à l'autre en passant par le centre.</p>
+<p>Diamètre = 2 × rayon. Tous les points du cercle sont à la même distance du centre : c'est pour cela qu'on le trace au compas.</p>`,
+  'figures': `<ul><li><b>Carré</b> : 4 côtés de même longueur et 4 angles droits.</li><li><b>Rectangle</b> : 4 angles droits, côtés opposés de même longueur.</li><li><b>Losange</b> : 4 côtés de même longueur.</li><li>Triangle <b>équilatéral</b> : 3 côtés égaux ; <b>isocèle</b> : 2 côtés égaux ; <b>rectangle</b> : un angle droit.</li></ul>
+<p>Le codage aide : des petits traits pareils = des côtés de même longueur ; un petit carré = un angle droit.</p>`,
+  'droites': `<p>Deux droites <b>parallèles</b> ne se coupent jamais, même si on les prolonge. Deux droites <b>perpendiculaires</b> se coupent en formant un angle droit.</p>
+<p>Pour vérifier, on pose l'équerre : son angle droit doit coller exactement aux deux droites.</p>`,
+  'symetrie-axe': `<p>Une figure est symétrique par rapport à une droite si, en pliant le long de cette droite, les deux moitiés se superposent exactement.</p>
+<p>Sur un quadrillage, on compte les carreaux : chaque carreau et son reflet sont à la même distance de l'axe, de part et d'autre.</p>`,
+  'patron-cube': `<p>Un <b>patron</b> est le dessin à plat d'un solide : on le découpe et on le plie. Le cube a 6 faces carrées, donc son patron a 6 carrés.</p>
+<p>Il existe 11 patrons de cube différents. Un patron de cube n'a jamais 4 carrés en « gros carré », ni 5 carrés alignés.</p>`,
+  'multiples': `<p>Les multiples de <b>2</b> se terminent par 0, 2, 4, 6 ou 8 ; ceux de <b>5</b> par 0 ou 5 ; ceux de <b>10</b> par 0.</p>
+<p>Dire que 24 est un multiple de 6, c'est dire que 6 est un diviseur de 24 : 24 = 6 × 4, il ne reste rien.</p>`,
+  'fractions-plus': `<p>Quand le numérateur est plus grand que le dénominateur, la fraction est plus grande que 1. Exemple : 7/4 = 4/4 + 3/4 = 1 + 3/4.</p>
+<p>Donc 7/4 est entre 1 et 2. Astuce : combien de fois le dénominateur « entre » dans le numérateur ? 4 entre 1 fois dans 7.</p>`,
+  'diagrammes': `<p>Pour lire un diagramme en barres, on suit le haut de la barre jusqu'à l'axe des nombres. La barre la plus haute est la réponse la plus choisie.</p>
+<p>Pour savoir combien il y en a de plus, on soustrait les deux nombres ; pour le total, on les additionne tous.</p>`,
+  'masses': `<p>Masses : 1 t = 1 000 kg ; 1 kg = 1 000 g ; 1 g = 1 000 mg. Contenances : 1 hL = 100 L ; 1 L = 100 cL = 1 000 mL ; 1 cL = 10 mL.</p>
+<p>On choisit l'unité qui donne un nombre facile : on dit qu'une pomme pèse 150 g, pas 0,15 kg.</p>`,
 };
 Object.assign(window.PLUS, {
   /* ---------- CE1 ---------- */

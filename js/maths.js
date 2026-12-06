@@ -88,6 +88,90 @@
     else c += '<path d="M' + (ox + 30) + ' 130 A30 30 0 0 0 ' + (ox + 30 * Math.cos(a)).toFixed(1) + ' ' + (130 + 30 * Math.sin(a)).toFixed(1) + '" fill="none" stroke="#ef476f" stroke-width="3"/>';
     return svg(ox + 130, 140, c);
   }
+  /* ---------- CM1 (06/12) : géométrie, multiples, fractions > 1, diagrammes, masses et contenances ---------- */
+  var PT = function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); };
+  function codage(p, q, n) { /* n petits traits au milieu de [pq] : côtés de même longueur */
+    var mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, dx = q[0] - p[0], dy = q[1] - p[1], L = Math.sqrt(dx * dx + dy * dy), ux = dx / L, uy = dy / L, c = '';
+    for (var i = 0; i < n; i++) { var o = (i - (n - 1) / 2) * 6, cx = mx + ux * o, cy = my + uy * o; c += '<line x1="' + (cx - uy * 7).toFixed(1) + '" y1="' + (cy + ux * 7).toFixed(1) + '" x2="' + (cx + uy * 7).toFixed(1) + '" y2="' + (cy - ux * 7).toFixed(1) + '" stroke="#ef476f" stroke-width="2.5"/>'; }
+    return c;
+  }
+  function droit(s, p, q) { /* petit carré d'angle droit au sommet s, entre les côtés [sp] et [sq] */
+    var u = function (a) { var dx = a[0] - s[0], dy = a[1] - s[1], L = Math.sqrt(dx * dx + dy * dy); return [dx / L * 13, dy / L * 13]; }, a = u(p), b = u(q);
+    return '<path d="M' + PT([s[0] + a[0], s[1] + a[1]]) + ' L' + PT([s[0] + a[0] + b[0], s[1] + a[1] + b[1]]) + ' L' + PT([s[0] + b[0], s[1] + b[1]]) + '" fill="none" stroke="#ef476f" stroke-width="2.5"/>';
+  }
+  function tourner(l, deg, cx, cy) { var a = deg * Math.PI / 180, co = Math.cos(a), si = Math.sin(a); return l.map(function (p) { var x = p[0] - cx, y = p[1] - cy; return [cx + x * co - y * si, cy + x * si + y * co]; }); }
+  /* [nom, article, sommets (avant rotation), codage : [[i, j, traits]], angles droits : [sommet, voisin, voisin]] */
+  var FIGURES = {
+    'carré': ['un carré', [[50, 30], [170, 30], [170, 150], [50, 150]], [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 0, 1]], [[0, 1, 3], [1, 0, 2], [2, 1, 3], [3, 2, 0]]],
+    'rectangle': ['un rectangle', [[25, 45], [195, 45], [195, 135], [25, 135]], [[0, 1, 2], [2, 3, 2], [1, 2, 1], [3, 0, 1]], [[0, 1, 3], [1, 0, 2], [2, 1, 3], [3, 2, 0]]],
+    'losange': ['un losange', [[110, 15], [165, 90], [110, 165], [55, 90]], [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 0, 1]], []],
+    'triangle équilatéral': ['un triangle équilatéral', [[110, 22], [180, 143], [40, 143]], [[0, 1, 1], [1, 2, 1], [2, 0, 1]], []],
+    'triangle isocèle': ['un triangle isocèle', [[110, 15], [160, 155], [60, 155]], [[0, 1, 2], [2, 0, 2]], []],
+    'triangle rectangle': ['un triangle rectangle', [[45, 25], [45, 150], [185, 150]], [], [[1, 0, 2]]]
+  };
+  var DEFS_FIG = [['J\'ai 4 côtés de même longueur et 4 angles droits.', 'carré'], ['J\'ai 4 angles droits et mes côtés opposés ont la même longueur.', 'rectangle'], ['J\'ai 4 côtés de même longueur, mais pas forcément d\'angle droit.', 'losange'], ['J\'ai 3 côtés de même longueur.', 'triangle équilatéral'], ['J\'ai 2 côtés de même longueur.', 'triangle isocèle'], ['J\'ai 3 côtés et un angle droit.', 'triangle rectangle'], ['J\'ai 4 côtés et 4 angles droits, mais mes 4 côtés ne sont pas tous de même longueur.', 'rectangle'], ['Je suis un triangle : mes 3 angles sont égaux.', 'triangle équilatéral']];
+  function figure(nom, rot) {
+    var F = FIGURES[nom], s = tourner(F[1], rot, 110, 90), c = '<polygon points="' + s.map(PT).join(' ') + '" class="f" stroke-width="3"/>';
+    F[2].forEach(function (k) { c += codage(s[k[0]], s[k[1]], k[2]); });
+    F[3].forEach(function (k) { c += droit(s[k[0]], s[k[1]], s[k[2]]); });
+    return svg(220, 180, c);
+  }
+  function cercle(type, a) {
+    var O = [110, 95], r = 78, P = function (t) { t = t * Math.PI / 180; return [O[0] + r * Math.cos(t), O[1] + r * Math.sin(t)]; }, A = P(a), B = type === 'rayon' ? O : P(a + (type === 'diamètre' ? 180 : R0(a)));
+    var c = '<circle cx="110" cy="95" r="78" class="f" stroke-width="3"/><circle cx="110" cy="95" r="3.5" fill="currentColor" style="fill:var(--ink)"/><text x="116" y="' + (type === 'rayon' || type === 'diamètre' ? 115 : 112) + '">O</text>';
+    c += '<line x1="' + A[0].toFixed(1) + '" y1="' + A[1].toFixed(1) + '" x2="' + B[0].toFixed(1) + '" y2="' + B[1].toFixed(1) + '" stroke="#ef476f" stroke-width="4" stroke-linecap="round"/>';
+    return svg(220, 190, c);
+  }
+  function R0(a) { return 100 + (a % 3) * 15; } /* corde : écart de 100° à 130°, jamais 180° */
+  function deuxDroites(type, rot) {
+    var a = rot * Math.PI / 180, b = (rot + (type === 'perpendiculaires' ? 90 : type === 'parallèles' ? 0 : (rot % 2 ? 50 : 125))) * Math.PI / 180, c = '';
+    var ligne = function (cx, cy, t, col) { var dx = Math.cos(t) * 150, dy = Math.sin(t) * 150; return '<line x1="' + (cx - dx).toFixed(1) + '" y1="' + (cy - dy).toFixed(1) + '" x2="' + (cx + dx).toFixed(1) + '" y2="' + (cy + dy).toFixed(1) + '" stroke="' + col + '" stroke-width="4" stroke-linecap="round"/>'; };
+    if (type === 'parallèles') { var o = 32; c = ligne(150 - Math.sin(a) * o, 90 + Math.cos(a) * o, a, '#4d96ff') + ligne(150 + Math.sin(a) * o, 90 - Math.cos(a) * o, a, '#ef476f'); }
+    else c = ligne(150, 90, a, '#4d96ff') + ligne(150 + Math.cos(a) * 30, 90 + Math.sin(a) * 30, b, '#ef476f');
+    return '<svg class="sch" viewBox="0 0 300 180" width="300" role="img"><clipPath id="cl2"><rect width="300" height="180"/></clipPath><g clip-path="url(#cl2)">' + c + '</g></svg>';
+  }
+  /* Symétrie : figure sur quadrillage, axe rouge vertical ou horizontal */
+  function symQuad(cel, vert, n) {
+    var u = 26, c = '', w = n * u, x0 = 6, y0 = 6;
+    for (var i = 0; i <= n; i++) c += '<line x1="' + (x0 + i * u) + '" y1="' + y0 + '" x2="' + (x0 + i * u) + '" y2="' + (y0 + w) + '" stroke="#b8bccc" stroke-width="1"/><line x1="' + x0 + '" y1="' + (y0 + i * u) + '" x2="' + (x0 + w) + '" y2="' + (y0 + i * u) + '" stroke="#b8bccc" stroke-width="1"/>';
+    cel.forEach(function (p) { c += '<rect x="' + (x0 + p[0] * u) + '" y="' + (y0 + p[1] * u) + '" width="' + u + '" height="' + u + '" fill="#4d96ff" opacity=".85"/>'; });
+    var m = x0 + w / 2;
+    c += vert ? '<line x1="' + m + '" y1="0" x2="' + m + '" y2="' + (w + 12) + '" stroke="#ef476f" stroke-width="4" stroke-dasharray="8 5"/>' : '<line x1="0" y1="' + m + '" x2="' + (w + 12) + '" y2="' + m + '" stroke="#ef476f" stroke-width="4" stroke-dasharray="8 5"/>';
+    return svg(w + 12, w + 12, c);
+  }
+  function demiForme(R, n) { /* cellules connexes dans la moitié gauche (colonnes 0..n/2-1), au moins une contre l'axe */
+    var h = n / 2, set = {}, l = [[h - 1, R.ent(1, n - 2)]]; set[l[0].join()] = 1;
+    var k = R.ent(4, 7);
+    while (l.length < k) { var p = R.un(l), d = R.un([[1, 0], [-1, 0], [0, 1], [0, -1]]), q = [p[0] + d[0], p[1] + d[1]]; if (q[0] >= 0 && q[0] < h && q[1] >= 0 && q[1] < n && !set[q.join()]) { set[q.join()] = 1; l.push(q); } }
+    return l;
+  }
+  var AXES = [['un carré', 4, 'Les 2 médianes et les 2 diagonales.'], ['un rectangle (pas carré)', 2, 'Les 2 droites qui joignent les milieux des côtés opposés ; les diagonales ne sont pas des axes.'], ['un losange (pas carré)', 2, 'Ses 2 diagonales.'], ['un triangle équilatéral', 3, 'Une droite par sommet, qui coupe le côté opposé en son milieu.'], ['un triangle isocèle (pas équilatéral)', 1, 'La droite qui passe par le sommet principal et le milieu de la base.'], ['un cercle', 'une infinité', 'Toute droite qui passe par le centre est un axe de symétrie.']];
+  /* Patron de cube : on « fait rouler » un dé sur les cases ; c'est un patron si les 6 cases touchent 6 faces différentes */
+  function estPatron(cel) {
+    var s = {}; cel.forEach(function (p) { s[p.join()] = 1; });
+    for (var i = 0; i < cel.length; i++) { var p = cel[i]; if (s[[p[0] + 1, p[1]].join()] && s[[p[0], p[1] + 1].join()] && s[[p[0] + 1, p[1] + 1].join()]) return false; }
+    var vu = {}, faces = {}, file = [[cel[0], [0, 1, 2, 3, 4, 5]]]; vu[cel[0].join()] = 1; /* [dessous, dessus, nord, sud, est, ouest] */
+    while (file.length) { var e = file.shift(), p0 = e[0], d = e[1]; if (faces[d[0]]) return false; faces[d[0]] = 1;
+      [[1, 0, [d[4], d[5], d[2], d[3], d[1], d[0]]], [-1, 0, [d[5], d[4], d[2], d[3], d[0], d[1]]], [0, -1, [d[2], d[3], d[1], d[0], d[4], d[5]]], [0, 1, [d[3], d[2], d[0], d[1], d[4], d[5]]]].forEach(function (m) { var q = [p0[0] + m[0], p0[1] + m[1]]; if (s[q.join()] && !vu[q.join()]) { vu[q.join()] = 1; file.push([q, m[2]]); } }); }
+    return Object.keys(faces).length === 6;
+  }
+  function hexomino(R) { var set = {}, l = [[1, 1]]; set['1,1'] = 1; while (l.length < 6) { var p = R.un(l), d = R.un([[1, 0], [-1, 0], [0, 1], [0, -1]]), q = [p[0] + d[0], p[1] + d[1]]; if (q[0] >= 0 && q[0] < 5 && q[1] >= 0 && q[1] < 4 && !set[q.join()]) { set[q.join()] = 1; l.push(q); } } return l; }
+  function patron(cel) { var u = 34, c = ''; cel.forEach(function (p) { c += '<rect x="' + (4 + p[0] * u) + '" y="' + (4 + p[1] * u) + '" width="' + u + '" height="' + u + '" class="f on" stroke-width="2.5"/>'; }); return svg(5 * u + 8, 4 * u + 8, c); }
+  /* Diagramme en barres : [thème, question « Quel … », [emoji, nom]] */
+  var SONDAGES = [['fruit', 'ont choisi', [['🍎', 'la pomme'], ['🍌', 'la banane'], ['🍓', 'la fraise'], ['🍊', 'l\'orange'], ['🍐', 'la poire'], ['🍒', 'la cerise']]],
+    ['sport', 'ont choisi', [['⚽', 'le football'], ['🏊', 'la natation'], ['🥋', 'le judo'], ['🎾', 'le tennis'], ['🚴', 'le vélo'], ['🏀', 'le basket']]],
+    ['animal', 'ont choisi', [['🐶', 'le chien'], ['🐱', 'le chat'], ['🐰', 'le lapin'], ['🐹', 'le hamster'], ['🐠', 'le poisson'], ['🐦', 'l\'oiseau']]],
+    ['instrument', 'ont choisi', [['🎸', 'la guitare'], ['🎹', 'le piano'], ['🥁', 'la batterie'], ['🎻', 'le violon'], ['🎺', 'la trompette']]]];
+  function diagramme(cats, vals) {
+    var max = Math.max.apply(null, vals), top = max % 2 ? max + 1 : max + 2, H = 150, bw = 280 / cats.length, c = '';
+    for (var g = 0; g <= top; g++) { var y = 10 + H - g * H / top; c += '<line x1="34" y1="' + y.toFixed(1) + '" x2="320" y2="' + y.toFixed(1) + '" stroke="#b8bccc" stroke-width="' + (g % 2 ? .5 : 1) + '"' + (g % 2 ? ' stroke-dasharray="3 3"' : '') + '/>' + (g % 2 ? '' : '<text x="28" y="' + (y + 5).toFixed(1) + '" text-anchor="end" style="font-size:13px">' + g + '</text>'); }
+    vals.forEach(function (v, i) { var h = v * H / top, x = 40 + i * bw + bw * .18; c += '<rect x="' + x.toFixed(1) + '" y="' + (10 + H - h).toFixed(1) + '" width="' + (bw * .64).toFixed(1) + '" height="' + h.toFixed(1) + '" fill="#4d96ff" rx="3"/><text x="' + (x + bw * .32).toFixed(1) + '" y="' + (H + 38) + '" text-anchor="middle" style="font-size:24px">' + cats[i][0] + '</text>'; });
+    return svg(326, H + 48, c);
+  }
+  /* [objet, unité adaptée, ordre de grandeur, unités aussi acceptables (exclues des leurres)] */
+  var MASSES = [['un éléphant', 't', '5 t', []], ['un camion chargé', 't', '30 t', []], ['une baleine bleue', 't', '150 t', []], ['un enfant de CM1', 'kg', '30 kg', []], ['un cartable rempli', 'kg', '4 kg', []], ['un vélo', 'kg', '12 kg', []], ['un sac de pommes de terre', 'kg', '5 kg', []], ['une pomme', 'g', '150 g', []], ['une gomme', 'g', '20 g', []], ['une lettre', 'g', '20 g', []], ['une plaquette de beurre', 'g', '250 g', []], ['un moustique', 'mg', '2 mg', []], ['un grain de riz', 'mg', '25 mg', []], ['une voiture', 't', '1 t', ['kg']], ['une fourmi', 'mg', '5 mg', []], ['un crayon', 'g', '6 g', []]];
+  var CONTENANCES = [['une piscine', 'hL', '1 000 hL', ['L']], ['une baignoire', 'L', '150 L', ['hL']], ['un arrosoir', 'L', '10 L', []], ['un seau', 'L', '10 L', []], ['un verre', 'cL', '20 cL', ['mL']], ['une tasse', 'cL', '25 cL', ['mL']], ['une cuillère à café', 'mL', '5 mL', []], ['une goutte d\'eau', 'mL', 'moins de 1 mL', []], ['une canette', 'cL', '33 cL', ['mL']], ['un réservoir de voiture', 'L', '50 L', []], ['une citerne de camion', 'hL', '300 hL', ['L']], ['un flacon de parfum', 'mL', '50 mL', ['cL']]];
+  var UNITE_NOM = { mg: 'milligramme', g: 'gramme', kg: 'kilogramme', t: 'tonne', mL: 'millilitre', cL: 'centilitre', L: 'litre', hL: 'hectolitre' };
   var OBJ_SOLIDES = [['🎲', 'un dé', 'le cube'], ['🧊', 'un glaçon', 'le cube'], ['📦', 'un carton', 'le pavé'], ['🧱', 'une brique', 'le pavé'], ['⚽', 'un ballon', 'la boule'], ['🌍', 'la Terre', 'la boule'], ['🥫', 'une boîte de conserve', 'le cylindre'], ['🕯️', 'une bougie', 'le cylindre'], ['🍦', 'un cornet de glace', 'le cône'], ['🚧', 'un plot de chantier', 'le cône'], ['🔺', 'une pyramide d\'Égypte', 'la pyramide'], ['⛺', 'une tente', 'la pyramide']];
   /* [combien de…, quel solide, réponse, image, explication] (cube, pavé : faces, arêtes, sommets au programme du CE1) */
   var COMPTE_SOLIDES = [['de faces', 'le cube', 6, '🎲', 'Le cube a 6 faces carrées.'], ['d\'arêtes', 'le cube', 12, '🎲', 'Le cube a 12 arêtes : 4 en haut, 4 en bas, 4 debout.'], ['de sommets', 'le cube', 8, '🎲', 'Le cube a 8 sommets : 4 en haut, 4 en bas.'], ['de faces', 'le pavé', 6, '📦', 'Le pavé a 6 faces rectangulaires.'], ['d\'arêtes', 'le pavé', 12, '📦', 'Le pavé a 12 arêtes, comme le cube.'], ['de sommets', 'le pavé', 8, '📦', 'Le pavé a 8 sommets, comme le cube.'], ['de faces plates', 'le cylindre', 2, '🥫', 'Le cylindre a 2 faces plates en forme de disque.'], ['de faces plates', 'la boule', 0, '⚽', 'La boule n\'a aucune face plate.']];
@@ -316,7 +400,76 @@
         else if (t === 1) { rep = R.ent(2, 5); var r = R.un([0, 10, 30]); a = rep * 60 + r; q = 'Combien d\'heures <b>entières</b> dans <b>' + a + ' min</b> ?'; ex = a + ' min = ' + rep + ' h ' + r + ' min (60 min par heure).'; }
         else if (t === 2) { a = R.ent(2, 5); rep = a * 60; q = 'Combien de secondes dans <b>' + a + ' min</b> ?'; ex = '1 min = 60 s, donc ' + a + ' min = ' + rep + ' s.'; }
         else { a = R.ent(5, 20) * 100 + R.ent(1, 99); rep = Math.floor(a / 100) + 1; q = 'L\'année <b>' + a + '</b> est dans quel siècle ? (écris le numéro)'; ex = 'Le ' + rep + 'e siècle va de ' + ((rep - 1) * 100 + 1) + ' à ' + rep * 100 + '.'; }
-        return { cle: 'ct' + t + a, q: q, rep: rep, saisie: 'nombre', expl: ex }; } }
+        return { cle: 'ct' + t + a, q: q, rep: rep, saisie: 'nombre', expl: ex }; } },
+    /* ===================== CM1 (06/12, « étoffe les jeux, surtout ceux du CM1 ») : ajoutés en fin de liste ===================== */
+    { id: 'cercle', niv: 'CM1', emoji: '⭕', titre: 'Le cercle', desc: 'Centre, rayon, diamètre',
+      gen: function (R) { var t = R.ent(0, 3);
+        if (t === 0) { var ty = R.un(['rayon', 'diamètre', 'corde']), a = R.ent(0, 35) * 10; return { cle: 'ce' + ty + a, vis: cercle(ty, a), q: 'Le segment rouge est-il un rayon ou un diamètre du cercle de centre O ?', rep: ty === 'corde' ? 'ni l\'un ni l\'autre' : ty, choix: ['rayon', 'diamètre', 'ni l\'un ni l\'autre'].map(function (x) { return { t: x, v: x }; }), cols: 1, expl: { rayon: 'Il va du centre O jusqu\'au cercle : c\'est un rayon.', 'diamètre': 'Il va d\'un bord à l\'autre en passant par le centre O : c\'est un diamètre.', corde: 'Il va d\'un point du cercle à un autre sans passer par le centre : ce n\'est ni un rayon, ni un diamètre (on l\'appelle une corde).' }[ty] }; }
+        if (t === 1) { var r = R.ent(2, 15); return { cle: 'cr' + r, vis: cercle('rayon', R.ent(0, 35) * 10), q: 'Le rayon de ce cercle mesure <b>' + r + ' cm</b>. Combien mesure son diamètre (en cm) ?', rep: 2 * r, saisie: 'nombre', expl: 'Le diamètre vaut 2 rayons : ' + r + ' × 2 = ' + 2 * r + ' cm.' }; }
+        if (t === 2) { var d = 2 * R.ent(2, 15); return { cle: 'cd' + d, vis: cercle('diamètre', R.ent(0, 17) * 10), q: 'Le diamètre de ce cercle mesure <b>' + d + ' cm</b>. Combien mesure son rayon (en cm) ?', rep: d / 2, saisie: 'nombre', expl: 'Le rayon est la moitié du diamètre : ' + d + ' ÷ 2 = ' + d / 2 + ' cm.' }; }
+        var v = R.un([['Tous les points d\'un cercle sont à la même distance…', 'du centre', ['du diamètre', 'du rayon', 'du bord']], ['Pour tracer un cercle, on utilise…', 'un compas', ['une équerre', 'un rapporteur', 'une gomme']], ['Un diamètre passe toujours par…', 'le centre', ['le rayon', 'un sommet', 'un angle droit']], ['Le diamètre est…', 'le double du rayon', ['la moitié du rayon', 'égal au rayon', 'le triple du rayon']], ['Le cercle avec l\'intérieur colorié s\'appelle…', 'un disque', ['un rond', 'un carré', 'un rayon']]]);
+        return { cle: 'cv' + v[0], q: v[0], rep: v[1], choix: R.mel([v[1]].concat(v[2])).map(function (x) { return { t: x, v: x }; }), cols: 1, expl: 'Réponse : ' + v[1] + '.' }; } },
+    { id: 'figures', niv: 'CM1', emoji: '🔷', titre: 'Triangles et quadrilatères', desc: 'Carré, rectangle, losange, triangles',
+      gen: function (R) { var noms = Object.keys(FIGURES);
+        if (R.ent(0, 2)) { var n = R.un(noms), rot = n === 'carré' ? R.un([0, 20, 45]) : R.un([0, 0, 15, -15]), tri = /triangle/.test(n), autres = noms.filter(function (x) { return x !== n && /triangle/.test(x) === tri; });
+          return { cle: 'fg' + n + rot, vis: figure(n, rot), q: 'Quelle est cette figure ? (Petits traits rouges : côtés de même longueur. Petit carré : angle droit.)', dit: 'Quelle est cette figure ? Regarde les petits traits rouges et les angles droits.', rep: n, choix: R.mel([n].concat(R.tirer(autres, tri ? 2 : 2))).map(function (x) { return { t: x, v: x, dit: FIGURES[x][0] }; }), cols: 1, expl: 'C\'est ' + FIGURES[n][0] + '. ' + { 'carré': '4 côtés de même longueur et 4 angles droits (même s\'il est penché !).', 'rectangle': '4 angles droits, côtés opposés de même longueur.', 'losange': '4 côtés de même longueur, sans angle droit.', 'triangle équilatéral': '3 côtés de même longueur.', 'triangle isocèle': '2 côtés de même longueur.', 'triangle rectangle': 'un angle droit.' }[n] }; }
+        var d = R.un(DEFS_FIG); return { cle: 'fd' + d[0], q: esc(d[0]) + ' Qui suis-je ?', rep: d[1], choix: R.mel([d[1]].concat(R.tirer(noms, 3, d[1]))).map(function (x) { return { t: x, v: x, dit: FIGURES[x][0] }; }), cols: 1, expl: 'C\'est ' + FIGURES[d[1]][0] + '.' }; } },
+    { id: 'droites', niv: 'CM1', emoji: '✚', titre: 'Parallèles ou perpendiculaires ?', desc: 'Reconnaître deux droites',
+      gen: function (R) { if (R.ent(0, 4)) { var ty = R.un(['parallèles', 'perpendiculaires', 'ni l\'un ni l\'autre']), rot = R.ent(0, 17) * 10;
+          return { cle: 'dr' + ty + rot, vis: deuxDroites(ty, rot), q: 'Ces deux droites sont-elles parallèles ou perpendiculaires ?', rep: ty, choix: ['parallèles', 'perpendiculaires', 'ni l\'un ni l\'autre'].map(function (x) { return { t: x, v: x }; }), cols: 1, expl: { 'parallèles': 'Elles ne se coupent jamais : l\'écart entre elles reste le même. Elles sont parallèles.', perpendiculaires: 'Elles se coupent en formant un angle droit (vérifie avec ton équerre) : elles sont perpendiculaires.', "ni l'un ni l'autre": 'Elles se coupent, mais pas en formant un angle droit : elles ne sont ni parallèles, ni perpendiculaires.' }[ty] }; }
+        var v = R.un([['Deux droites perpendiculaires se coupent en formant…', 'un angle droit', ['un angle aigu', 'un cercle', 'rien du tout']], ['Deux droites parallèles…', 'ne se coupent jamais', ['se coupent en angle droit', 'se coupent une fois', 'forment un triangle']], ['Pour vérifier un angle droit, on utilise…', 'une équerre', ['un compas', 'une gomme', 'un taille-crayon']], ['Dans un rectangle, deux côtés qui se suivent sont…', 'perpendiculaires', ['parallèles', 'de même longueur', 'courbes']], ['Dans un rectangle, deux côtés opposés sont…', 'parallèles', ['perpendiculaires', 'sécants', 'courbes']]]);
+        return { cle: 'dv' + v[0], q: v[0], rep: v[1], choix: R.mel([v[1]].concat(v[2])).map(function (x) { return { t: x, v: x }; }), cols: 1, expl: 'Réponse : ' + v[1] + '.' }; } },
+    { id: 'symetrie-axe', niv: 'CM1', emoji: '🦋', titre: 'Axes de symétrie', desc: 'Axe de symétrie, figure à compléter',
+      gen: function (R) { var t = R.ent(0, 3), n = 8;
+        if (t === 3) { var a = R.un(AXES); return { cle: 'sa' + a[0], q: 'Combien d\'axes de symétrie a ' + a[0] + ' ?', rep: String(a[1]), choix: ['1', '2', '3', '4', 'une infinité'].map(function (x) { return { t: x, v: x }; }), cols: 2, expl: a[0].charAt(0).toUpperCase() + a[0].slice(1) + (a[1] === 'une infinité' ? ' a une infinité d\'axes' : ' a ' + a[1] + ' axe' + (a[1] === 1 ? '' : 's')) + ' de symétrie. ' + a[2] }; }
+        var vert = R.ent(0, 1), g = demiForme(R, n), sym = g.map(function (p) { return [n - 1 - p[0], p[1]]; }), tout = g.concat(sym);
+        var conv = function (l) { return vert ? l : l.map(function (p) { return [p[1], p[0]]; }); };
+        if (t === 2) { var k = R.ent(1, Math.min(3, sym.length - 1)), vus = R.tirer(sym, sym.length - k);
+          return { cle: 'sc' + vert + JSON.stringify(g) + k, vis: symQuad(conv(g.concat(vus)), vert, n), q: 'Combien de carreaux faut-il encore colorier pour que la figure soit symétrique par rapport à la droite rouge ?', rep: k, saisie: 'nombre', expl: 'Chaque carreau a son « reflet » de l\'autre côté de l\'axe, à la même distance. Il en manque ' + k + '.' }; }
+        var ok = R.ent(0, 1);
+        if (!ok) { var j = R.ent(0, sym.length - 1), p = sym[j], libres = [[0, 1], [0, -1], [1, 0]].map(function (d) { return [p[0] + d[0], p[1] + d[1]]; }).filter(function (q) { return q[0] >= n / 2 && q[0] < n && q[1] >= 0 && q[1] < n && !tout.some(function (r) { return r[0] === q[0] && r[1] === q[1]; }); });
+          if (libres.length) { tout = g.concat(sym.slice(0, j), sym.slice(j + 1), [R.un(libres)]); } else ok = 1; }
+        return { cle: 'so' + vert + ok + JSON.stringify(tout), vis: symQuad(conv(tout), vert, n), q: 'Cette figure est-elle symétrique par rapport à la droite rouge ?', rep: ok ? 'oui' : 'non', choix: [{ t: 'oui', v: 'oui' }, { t: 'non', v: 'non' }], cols: 2, expl: ok ? 'Oui : si on plie le long de la droite rouge, les deux moitiés se superposent exactement.' : 'Non : en pliant le long de la droite rouge, un carreau ne tombe pas sur son reflet.' }; } },
+    { id: 'patron-cube', niv: 'CM1', emoji: '🧊', titre: 'Le patron du cube', desc: 'Ce dessin se plie-t-il en cube ?',
+      gen: function (R) { var cel, ok = R.ent(0, 1), e = 0;
+        if (ok && R.ent(0, 1)) { var a = R.ent(0, 3), b = R.ent(0, 3); cel = [[0, 1], [1, 1], [2, 1], [3, 1], [a, 0], [b, 2]]; }
+        else do { cel = hexomino(R); } while (estPatron(cel) !== !!ok && e++ < 400);
+        ok = estPatron(cel);
+        return { cle: 'pc' + JSON.stringify(cel.slice().sort()), vis: patron(cel), q: 'Peut-on plier ce dessin pour fabriquer un cube ?', rep: ok ? 'oui' : 'non', choix: [{ t: 'oui', v: 'oui' }, { t: 'non', v: 'non' }], cols: 2, expl: ok ? 'Oui : c\'est un patron de cube. En pliant, les 6 carrés deviennent les 6 faces sans se chevaucher.' : 'Non : en pliant, deux carrés se retrouveraient l\'un sur l\'autre et une face resterait vide. Astuce : un patron de cube n\'a jamais 4 carrés en « gros carré », ni plus de 4 carrés alignés.' }; } },
+    { id: 'multiples', niv: 'CM1', emoji: '🔟', titre: 'Multiples et diviseurs', desc: 'Multiples de 2, 5, 10 ; divise-t-il ?',
+      gen: function (R) { var t = R.ent(0, 2);
+        if (t === 0) { var k = R.un([2, 5, 10]), bon, l = [];
+          do { bon = R.ent(11, 999); } while (bon % k);
+          var test = function (x) { return x % k !== 0; };
+          while (l.length < 3) { var x = R.ent(11, 999); if (test(x) && l.indexOf(x) < 0) l.push(x); }
+          return { cle: 'mu' + k + bon, q: 'Quel nombre est un multiple de <b>' + k + '</b> ?', rep: bon, choix: ch(R.mel([bon].concat(l))), cols: 2, expl: { 2: 'Un multiple de 2 se termine par 0, 2, 4, 6 ou 8.', 5: 'Un multiple de 5 se termine par 0 ou 5.', 10: 'Un multiple de 10 se termine par 0.' }[k] + ' ' + nb(bon) + ' = ' + k + ' × ' + nb(bon / k) + '.' }; }
+        var k2 = R.ent(3, 9), q = R.ent(3, 12), r = R.un([0, 0, R.ent(1, k2 - 1)]), a = k2 * q + r, oui = r === 0;
+        var ex = oui ? a + ' = ' + k2 + ' × ' + q + ' : ' + (t === 1 ? a + ' est un multiple de ' + k2 + '.' : k2 + ' est un diviseur de ' + a + '.') : a + ' = ' + k2 + ' × ' + q + ' + ' + r + ' : il reste ' + r + ', donc ' + (t === 1 ? a + ' n\'est pas un multiple de ' + k2 + '.' : k2 + ' n\'est pas un diviseur de ' + a + '.');
+        return { cle: 'md' + t + k2 + '-' + a, q: t === 1 ? a + ' est-il un multiple de ' + k2 + ' ?' : k2 + ' est-il un diviseur de ' + a + ' ?', rep: oui ? 'oui' : 'non', choix: [{ t: 'oui', v: 'oui' }, { t: 'non', v: 'non' }], cols: 2, expl: ex }; } },
+    { id: 'fractions-plus', niv: 'CM1', emoji: '🥧', titre: 'Fractions plus grandes que 1', desc: '7/4 = 1 + 3/4, entre 1 et 2',
+      gen: function (R) { var d = R.un([2, 3, 4, 5, 10]), e = R.ent(1, 3), r = R.ent(1, d - 1), n = e * d + r, t = R.ent(0, 2), barres = '';
+        for (var i = 0; i <= e; i++) barres += '<div style="height:30px;overflow:hidden;margin:3px auto;width:308px">' + barre(i < e ? d : r, d).replace('viewBox="0 0 308 68"', 'viewBox="0 4 308 60" preserveAspectRatio="none" height="30"') + '</div>';
+        if (t === 0) { var it = function (a) { return 'entre ' + a + ' et ' + (a + 1); }; return { cle: 'fe' + n + '/' + d, vis: '<div style="font-size:40px">' + fr(n, d) + '</div>', q: 'Entre quels nombres entiers se trouve cette fraction ?', dit: 'Entre quels nombres entiers se trouve ' + n + ' sur ' + d + ' ?', rep: it(e), choix: R.qcm(it(e), [it(e + 1), it(e - 1 >= 0 ? e - 1 : e + 2), it(e + 2)], 4).map(function (x) { return { t: x, v: x }; }), cols: 1, expl: fr(n, d) + ' = ' + fr(e * d, d) + ' + ' + fr(r, d) + ' = ' + e + ' + ' + fr(r, d) + ' : c\'est plus que ' + e + ' et moins que ' + (e + 1) + '.' }; }
+        if (t === 1) { var l = [[r, d], [n, d], [d - r, d], [r, d + 1]].filter(function (x, i) { return i === 0 || x[0] !== r || x[1] !== d; }), vu = {}, cs = []; l.forEach(function (x) { var k = x[0] + '/' + x[1]; if (!vu[k]) { vu[k] = 1; cs.push({ t: fr(x[0], x[1]), v: k }); } });
+          return { cle: 'fs' + n + '/' + d, vis: barres + '<div style="font-size:30px;margin-top:6px">' + fr(n, d) + ' = ' + e + ' + ?</div>', q: 'Complète : quelle fraction manque ?', dit: n + ' sur ' + d + ' égale ' + e + ' plus combien ?', rep: r + '/' + d, choix: R.mel(cs), cols: 2, expl: e + ' = ' + fr(e * d, d) + ', et ' + fr(n, d) + ' − ' + fr(e * d, d) + ' = ' + fr(r, d) + '.' }; }
+        var k = R.ent(2, 5), nom = { 2: 'demis', 3: 'tiers', 4: 'quarts', 5: 'cinquièmes', 10: 'dixièmes' }[d];
+        return { cle: 'fc' + k + d, q: 'Combien de <b>' + nom + '</b> dans <b>' + k + '</b> unités ?', rep: k * d, saisie: 'nombre', expl: 'Dans 1 unité, il y a ' + d + ' ' + nom + ', donc dans ' + k + ' unités : ' + k + ' × ' + d + ' = ' + k * d + '. ' + k + ' = ' + fr(k * d, d) + '.' }; } },
+    { id: 'diagrammes', niv: 'CM1', emoji: '📊', titre: 'Lire un diagramme', desc: 'Diagramme en barres d\'une enquête',
+      gen: function (R) { var s = R.un(SONDAGES), cats = R.tirer(s[2], R.ent(4, 5)), vals = [], t = R.ent(0, 3);
+        while (vals.length < cats.length) { var v = R.ent(2, 12); if (vals.indexOf(v) < 0) vals.push(v); }
+        var vis = diagramme(cats, vals) + '<div style="font-size:14px;opacity:.8">Nombre d\'élèves de la classe par ' + s[0] + ' préféré</div>', i = R.ent(0, cats.length - 1), j = (i + R.ent(1, cats.length - 1)) % cats.length, C = function (c) { return c[0] + ' ' + c[1]; };
+        if (t === 0) return { cle: 'dg0' + cats.map(C) + vals + i, vis: vis, q: 'Combien d\'élèves ' + s[1] + ' ' + cats[i][1] + ' ' + cats[i][0] + ' ?', dit: 'Combien d\'élèves ' + s[1] + ' ' + cats[i][1] + ' ?', rep: vals[i], saisie: 'nombre', expl: 'On suit le haut de la barre ' + cats[i][0] + ' jusqu\'à l\'axe des nombres : ' + vals[i] + '.' };
+        if (t === 1) { var g = R.ent(0, 1), m = (g ? Math.max : Math.min).apply(null, vals), k = vals.indexOf(m); return { cle: 'dg1' + cats.map(C) + vals + g, vis: vis, q: 'Quel ' + s[0] + ' a été <b>' + (g ? 'le plus' : 'le moins') + '</b> choisi ?', rep: cats[k][1], choix: cats.map(function (c) { return { t: c[0] + ' ' + c[1], v: c[1], dit: c[1] }; }), cols: 2, expl: 'C\'est la barre la plus ' + (g ? 'haute' : 'basse') + ' : ' + C(cats[k]) + ' (' + m + ').' }; }
+        if (t === 2) { var a = Math.max(vals[i], vals[j]), b = Math.min(vals[i], vals[j]), ia = vals.indexOf(a), ib = vals.indexOf(b); return { cle: 'dg2' + cats.map(C) + vals + ia + ib, vis: vis, q: 'Combien d\'élèves de plus ont choisi ' + cats[ia][1] + ' ' + cats[ia][0] + ' plutôt que ' + cats[ib][1] + ' ' + cats[ib][0] + ' ?', dit: 'Combien d\'élèves de plus ont choisi ' + cats[ia][1] + ' plutôt que ' + cats[ib][1] + ' ?', rep: a - b, saisie: 'nombre', expl: a + ' − ' + b + ' = ' + (a - b) + '.' }; }
+        var tot = vals.reduce(function (x, y) { return x + y; }, 0); return { cle: 'dg3' + cats.map(C) + vals, vis: vis, q: 'Combien d\'élèves ont répondu à l\'enquête en tout ?', rep: tot, saisie: 'nombre', expl: 'On additionne toutes les barres : ' + vals.join(' + ') + ' = ' + tot + '.' }; } },
+    { id: 'masses', niv: 'CM1', emoji: '⚖️', titre: 'Masses et contenances', desc: 'Du mg à la tonne, du mL à l\'hL',
+      gen: function (R) { var t = R.ent(0, 2);
+        if (t === 0) { var m = R.ent(0, 1), x = R.un(m ? MASSES : CONTENANCES), fam = m ? ['mg', 'g', 'kg', 't'] : ['mL', 'cL', 'L', 'hL'], c = fam.filter(function (u) { return u === x[1] || x[3].indexOf(u) < 0; });
+          return { cle: 'mu' + x[0], q: (m ? 'Pour peser' : 'Pour mesurer ce que contient') + ' <b>' + x[0] + '</b>, quelle unité choisis-tu ?', rep: x[1], choix: c.map(function (u) { return { t: u, v: u, dit: UNITE_NOM[u] }; }), cols: 2, expl: 'Environ ' + x[2] + ' (' + UNITE_NOM[x[1]] + (x[1] === 'mg' || x[1] === 'mL' ? ', c\'est tout petit' : '') + ').' }; }
+        var C = R.un([['t', 'kg', 1000], ['kg', 'g', 1000], ['g', 'mg', 1000], ['hL', 'L', 100], ['L', 'cL', 100], ['L', 'mL', 1000], ['cL', 'mL', 10]]), a = R.ent(2, 9);
+        if (t === 1) { var v = a * C[2]; return { cle: 'mc' + a + C[0] + C[1], vis: a + ' ' + C[0] + ' = ? ' + C[1], q: 'Combien de ' + C[1] + ' ?', dit: a + ' ' + UNITE_NOM[C[0]] + (a > 1 ? 's' : '') + ', combien de ' + UNITE_NOM[C[1]] + 's ?', rep: v, choix: ch(R.qcm(v, [a * 10, a * 100, a * 1000, a * 10000].filter(function (y) { return y !== v; }), 4)), cols: 2, expl: '1 ' + C[0] + ' = ' + nb(C[2]) + ' ' + C[1] + ', donc ' + a + ' ' + C[0] + ' = ' + nb(v) + ' ' + C[1] + '.' }; }
+        var b = a * C[2] + R.un([-1, 1]) * R.un([1, 2, 5]) * C[2] / 10, lourd = ['t', 'kg', 'g'].indexOf(C[0]) >= 0, g = a * C[2] > b ? 0 : 1, l = [a + ' ' + C[0], nb(b) + ' ' + C[1]];
+        return { cle: 'mx' + l.join('|'), q: lourd ? 'Lequel est le plus lourd ?' : 'Laquelle de ces quantités est la plus grande ?', rep: l[g], choix: l.map(function (x) { return { t: x, v: x }; }), cols: 2, expl: a + ' ' + C[0] + ' = ' + nb(a * C[2]) + ' ' + C[1] + ', à comparer avec ' + nb(b) + ' ' + C[1] + ' : ' + (lourd ? 'le plus lourd' : 'la plus grande quantité') + ' est ' + l[g] + '.' }; } }
   ];
 
   window.MATIERE = { id: 'maths', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'], ateliers: A };
