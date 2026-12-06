@@ -198,6 +198,24 @@
   var de = function (m) { return /^[aeiouyéèêâîôûh]/i.test(m) ? 'd\'' + m : 'de ' + m; };
   var permute = function (n) { var s = String(n); return s.length === 2 && s[0] !== s[1] && s[1] !== '0' ? +(s[1] + s[0]) : n + 20; };
 
+  /* ===================== CP (06/12, « tu peux faire des jeux CP aussi ») : attendus de fin de CP, programme de cycle 2 (BO n° 41 du 31/10/2024) ===================== */
+  function regleCp(n) {
+    var u = 24, x0 = 16, c = '<rect x="' + x0 + '" y="10" width="' + n * u + '" height="16" rx="3" fill="#ef476f"/>';
+    c += '<rect x="4" y="34" width="' + (13 * u + 8) + '" height="40" rx="4" fill="#ffe8a3" stroke="#b08900" stroke-width="2"/>';
+    for (var i = 0; i <= 12; i++) { var x = x0 + i * u; c += '<line x1="' + x + '" y1="34" x2="' + x + '" y2="' + (i % 5 ? 48 : 54) + '" stroke="#5b4300" stroke-width="2"/><text x="' + x + '" y="68" text-anchor="middle" font-size="13" fill="#5b4300">' + i + '</text>';
+      if (i < 12) c += '<line x1="' + (x + u / 2) + '" y1="34" x2="' + (x + u / 2) + '" y2="41" stroke="#5b4300" stroke-width="1"/>'; }
+    return svg(13 * u + 16, 80, c);
+  }
+  var POIDS_CP = [['🪶', 'la plume'], ['✏️', 'le crayon'], ['🍎', 'la pomme'], ['📕', 'le livre'], ['🍍', 'l\'ananas'], ['🧱', 'la brique'], ['🍉', 'la pastèque']];
+  function balanceCp(g, d, pencheG) {
+    var k = pencheG ? 16 : -16, yg = 60 + k, yd = 60 - k, c = '<polygon points="120,60 100,140 140,140" fill="#8d99ae"/><rect x="70" y="138" width="100" height="10" rx="3" fill="#8d99ae"/>';
+    c += '<line x1="40" y1="' + yg + '" x2="200" y2="' + yd + '" stroke="#2b2d42" stroke-width="8" stroke-linecap="round"/><circle cx="120" cy="60" r="6" fill="#2b2d42"/>';
+    [[40, yg, g], [200, yd, d]].forEach(function (p) { c += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + p[0] + '" y2="' + (p[1] + 40) + '" stroke="#2b2d42" stroke-width="2"/><path d="M8 ' + (p[1] + 40) + ' h64 l-8 10 h-48 z" fill="#adb5bd" transform="translate(' + (p[0] - 40) + ' 0)"/><text x="' + p[0] + '" y="' + (p[1] + 37) + '" text-anchor="middle" style="font-size:34px">' + p[2] + '</text>'; });
+    return svg(240, 150, c);
+  }
+  var RANGEE = [['🐶', 'le chien'], ['🐱', 'le chat'], ['🐰', 'le lapin'], ['🐸', 'la grenouille'], ['🐷', 'le cochon'], ['🦊', 'le renard'], ['🐻', 'l\'ours'], ['🐵', 'le singe']];
+  var SOLIDES_CP = [['🎲', 'ce dé', 'le cube'], ['🧊', 'ce glaçon', 'le cube'], ['📦', 'ce carton', 'le pavé'], ['🧱', 'cette brique', 'le pavé'], ['🧈', 'cette plaquette de beurre', 'le pavé'], ['⚽', 'ce ballon', 'la boule'], ['🏀', 'ce ballon de basket', 'la boule'], ['🌍', 'la Terre', 'la boule'], ['🔮', 'cette boule de cristal', 'la boule'], ['🎱', 'cette boule de billard', 'la boule']];
+  var PART_CP = [['🍬', 'bonbons'], ['🍪', 'gâteaux'], ['🍓', 'fraises'], ['🧸', 'oursons'], ['🎈', 'ballons'], ['⭐', 'étoiles']];
   var A = [
     /* ===================== CP ===================== */
     { id: 'compter', niv: 'CP', emoji: '🍎', titre: 'Compter', desc: 'Combien d\'objets ?', audio: true,
@@ -532,7 +550,31 @@
       gen: function (R) { var C = R.un(CAMEMBERTS), cats = R.tirer(SONDAGES[R.ent(0, 2)][2], C.length), parts = C.map(function (p, i) { return [p[0], p[1], cats[i][0]]; }), i = R.ent(0, C.length - 1), f = C[i][0];
         if (R.ent(0, 1)) { var tot = R.un([24, 32, 40, 48]); return { cle: 'dcn' + JSON.stringify(parts.map(function (p) { return p[0] + p[2]; })) + i + tot, vis: camembert(parts), q: tot + ' élèves ont répondu. Combien ont choisi ' + cats[i][1] + ' ' + cats[i][0] + ' ?', dit: tot + ' élèves ont répondu. Combien ont choisi ' + cats[i][1] + ' ?', rep: tot * f, saisie: 'nombre', expl: cats[i][0] + ' occupe ' + PART_NOM[f] + ' du disque : ' + PART_NOM[f] + ' de ' + tot + ', c\'est ' + tot * f + '.' }; }
         var noms = ['la moitié', 'le quart', 'les trois quarts', 'le huitième'];
-        return { cle: 'dcp' + JSON.stringify(parts.map(function (p) { return p[0] + p[2]; })) + i, vis: camembert(parts), q: 'Quelle part des élèves a choisi ' + cats[i][1] + ' ' + cats[i][0] + ' ?', dit: 'Quelle part des élèves a choisi ' + cats[i][1] + ' ?', rep: PART_NOM[f], choix: noms.map(function (x) { return { t: x, v: x }; }), cols: 2, expl: 'La part de ' + cats[i][0] + ' occupe ' + PART_NOM[f] + ' du disque.' }; } }
+        return { cle: 'dcp' + JSON.stringify(parts.map(function (p) { return p[0] + p[2]; })) + i, vis: camembert(parts), q: 'Quelle part des élèves a choisi ' + cats[i][1] + ' ' + cats[i][0] + ' ?', dit: 'Quelle part des élèves a choisi ' + cats[i][1] + ' ?', rep: PART_NOM[f], choix: noms.map(function (x) { return { t: x, v: x }; }), cols: 2, expl: 'La part de ' + cats[i][0] + ' occupe ' + PART_NOM[f] + ' du disque.' }; } },
+    /* ===================== CP (06/12) : ajoutés en fin de liste ===================== */
+    { id: 'voisins', niv: 'CP', emoji: '🏘️', titre: 'Avant, après, entre', desc: 'Les voisins d\'un nombre', audio: true,
+      gen: function (R) { var t = R.ent(0, 2), n = R.ent(2, 98), q, dit, rep, ex;
+        if (t === 0) { q = 'Quel nombre vient juste <b>après</b> ' + n + ' ?'; dit = 'Quel nombre vient juste après ' + n + ' ?'; rep = n + 1; ex = 'Juste après ' + n + ', on compte ' + (n + 1) + ' (on ajoute 1).'; }
+        else if (t === 1) { q = 'Quel nombre vient juste <b>avant</b> ' + n + ' ?'; dit = 'Quel nombre vient juste avant ' + n + ' ?'; rep = n - 1; ex = 'Juste avant ' + n + ', il y a ' + (n - 1) + ' (on enlève 1).'; }
+        else { n = R.ent(1, 97); q = 'Quel nombre est entre <b>' + n + '</b> et <b>' + (n + 2) + '</b> ?'; dit = 'Quel nombre est entre ' + n + ' et ' + (n + 2) + ' ?'; rep = n + 1; ex = n + ', ' + (n + 1) + ', ' + (n + 2) + ' : le nombre du milieu est ' + (n + 1) + '.'; }
+        return { cle: 'vo' + t + n, q: q, dit: dit, rep: rep, saisie: 'nombre', expl: ex }; } },
+    { id: 'lire-nombres', niv: 'CP', emoji: '🔤', titre: 'Lire les nombres en lettres', desc: 'Quarante-deux, c\'est 42', audio: true,
+      gen: function (R) { var n = R.ent(11, 70), au = [permute(n), n + 10 <= 79 ? n + 10 : n - 10, n % 10 ? n - 1 : n + 1, n - 10 >= 11 ? n - 10 : n + 2].filter(function (x) { return x !== n && x >= 0; });
+        return { cle: 'ln' + n, vis: '<div style="font-size:30px;font-weight:600">' + R.lettres(n) + '</div>', q: 'Quel est ce nombre ?', dit: 'Quel est ce nombre : ' + R.lettres(n) + ' ?', rep: n, choix: ch(R.qcm(n, au, 4)), expl: R.lettres(n) + ' s\'écrit ' + n + ' : ' + Math.floor(n / 10) + ' dizaine' + (n >= 20 ? 's' : '') + ' et ' + n % 10 + ' unité' + (n % 10 > 1 ? 's' : '') + '.' }; } },
+    { id: 'regle-cp', niv: 'CP', emoji: '📏', titre: 'Mesurer avec la règle', desc: 'Combien de centimètres ?', audio: true,
+      gen: function (R) { var n = R.ent(2, 12); return { cle: 'rc' + n, vis: regleCp(n), q: 'Combien mesure le ruban rouge ?', dit: 'Combien de centimètres mesure le ruban rouge ?', rep: n, choix: R.qcm(n, [n - 1, n + 1, n + 2, n - 2].filter(function (x) { return x > 0 && x <= 12; }), 4).map(function (v) { return { t: v + ' cm', v: v }; }), cols: 2, expl: 'Le ruban commence au 0 de la règle et s\'arrête au ' + n + ' : il mesure ' + n + ' cm.' }; } },
+    { id: 'gauche-droite', niv: 'CP', emoji: '↔️', titre: 'À gauche, à droite', desc: 'Se repérer sur une image', audio: true,
+      gen: function (R) { var l = R.tirer(RANGEE, 4), i = R.ent(0, 3), dr = i === 0 ? true : i === 3 ? false : R.ent(0, 1) === 1, j = dr ? i + 1 : i - 1, cote = dr ? 'droite' : 'gauche';
+        return { cle: 'gd' + l.map(function (a) { return a[0]; }).join('') + i + cote, vis: '<div style="font-size:48px;letter-spacing:8px">' + l.map(function (a) { return a[0]; }).join('') + '</div>', q: 'Sur l\'image, qui est juste à <b>' + cote + '</b> ' + (/^le /.test(l[i][1]) ? 'du ' + l[i][1].slice(3) : 'de ' + l[i][1]) + ' ' + l[i][0] + ' ?', dit: 'Sur l\'image, qui est juste à ' + cote + ' ' + (/^le /.test(l[i][1]) ? 'du ' + l[i][1].slice(3) : 'de ' + l[i][1]) + ' ?', rep: l[j][0], choix: l.filter(function (a, k) { return k !== i; }).map(function (a) { return { t: a[0], v: a[0], dit: a[1] }; }), cols: 3, expl: 'À ' + cote + ' ' + (/^le /.test(l[i][1]) ? 'du ' + l[i][1].slice(3) : 'de ' + l[i][1]) + ', il y a ' + l[j][1] + ' ' + l[j][0] + '.' }; } },
+    { id: 'partage-cp', niv: 'CP', emoji: '🤝', titre: 'Partager et regrouper', desc: 'Autant pour chacun', audio: true,
+      gen: function (R) { var o = R.un(PART_CP), a = R.ent(2, 5), b = R.ent(2, 6), n = a * b;
+        if (R.ent(0, 1)) { var paq = ''; for (var i = 0; i < a; i++) paq += '<div class="em-grille" style="display:inline-flex;border:2px dashed #bbb;border-radius:10px;margin:3px;padding:2px">' + new Array(b + 1).join('<span>' + o[0] + '</span>') + '</div>'; return { cle: 'pg' + a + 'x' + b + o[0], vis: paq, q: 'Il y a ' + a + ' paquets de ' + b + ' ' + o[1] + '. Combien ' + de(o[1]) + ' en tout ?', rep: n, saisie: 'nombre', expl: a + ' paquets de ' + b + ', c\'est ' + new Array(a + 1).join(b + ' + ').slice(0, -3) + ' = ' + n + '.' }; }
+        return { cle: 'pp' + n + '/' + a + o[0], vis: grille(o[0], n), q: a + ' enfants se partagent ' + n + ' ' + o[1] + '. Chacun en a autant. Combien ' + de(o[1]) + ' pour chaque enfant ?', rep: b, saisie: 'nombre', expl: 'On distribue un par un à chaque enfant : chacun reçoit ' + b + ' ' + o[1] + ', car ' + new Array(a + 1).join(b + ' + ').slice(0, -3) + ' = ' + n + '.' }; } },
+    { id: 'solides-cp', niv: 'CP', emoji: '📦', titre: 'Cube, pavé ou boule ?', desc: 'Reconnaître les solides', audio: true,
+      gen: function (R) { var x = R.un(SOLIDES_CP); return { cle: 'sc' + x[1], vis: '<span style="font-size:72px">' + x[0] + '</span>', q: 'Quelle forme a ' + x[1] + ' ?', rep: x[2], choix: ['le cube', 'le pavé', 'la boule'].map(function (v) { return { t: v, v: v }; }), cols: 3, expl: { 'le cube': 'Le cube a 6 faces carrées, toutes pareilles.', 'le pavé': 'Le pavé a 6 faces rectangulaires, comme une boîte à chaussures.', 'la boule': 'La boule est toute ronde : elle roule dans tous les sens.' }[x[2]] }; } },
+    { id: 'balance-cp', niv: 'CP', emoji: '⚖️', titre: 'Plus lourd, plus léger', desc: 'Lire une balance', audio: true,
+      gen: function (R) { var p = R.tirer(POIDS_CP, 2), ig = POIDS_CP.indexOf(p[0]), id = POIDS_CP.indexOf(p[1]), lourd = ig > id ? p[0] : p[1], leger = lourd === p[0] ? p[1] : p[0], qlourd = R.ent(0, 1) === 1, bon = qlourd ? lourd : leger;
+        return { cle: 'ba' + p[0][0] + p[1][0] + qlourd, vis: balanceCp(p[0][0], p[1][0], ig > id), q: 'Quel est le plus <b>' + (qlourd ? 'lourd' : 'léger') + '</b> ?', dit: 'Regarde la balance. Quel est le plus ' + (qlourd ? 'lourd' : 'léger') + ' ?', rep: bon[0], choix: [p[0], p[1]].map(function (a) { return { t: a[0], v: a[0], dit: a[1] }; }), cols: 2, expl: 'Le plateau qui descend porte l\'objet le plus lourd : ' + lourd[1] + ' ' + lourd[0] + ' est plus lourd' + (/^la /.test(lourd[1]) ? 'e' : '') + ' que ' + leger[1] + ' ' + leger[0] + '.' }; } }
   ];
 
   window.MATIERE = { id: 'maths', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'], ateliers: A };
