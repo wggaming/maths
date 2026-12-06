@@ -1,5 +1,11 @@
 /* « Aller plus loin » : la règle ou l'astuce derrière chaque jeu, repliée sous le jeu (ouverte seulement si on la touche). */
 window.PLUS = {
+  /* ---------- Calculs de Noël (en tête de chaque classe en décembre) ---------- */
+  'noel': `<p>Dans un problème, on se demande d'abord : <b>est-ce que ça augmente</b> (on ajoute : +) <b>ou est-ce que ça diminue</b> (on enlève : −) ? Pour aller à 10, on cherche le <b>complément</b> : 7 + 3 = 10. Deux bonbons dans chaque chaussette, c'est le <b>double</b>.</p>`,
+  'noel-ce1': `<p>Pour additionner deux nombres à deux chiffres, on ajoute les <b>dizaines</b> puis les <b>unités</b> : 34 + 25 = 50 + 9 = 59. Quand on répète la même quantité (4 pattes pour chaque renne), on <b>multiplie</b> : 6 × 4 = 24.</p>`,
+  'noel-ce2': `<p>« Par heure », « chacun », « à parts égales » : ce sont des mots de la <b>multiplication</b> et de la <b>division</b>. 6 cadeaux par heure pendant 7 heures : 6 × 7 = 42. 24 chocolats pour 4 enfants : 24 ÷ 4 = 6, car 4 × 6 = 24.</p>`,
+  'noel-cm1': `<p>Pour faire des <b>paquets</b>, on divise : 50 papillotes par sachets de 6, c'est 8 sachets (6 × 8 = 48) et il en <b>reste</b> 2. Pour les durées, on ajoute les heures puis les minutes. Rappel : 1 m = 100 cm.</p>`,
+  'noel-cm2': `<p><b>Proportionnalité</b> : si on fait 2 fois plus de parts, il faut 2 fois plus d'ingrédients. On peut passer par l'unité (pour 1 personne) puis multiplier. <b>Pourcentage</b> : −25 %, c'est enlever le quart du prix ; −10 %, enlever le dixième.</p>`,
   /* ---------- CP ---------- */
   'compter': `<p>Pour bien compter, on touche chaque objet <b>une seule fois</b> et on dit un nombre à chaque fois. Le dernier nombre dit, c'est combien il y en a.</p>
 <p>Astuce : regroupe par 2 ou par 5 (comme les doigts de la main), c'est plus rapide et on se trompe moins.</p>`,
