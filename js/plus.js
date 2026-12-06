@@ -187,5 +187,41 @@ Object.assign(window.PLUS, {
   'partage-cp': `<p><b>Partager</b> équitablement, c'est donner la même quantité à chacun : on distribue un par un, chacun son tour, jusqu'à ce qu'il n'en reste plus.</p>
 <p><b>Faire des paquets</b> : 3 paquets de 4, c'est 4 + 4 + 4 = 12.</p>`,
   'solides-cp': `<ul><li>Le <b>cube</b> : 6 faces carrées, toutes pareilles (un dé).</li><li>Le <b>pavé</b> : 6 faces rectangulaires (une brique, un carton).</li><li>La <b>boule</b> : toute ronde, elle roule (un ballon).</li></ul>`,
-  'balance-cp': `<p>Sur une balance à deux plateaux, le plateau qui <b>descend</b> porte l'objet le plus <b>lourd</b> ; celui qui <b>monte</b> porte le plus <b>léger</b>. Si les plateaux sont à la même hauteur, les deux objets ont la même masse.</p>`
+  'balance-cp': `<p>Sur une balance à deux plateaux, le plateau qui <b>descend</b> porte l'objet le plus <b>lourd</b> ; celui qui <b>monte</b> porte le plus <b>léger</b>. Si les plateaux sont à la même hauteur, les deux objets ont la même masse.</p>`,
+  /* ---------- CE1 et CE2 (06/12 soir) ---------- */
+  'fraction-ce1': `<p>Pour parler d'une <b>fraction</b>, on partage une unité (une tarte, une bande) en <b>parts égales</b>.</p>
+<ul><li>En 2 parts égales : chaque part est <b>un demi</b> (½), la moitié.</li><li>En 3 parts : <b>un tiers</b> (⅓). En 4 parts : <b>un quart</b> (¼).</li></ul>
+<p>Attention : plus on fait de parts, plus chaque part est <b>petite</b>. Un quart est plus petit qu'un demi !</p>`,
+  'multiplier-sens': `<p>Quand on a plusieurs paquets <b>tous pareils</b>, on peut ajouter : 4 + 4 + 4 = 12.</p>
+<p>On peut aussi dire « 3 fois 4 » et écrire <b>3 × 4 = 12</b> : 3 paquets de 4. C'est la <b>multiplication</b>, une addition répétée plus rapide.</p>`,
+  'comparer-1000': `<p>Pour comparer deux nombres à 3 chiffres, on regarde d'abord les <b>centaines</b> : 512 &gt; 498, car 5 centaines, c'est plus que 4.</p>
+<p>Si les centaines sont pareilles, on regarde les <b>dizaines</b>, puis les <b>unités</b>.</p>
+<p>Le signe <b>&lt;</b> veut dire « est plus petit que », <b>&gt;</b> « est plus grand que », <b>=</b> « est égal à ». La pointe montre toujours le plus petit.</p>`,
+  'problemes-ce1': `<p>Un problème en deux étapes se résout <b>une étape à la fois</b> :</p>
+<ul><li>Je lis l'histoire en entier et je cherche la question.</li><li>Je fais le premier calcul (par exemple ce qu'on gagne), puis le deuxième (ce qu'on perd).</li><li>Je vérifie que ma réponse a du sens.</li></ul>
+<p>Un petit schéma aide : une barre pour le départ, des flèches pour ce qui arrive ou part.</p>`,
+  'calendrier': `<p>Une <b>semaine</b> a 7 jours : lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche. Après dimanche, on recommence à lundi.</p>
+<p>Une <b>année</b> a 12 mois : janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre.</p>
+<p>Astuce des poings : sur tes poings fermés, chaque bosse est un mois de 31 jours, chaque creux un mois plus court.</p>`,
+  'figures-ce1': `<ul><li>Le <b>carré</b> : 4 côtés de même longueur et 4 angles droits.</li><li>Le <b>rectangle</b> : 4 angles droits, les côtés opposés ont la même longueur.</li><li>Le <b>triangle rectangle</b> : 3 côtés et 1 angle droit.</li></ul>
+<p>On vérifie un angle droit avec le coin de l'<b>équerre</b>. Le carré est un rectangle particulier, avec ses 4 côtés égaux.</p>`,
+  'tableau-ce1': `<p>Pour lire un <b>tableau</b>, on cherche d'abord la bonne <b>colonne</b> (ou la bonne ligne), puis on lit le nombre dans la case.</p>
+<p>Le titre sous le tableau dit de quoi on parle : livres, élèves, points…</p>`,
+  'fractions-regle': `<p>Sur une règle, l'<b>unité</b> va de 0 à 1. Si on la partage en 4 parts égales, chaque petit trait avance d'<b>un quart</b>.</p>
+<p>La flèche à 3 traits du 0 montre <b>3/4</b> (trois quarts). Au trait 4, on arrive à 4/4 = 1. Après 1, on continue : 5/4, 6/4…</p>
+<p>Le nombre du bas (dénominateur) dit en combien de parts on coupe l'unité ; celui du haut (numérateur) combien on en prend.</p>`,
+  'euros-centimes': `<p><b>1 euro = 100 centimes.</b></p>
+<p>On écrit les euros, une virgule, puis <b>toujours 2 chiffres</b> pour les centimes : 3 € et 45 c = 3,45 € ; 3 € et 5 c = <b>3,05 €</b> (pas 3,5 €, qui veut dire 3 € et 50 c).</p>`,
+  'fois10-ce2': `<p>Multiplier par <b>10</b> : les unités deviennent des dizaines, les dizaines des centaines… On écrit un 0 à droite : 37 × 10 = 370.</p>
+<p>Multiplier par <b>100</b> : on écrit deux 0 à droite : 37 × 100 = 3 700.</p>
+<p>Dans 370, il y a 37 dizaines en tout.</p>`,
+  'ranger-10000': `<p>Pour comparer des nombres à 4 chiffres, on regarde d'abord les <b>milliers</b>, puis les centaines, les dizaines et les unités.</p>
+<p>4 527 et 4 572 ont les mêmes milliers et les mêmes centaines : on compare les dizaines (2 &lt; 7), donc 4 527 &lt; 4 572.</p>`,
+  'perimetre-ce2': `<p>Le <b>périmètre</b>, c'est la longueur du <b>tour</b> d'une figure : on ajoute les longueurs de tous ses côtés.</p>
+<p>Rectangle de 6 cm sur 4 cm : 6 + 4 + 6 + 4 = 20 cm. Le périmètre se mesure en cm ou en m, comme une longueur.</p>`,
+  'problemes-ce2': `<p>Quelle opération choisir ?</p>
+<ul><li>Plusieurs fois la même quantité : <b>multiplication</b> (5 boîtes de 6 œufs : 5 × 6).</li><li>Partager en parts égales ou faire des groupes : on cherche combien de fois (<b>division</b>, 24 ÷ 4 = 6).</li><li>Ce qui reste : <b>soustraction</b>.</li></ul>`,
+  'angle-droit': `<p>Un <b>angle droit</b> a la forme exacte du coin de l'équerre (ou d'une feuille).</p>
+<ul><li>Plus fermé que l'équerre : angle <b>aigu</b> (plus petit qu'un angle droit).</li><li>Plus ouvert : angle <b>obtus</b> (plus grand qu'un angle droit).</li></ul>
+<p>Sur une figure, un petit carré marque l'angle droit.</p>`,
 });
