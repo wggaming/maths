@@ -177,5 +177,15 @@ Object.assign(window.PLUS, {
   'issues': `<p>Les <b>issues</b> d'une expérience sont tous les résultats possibles. Un dé à 6 faces a 6 issues : 1, 2, 3, 4, 5, 6.</p>
 <p>Le hasard n'a pas de mémoire : après 5 « pile », « face » a toujours une chance sur deux de sortir.</p>`,
   'diagramme-circulaire': `<p>Dans un <b>diagramme circulaire</b>, le disque entier représente tout le monde. Une part grande comme la moitié du disque représente la moitié des personnes.</p>
-<p>Pour trouver le nombre : le quart de 40, c'est 40 ÷ 4 = 10.</p>`
+<p>Pour trouver le nombre : le quart de 40, c'est 40 ÷ 4 = 10.</p>`,
+  'voisins': `<p>Le nombre qui vient juste <b>après</b>, c'est le nombre + 1 : après 39, il y a 40. Juste <b>avant</b>, c'est le nombre − 1 : avant 40, il y a 39.</p>
+<p>Entre 48 et 50, il y a 49 : on récite la comptine des nombres.</p>`,
+  'lire-nombres': `<p>Pour écrire un nombre entendu ou lu en lettres, on cherche d'abord les <b>dizaines</b> (vingt = 2 dizaines, trente = 3, quarante = 4, cinquante = 5, soixante = 6), puis les <b>unités</b>.</p>
+<p>Quarante-deux = 4 dizaines et 2 unités = 42. Attention aux nombres de 11 à 16 : onze, douze, treize, quatorze, quinze, seize.</p>`,
+  'regle-cp': `<p>Pour mesurer avec une règle, on place le <b>0</b> au début de l'objet, puis on lit le nombre au bout. Chaque grand trait marque 1 centimètre (cm).</p>`,
+  'gauche-droite': `<p>Sur une image, la gauche et la droite se lisent comme quand on lit une ligne : on commence à gauche et on va vers la droite.</p>`,
+  'partage-cp': `<p><b>Partager</b> équitablement, c'est donner la même quantité à chacun : on distribue un par un, chacun son tour, jusqu'à ce qu'il n'en reste plus.</p>
+<p><b>Faire des paquets</b> : 3 paquets de 4, c'est 4 + 4 + 4 = 12.</p>`,
+  'solides-cp': `<ul><li>Le <b>cube</b> : 6 faces carrées, toutes pareilles (un dé).</li><li>Le <b>pavé</b> : 6 faces rectangulaires (une brique, un carton).</li><li>La <b>boule</b> : toute ronde, elle roule (un ballon).</li></ul>`,
+  'balance-cp': `<p>Sur une balance à deux plateaux, le plateau qui <b>descend</b> porte l'objet le plus <b>lourd</b> ; celui qui <b>monte</b> porte le plus <b>léger</b>. Si les plateaux sont à la même hauteur, les deux objets ont la même masse.</p>`
 });
