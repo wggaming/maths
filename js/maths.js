@@ -911,5 +911,21 @@
   SOLIDES_CP.push(['🍊', 'cette orange', 'la boule'], ['🎾', 'cette balle de tennis', 'la boule'], ['🧃', 'cette brique de jus', 'le pavé'], ['📱', 'ce téléphone', 'le pavé'], ['🫧', 'cette bulle de savon', 'la boule'], ['🧶', 'cette pelote de laine', 'la boule'], ['🗄️', 'ce meuble à tiroirs', 'le pavé']);
   ISSUES.push(['On lance un dé à 6 faces. Combien d\'issues donnent un nombre plus petit que 3 ?', 2, '1 et 2 : 2 issues.'], ['On fait tourner une roue de 10 cases numérotées de 1 à 10. Combien d\'issues donnent un nombre pair ?', 5, '2, 4, 6, 8 et 10 : 5 issues.'], ['On tire une carte parmi les 4 as d\'un jeu. Combien d\'issues donnent un as rouge ?', 2, 'L\'as de cœur et l\'as de carreau sont rouges : 2 issues.'], ['On lance un dé à 6 faces. Combien d\'issues donnent un multiple de 3 ?', 2, '3 et 6 : 2 issues.'], ['On tire une boule dans un sac qui contient une boule rouge, une bleue, une verte, une jaune et une noire. Combien d\'issues possibles ?', 5, '5 couleurs différentes : 5 issues.'], ['On lance un dé à 4 faces numérotées de 1 à 4. Combien y a-t-il d\'issues possibles ?', 4, '1, 2, 3 ou 4 : 4 issues.'], ['On lance un dé à 6 faces. Combien d\'issues donnent un nombre impair ?', 3, '1, 3 et 5 : 3 issues.']);
 
+  /* ---------- Plus de questions, 2e vague (07/12/2026) : solides au CP (cycle 2), issues d'une expérience aléatoire au CM2 (cycle 3, 2025) ---------- */
+  SOLIDES_CP.push(['🎁', 'ce cadeau carré', 'le cube'],
+    ['📕', 'ce livre', 'le pavé'],
+    ['📦', 'cette boîte de sucres', 'le pavé'],
+    ['🍉', 'cette pastèque ronde', 'la boule'],
+    ['🔴', 'cette perle', 'la boule'],
+    ['⛄', 'cette boule de neige', 'la boule'],
+    ['🚪', 'cette porte', 'le pavé'],
+    ['🏐', 'ce ballon de volley', 'la boule']);
+  ISSUES.push(['On lance un dé à 6 faces. Combien d\'issues donnent le nombre 6 ?', 1, 'Une seule face porte le 6 : 1 issue.'],
+    ['On fait tourner une roue de 12 cases numérotées de 1 à 12. Combien y a-t-il d\'issues possibles ?', 12, 'La flèche peut s\'arrêter sur chacune des 12 cases.'],
+    ['On fait tourner une roue de 10 cases numérotées de 1 à 10. Combien d\'issues donnent un nombre plus grand que 7 ?', 3, '8, 9 et 10 : 3 issues.'],
+    ['On tire une boule dans un sac de 4 boules numérotées de 1 à 4. Combien d\'issues donnent un nombre pair ?', 2, '2 et 4 : 2 issues.'],
+    ['On lance un dé à 6 faces. Combien d\'issues donnent un nombre plus grand que 6 ?', 0, 'Aucune face ne dépasse 6 : 0 issue. C\'est un événement impossible.'],
+    ['On lance un dé à 6 faces. Combien d\'issues donnent un nombre plus petit que 7 ?', 6, 'Toutes les faces conviennent : 6 issues. C\'est un événement certain.'],
+    ['On fait tourner une roue de 8 cases numérotées de 1 à 8. Combien d\'issues donnent un nombre impair ?', 4, '1, 3, 5 et 7 : 4 issues.']);
   window.MATIERE = { id: 'maths', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'], ateliers: A };
 })();
