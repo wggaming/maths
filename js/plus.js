@@ -231,3 +231,49 @@ Object.assign(window.PLUS, {
 <ul><li>Plus fermé que l'équerre : angle <b>aigu</b> (plus petit qu'un angle droit).</li><li>Plus ouvert : angle <b>obtus</b> (plus grand qu'un angle droit).</li></ul>
 <p>Sur une figure, un petit carré marque l'angle droit.</p>`,
 });
+/* ---------- Résolution de problèmes (07/12/2026) ---------- */
+Object.assign(window.PLUS, {
+  'pb-calcul-cp': `<p>Avant de calculer, on se demande : <b>qu'est-ce qu'on cherche ?</b></p>
+<ul><li>On réunit, on reçoit, « en tout » : on <b>ajoute</b> (+).</li><li>On perd, on mange, ou on cherche ce qu'il y avait <b>avant</b> : on <b>enlève</b> (−).</li></ul>
+<p>Attention aux pièges : « il gagne 3 billes, maintenant il en a 10 ; combien en avait-il avant ? », c'est 10 − 3, même s'il gagne !</p>`,
+  'pb-bus-cp': `<p>Un problème en <b>deux étapes</b> : on fait un calcul, puis un autre avec le résultat.</p>
+<p>Ceux qui <b>montent</b> s'ajoutent (+), ceux qui <b>descendent</b> s'enlèvent (−). On peut dessiner le bus et des ronds pour les passagers.</p>`,
+  'pb-boutique-cp': `<p>Pour payer deux objets, on <b>ajoute</b> les prix. Pour savoir ce qui reste dans le porte-monnaie, on <b>enlève</b> le prix.</p>
+<p>Plusieurs objets au même prix : on ajoute plusieurs fois le même nombre, 3 + 3 + 3 = 9.</p>`,
+  'pb-pattes-cp': `<p>Quand chaque objet a <b>le même nombre</b> de pattes, de roues ou d'oreilles, on compte par groupes : 4, 8, 12, 16…</p>
+<p>Et dans l'autre sens, on fait des paquets : 12 pattes de poules, c'est 6 poules, car 2 + 2 + 2 + 2 + 2 + 2 = 12.</p>`,
+  'pb-barres-ce1': `<p>Le <b>schéma en barres</b> aide à choisir le calcul : la grande barre est <b>le tout</b>, les petites barres sont <b>les parties</b>.</p>
+<ul><li>On cherche le tout : on <b>ajoute</b> les parties.</li><li>On cherche une partie : on <b>enlève</b> l'autre partie au tout.</li></ul>`,
+  'pb-comparer-ce1': `<p>« De plus » et « de moins » comparent deux quantités. On dessine deux barres : la différence, c'est le bout qui dépasse.</p>
+<ul><li>Il en a 20 <b>de plus</b> : on ajoute 20.</li><li>Il en a 20 <b>de moins</b> : on enlève 20.</li><li><b>Combien de plus ?</b> On cherche l'écart : le grand moins le petit.</li></ul>
+<p>Piège : « Léo a 50 billes, c'est 20 de plus que Lucie » : c'est Lucie qui en a moins, 50 − 20 = 30.</p>`,
+  'pb-calcul-ce1': `<p>Trois questions pour choisir l'opération :</p>
+<ul><li>Ça augmente ou on réunit : <b>addition</b>.</li><li>Ça diminue, on cherche ce qui reste ou l'écart : <b>soustraction</b>.</li><li>On répète des paquets tous pareils (boîtes, rangées) : <b>multiplication</b>.</li></ul>`,
+  'pb-mixtes-ce1': `<p>Un problème <b>mixte</b> mélange une multiplication et une addition ou une soustraction. On écrit d'abord ce qu'on cherche à chaque étape.</p>
+<p>Exemple : 4 cahiers à 3 €, payés avec 20 € : d'abord le prix (4 × 3 = 12 €), puis la monnaie (20 − 12 = 8 €).</p>`,
+  'pb-mystere-ce1': `<p>Pour retrouver le nombre de départ, on fait <b>le chemin à l'envers</b> avec l'opération contraire :</p>
+<ul><li>+ 25 devient − 25, et − 25 devient + 25.</li><li>Le double devient la moitié.</li></ul>
+<p>On vérifie toujours en refaisant le chemin dans le bon sens.</p>`,
+  'pb-barres-cm1': `<p>Le <b>schéma en barres</b> transforme le problème en parts égales.</p>
+<ul><li>« 3 fois plus » : 1 part pour l'un, 3 parts pour l'autre, donc 4 parts en tout.</li><li>« 10 de plus » : on retire d'abord les 10, puis on partage le reste en 2 parts égales.</li></ul>
+<p>Une fois la valeur d'une part trouvée, tout le reste se calcule.</p>`,
+  'pb-etapes-cm1': `<p>Pour un problème à plusieurs étapes, on se pose des <b>questions intermédiaires</b> : combien coûtent les cahiers ? Combien en tout ? Combien rend-on ?</p>
+<p>Avec les euros et les centimes, on aligne les virgules : 10,00 − 7,95 = 2,05.</p>`,
+  'pb-denombrer-cm1': `<p><b>Dénombrer</b>, c'est compter toutes les possibilités sans en oublier ni en compter deux fois : on les écrit dans l'ordre, ou on fait un arbre.</p>
+<p><b>Optimiser</b>, c'est trouver le minimum ou le maximum : s'il reste des invités, il faut une table de plus, même si elle n'est pas pleine.</p>`,
+  'pb-fraction-cm1': `<p>Pour prendre une fraction d'une quantité, on <b>partage</b> puis on <b>prend</b> :</p>
+<ul><li>Le quart de 20 : 20 ÷ 4 = 5.</li><li>Les 3/4 de 20 : 3 fois le quart, 3 × 5 = 15.</li></ul>
+<p>Ce qui reste : on enlève la part prise au tout.</p>`,
+  'pb-detective-cm1': `<p>Un bon détective <b>trie les informations</b> : certaines servent à répondre, d'autres non (l'âge, l'heure, la taille…).</p>
+<p>Et il vérifie que la réponse est <b>plausible</b> : un enfant de 30 kg, oui ; de 300 kg, non ! Connaître quelques mesures repères aide beaucoup.</p>`,
+  'pb-barres-cm2': `<p>Avec les fractions, la barre est coupée en parts égales : si on dépense les 2/5, il reste 3 parts sur 5.</p>
+<p>On trouve la valeur d'<b>une part</b> (ce qui reste ÷ nombre de parts qui restent), puis le tout.</p>`,
+  'pb-etapes-cm2': `<p>On note les résultats intermédiaires avec leur unité (€, m, min). Pour les durées : 60 min = 1 h, alors 85 min = 1 h 25 min (et pas 1 h 85 !).</p>
+<p>Avec les décimaux, multiplier par un entier revient à ajouter plusieurs fois : 3 × 1,25 = 3,75.</p>`,
+  'pb-tarifs-cm2': `<p>Un tarif « prix fixe + prix par unité » s'écrit avec une formule : prix = 3 + 2 × N. On calcule d'abord la multiplication.</p>
+<p>Pour revenir en arrière (combien de kilomètres ?), on enlève le prix fixe puis on divise.</p>`,
+  'pb-optim-cm2': `<p>Pour comparer deux lots, on calcule le <b>prix d'une seule unité</b> (prix ÷ quantité).</p>
+<p>Au minimum (cars, boîtes) : s'il reste quelqu'un, il faut un car de plus. Au maximum (places, caisses) : on garde seulement les paquets complets.</p>`,
+  'pb-ordre-cm2': `<p>Avant de calculer, on <b>estime</b> : 398 × 5, c'est à peu près 400 × 5 = 2 000. Si on trouve 20 000, il y a une erreur.</p>
+<p>Mesures repères : une porte mesure 2 m, un étage 3 m, une bouteille d'eau 1,5 L, un enfant de 10 ans environ 30 kg.</p>`,
+});
