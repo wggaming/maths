@@ -1,8 +1,8 @@
 /* Hors connexion : garde les jeux en cache pour jouer sans réseau (train, voiture, appli sur l'écran d'accueil).
    Pages et scripts : réseau d'abord (toujours la dernière version), cache si pas de réseau. Polices : cache d'abord.
    Ne touche ni aux statistiques (stats.js, GoatCounter), ni au paiement ni aux codes (autres domaines, requêtes POST). */
-var CACHE = 'maths-v5';
-var BASE = ["/", "/index.html", "/legal.html", "/maths-ce1.html", "/maths-ce2.html", "/maths-cm1.html", "/maths-cm2.html", "/maths-cp.html", "/ecran-accueil.js", "/jeux.css", "/js/commun.js", "/js/fidelite.js", "/js/maths.js", "/js/moteur.js", "/js/plus.js", "/favicon.svg", "/apple-touch-icon.png", "/icon-192.png"];
+var CACHE = 'maths-v6';
+var BASE = ["/", "/index.html", "/legal.html", "/maths-ce1.html", "/maths-ce2.html", "/maths-cm1.html", "/maths-cm2.html", "/algebre-nombre-cache-cm1.html", "/coder-un-deplacement-cp.html", "/comparer-des-longueurs-cp.html", "/probabilites-cm1.html", "/suites-motifs-ordinaux-cp.html", "/maths-cp.html", "/ecran-accueil.js", "/jeux.css", "/js/commun.js", "/js/fidelite.js", "/js/maths.js", "/js/moteur.js", "/js/plus.js", "/favicon.svg", "/apple-touch-icon.png", "/icon-192.png"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(BASE.map(function (u) { return c.add(u).catch(function () {}); }));

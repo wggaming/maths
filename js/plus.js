@@ -70,7 +70,27 @@ window.PLUS = {
 <p>Exemple : 9 h 45 + 30 min = 9 h 75 min = 10 h 15. Astuce : passe par l'heure ronde (9 h 45 + 15 min = 10 h, + 15 min = 10 h 15).</p>`,
   'perimetre': `<p>Le <b>périmètre</b>, c'est la longueur du tour de la figure : on additionne tous les côtés. Rectangle : (longueur + largeur) × 2.</p>
 <p>L'<b>aire</b>, c'est la surface à l'intérieur : on compte les carreaux. Rectangle : longueur × largeur.</p>
-<p>Un périmètre se mesure en cm ou en m, une aire en carreaux ou en cm².</p>`
+<p>Un périmètre se mesure en cm ou en m, une aire en carreaux ou en cm².</p>`,
+
+  /* ---------- CM1 : nouveaux jeux (06/12) ---------- */
+  'cercle': `<p>Le <b>centre</b> O est le point du milieu. Le <b>rayon</b> va du centre jusqu'au cercle. Le <b>diamètre</b> traverse le cercle d'un bord à l'autre en passant par le centre.</p>
+<p>Diamètre = 2 × rayon. Tous les points du cercle sont à la même distance du centre : c'est pour cela qu'on le trace au compas.</p>`,
+  'figures': `<ul><li><b>Carré</b> : 4 côtés de même longueur et 4 angles droits.</li><li><b>Rectangle</b> : 4 angles droits, côtés opposés de même longueur.</li><li><b>Losange</b> : 4 côtés de même longueur.</li><li>Triangle <b>équilatéral</b> : 3 côtés égaux ; <b>isocèle</b> : 2 côtés égaux ; <b>rectangle</b> : un angle droit.</li></ul>
+<p>Le codage aide : des petits traits pareils = des côtés de même longueur ; un petit carré = un angle droit.</p>`,
+  'droites': `<p>Deux droites <b>parallèles</b> ne se coupent jamais, même si on les prolonge. Deux droites <b>perpendiculaires</b> se coupent en formant un angle droit.</p>
+<p>Pour vérifier, on pose l'équerre : son angle droit doit coller exactement aux deux droites.</p>`,
+  'symetrie-axe': `<p>Une figure est symétrique par rapport à une droite si, en pliant le long de cette droite, les deux moitiés se superposent exactement.</p>
+<p>Sur un quadrillage, on compte les carreaux : chaque carreau et son reflet sont à la même distance de l'axe, de part et d'autre.</p>`,
+  'patron-cube': `<p>Un <b>patron</b> est le dessin à plat d'un solide : on le découpe et on le plie. Le cube a 6 faces carrées, donc son patron a 6 carrés.</p>
+<p>Il existe 11 patrons de cube différents. Un patron de cube n'a jamais 4 carrés en « gros carré », ni 5 carrés alignés.</p>`,
+  'multiples': `<p>Les multiples de <b>2</b> se terminent par 0, 2, 4, 6 ou 8 ; ceux de <b>5</b> par 0 ou 5 ; ceux de <b>10</b> par 0.</p>
+<p>Dire que 24 est un multiple de 6, c'est dire que 6 est un diviseur de 24 : 24 = 6 × 4, il ne reste rien.</p>`,
+  'fractions-plus': `<p>Quand le numérateur est plus grand que le dénominateur, la fraction est plus grande que 1. Exemple : 7/4 = 4/4 + 3/4 = 1 + 3/4.</p>
+<p>Donc 7/4 est entre 1 et 2. Astuce : combien de fois le dénominateur « entre » dans le numérateur ? 4 entre 1 fois dans 7.</p>`,
+  'diagrammes': `<p>Pour lire un diagramme en barres, on suit le haut de la barre jusqu'à l'axe des nombres. La barre la plus haute est la réponse la plus choisie.</p>
+<p>Pour savoir combien il y en a de plus, on soustrait les deux nombres ; pour le total, on les additionne tous.</p>`,
+  'masses': `<p>Masses : 1 t = 1 000 kg ; 1 kg = 1 000 g ; 1 g = 1 000 mg. Contenances : 1 hL = 100 L ; 1 L = 100 cL = 1 000 mL ; 1 cL = 10 mL.</p>
+<p>On choisit l'unité qui donne un nombre facile : on dit qu'une pomme pèse 150 g, pas 0,15 kg.</p>`,
 };
 Object.assign(window.PLUS, {
   /* ---------- CE1 ---------- */
@@ -145,5 +165,69 @@ Object.assign(window.PLUS, {
   'nombre-cache': `<p>En algèbre, on cherche un <b>nombre inconnu</b>, représenté par un « ? » ou une lettre (n).</p>
 <ul><li>Égalité à trou : ? × 100 = 4 700, donc ? = 47.</li>
 <li>Programme de calcul : on fait les étapes dans l'ordre (× 5, puis + 3).</li>
-<li>Pour retrouver le nombre de départ, on remonte le programme en faisant l'inverse : on enlève ce qu'on a ajouté, puis on divise.</li></ul>`
+<li>Pour retrouver le nombre de départ, on remonte le programme en faisant l'inverse : on enlève ce qu'on a ajouté, puis on divise.</li></ul>`,
+  'diviseurs': `<p>Un <b>diviseur</b> de 24 est un nombre qui « tombe juste » dans 24 : 24 = 4 × 6, donc 4 et 6 sont des diviseurs de 24.</p>
+<ul><li>Pour trouver tous les diviseurs, on cherche les produits : 1 × 24, 2 × 12, 3 × 8, 4 × 6.</li>
+<li>Un <b>multiple commun</b> de 4 et de 6 est dans les deux tables : 12, 24, 36…</li></ul>`,
+  'fractions-calc': `<p>Pour additionner deux fractions de <b>même dénominateur</b>, on additionne les numérateurs et on garde le dénominateur : 2/7 + 3/7 = 5/7.</p>
+<p>Pour multiplier une fraction par un nombre entier, on multiplie le numérateur : 3 × 2/5 = 6/5 (6 parts de 1/5).</p>`,
+  'milliemes': `<p>Après la virgule, on trouve les <b>dixièmes</b>, puis les <b>centièmes</b>, puis les <b>millièmes</b> : dans 4,382, le 3 vaut 3 dixièmes, le 8 vaut 8 centièmes et le 2 vaut 2 millièmes.</p>
+<p>1 millième = 1/1 000 = 0,001. Pour comparer, on regarde chiffre par chiffre à partir de la gauche : 2,5 > 2,491.</p>`,
+  'parentheses': `<p>Dans un calcul sans parenthèses, la <b>multiplication passe avant</b> l'addition et la soustraction : 2 + 3 × 4 = 2 + 12 = 14.</p>
+<p>Les <b>parenthèses</b> passent avant tout : (2 + 3) × 4 = 5 × 4 = 20.</p>`,
+  'problemes-cm2': `<ul><li><b>Fois plus</b> : on multiplie ; <b>fois moins</b> : on divise.</li>
+<li><b>Combinaisons</b> : 3 hauts et 4 bas donnent 3 × 4 = 12 tenues.</li>
+<li><b>Boîtes</b> : s'il reste des objets après la division, il faut une boîte de plus.</li></ul>`,
+  'aires-unites': `<p>1 m² est un carré de 1 m de côté, soit 10 dm sur 10 dm : <b>1 m² = 100 dm²</b>. De même, 1 dm² = 100 cm² et 1 cm² = 100 mm².</p>
+<p>Pour les aires, on multiplie donc par <b>100</b> à chaque unité (et non par 10 comme pour les longueurs). 1 km² = 1 000 000 m².</p>`,
+  'issues': `<p>Les <b>issues</b> d'une expérience sont tous les résultats possibles. Un dé à 6 faces a 6 issues : 1, 2, 3, 4, 5, 6.</p>
+<p>Le hasard n'a pas de mémoire : après 5 « pile », « face » a toujours une chance sur deux de sortir.</p>`,
+  'diagramme-circulaire': `<p>Dans un <b>diagramme circulaire</b>, le disque entier représente tout le monde. Une part grande comme la moitié du disque représente la moitié des personnes.</p>
+<p>Pour trouver le nombre : le quart de 40, c'est 40 ÷ 4 = 10.</p>`,
+  'voisins': `<p>Le nombre qui vient juste <b>après</b>, c'est le nombre + 1 : après 39, il y a 40. Juste <b>avant</b>, c'est le nombre − 1 : avant 40, il y a 39.</p>
+<p>Entre 48 et 50, il y a 49 : on récite la comptine des nombres.</p>`,
+  'lire-nombres': `<p>Pour écrire un nombre entendu ou lu en lettres, on cherche d'abord les <b>dizaines</b> (vingt = 2 dizaines, trente = 3, quarante = 4, cinquante = 5, soixante = 6), puis les <b>unités</b>.</p>
+<p>Quarante-deux = 4 dizaines et 2 unités = 42. Attention aux nombres de 11 à 16 : onze, douze, treize, quatorze, quinze, seize.</p>`,
+  'regle-cp': `<p>Pour mesurer avec une règle, on place le <b>0</b> au début de l'objet, puis on lit le nombre au bout. Chaque grand trait marque 1 centimètre (cm).</p>`,
+  'gauche-droite': `<p>Sur une image, la gauche et la droite se lisent comme quand on lit une ligne : on commence à gauche et on va vers la droite.</p>`,
+  'partage-cp': `<p><b>Partager</b> équitablement, c'est donner la même quantité à chacun : on distribue un par un, chacun son tour, jusqu'à ce qu'il n'en reste plus.</p>
+<p><b>Faire des paquets</b> : 3 paquets de 4, c'est 4 + 4 + 4 = 12.</p>`,
+  'solides-cp': `<ul><li>Le <b>cube</b> : 6 faces carrées, toutes pareilles (un dé).</li><li>Le <b>pavé</b> : 6 faces rectangulaires (une brique, un carton).</li><li>La <b>boule</b> : toute ronde, elle roule (un ballon).</li></ul>`,
+  'balance-cp': `<p>Sur une balance à deux plateaux, le plateau qui <b>descend</b> porte l'objet le plus <b>lourd</b> ; celui qui <b>monte</b> porte le plus <b>léger</b>. Si les plateaux sont à la même hauteur, les deux objets ont la même masse.</p>`,
+  /* ---------- CE1 et CE2 (06/12 soir) ---------- */
+  'fraction-ce1': `<p>Pour parler d'une <b>fraction</b>, on partage une unité (une tarte, une bande) en <b>parts égales</b>.</p>
+<ul><li>En 2 parts égales : chaque part est <b>un demi</b> (½), la moitié.</li><li>En 3 parts : <b>un tiers</b> (⅓). En 4 parts : <b>un quart</b> (¼).</li></ul>
+<p>Attention : plus on fait de parts, plus chaque part est <b>petite</b>. Un quart est plus petit qu'un demi !</p>`,
+  'multiplier-sens': `<p>Quand on a plusieurs paquets <b>tous pareils</b>, on peut ajouter : 4 + 4 + 4 = 12.</p>
+<p>On peut aussi dire « 3 fois 4 » et écrire <b>3 × 4 = 12</b> : 3 paquets de 4. C'est la <b>multiplication</b>, une addition répétée plus rapide.</p>`,
+  'comparer-1000': `<p>Pour comparer deux nombres à 3 chiffres, on regarde d'abord les <b>centaines</b> : 512 &gt; 498, car 5 centaines, c'est plus que 4.</p>
+<p>Si les centaines sont pareilles, on regarde les <b>dizaines</b>, puis les <b>unités</b>.</p>
+<p>Le signe <b>&lt;</b> veut dire « est plus petit que », <b>&gt;</b> « est plus grand que », <b>=</b> « est égal à ». La pointe montre toujours le plus petit.</p>`,
+  'problemes-ce1': `<p>Un problème en deux étapes se résout <b>une étape à la fois</b> :</p>
+<ul><li>Je lis l'histoire en entier et je cherche la question.</li><li>Je fais le premier calcul (par exemple ce qu'on gagne), puis le deuxième (ce qu'on perd).</li><li>Je vérifie que ma réponse a du sens.</li></ul>
+<p>Un petit schéma aide : une barre pour le départ, des flèches pour ce qui arrive ou part.</p>`,
+  'calendrier': `<p>Une <b>semaine</b> a 7 jours : lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche. Après dimanche, on recommence à lundi.</p>
+<p>Une <b>année</b> a 12 mois : janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre.</p>
+<p>Astuce des poings : sur tes poings fermés, chaque bosse est un mois de 31 jours, chaque creux un mois plus court.</p>`,
+  'figures-ce1': `<ul><li>Le <b>carré</b> : 4 côtés de même longueur et 4 angles droits.</li><li>Le <b>rectangle</b> : 4 angles droits, les côtés opposés ont la même longueur.</li><li>Le <b>triangle rectangle</b> : 3 côtés et 1 angle droit.</li></ul>
+<p>On vérifie un angle droit avec le coin de l'<b>équerre</b>. Le carré est un rectangle particulier, avec ses 4 côtés égaux.</p>`,
+  'tableau-ce1': `<p>Pour lire un <b>tableau</b>, on cherche d'abord la bonne <b>colonne</b> (ou la bonne ligne), puis on lit le nombre dans la case.</p>
+<p>Le titre sous le tableau dit de quoi on parle : livres, élèves, points…</p>`,
+  'fractions-regle': `<p>Sur une règle, l'<b>unité</b> va de 0 à 1. Si on la partage en 4 parts égales, chaque petit trait avance d'<b>un quart</b>.</p>
+<p>La flèche à 3 traits du 0 montre <b>3/4</b> (trois quarts). Au trait 4, on arrive à 4/4 = 1. Après 1, on continue : 5/4, 6/4…</p>
+<p>Le nombre du bas (dénominateur) dit en combien de parts on coupe l'unité ; celui du haut (numérateur) combien on en prend.</p>`,
+  'euros-centimes': `<p><b>1 euro = 100 centimes.</b></p>
+<p>On écrit les euros, une virgule, puis <b>toujours 2 chiffres</b> pour les centimes : 3 € et 45 c = 3,45 € ; 3 € et 5 c = <b>3,05 €</b> (pas 3,5 €, qui veut dire 3 € et 50 c).</p>`,
+  'fois10-ce2': `<p>Multiplier par <b>10</b> : les unités deviennent des dizaines, les dizaines des centaines… On écrit un 0 à droite : 37 × 10 = 370.</p>
+<p>Multiplier par <b>100</b> : on écrit deux 0 à droite : 37 × 100 = 3 700.</p>
+<p>Dans 370, il y a 37 dizaines en tout.</p>`,
+  'ranger-10000': `<p>Pour comparer des nombres à 4 chiffres, on regarde d'abord les <b>milliers</b>, puis les centaines, les dizaines et les unités.</p>
+<p>4 527 et 4 572 ont les mêmes milliers et les mêmes centaines : on compare les dizaines (2 &lt; 7), donc 4 527 &lt; 4 572.</p>`,
+  'perimetre-ce2': `<p>Le <b>périmètre</b>, c'est la longueur du <b>tour</b> d'une figure : on ajoute les longueurs de tous ses côtés.</p>
+<p>Rectangle de 6 cm sur 4 cm : 6 + 4 + 6 + 4 = 20 cm. Le périmètre se mesure en cm ou en m, comme une longueur.</p>`,
+  'problemes-ce2': `<p>Quelle opération choisir ?</p>
+<ul><li>Plusieurs fois la même quantité : <b>multiplication</b> (5 boîtes de 6 œufs : 5 × 6).</li><li>Partager en parts égales ou faire des groupes : on cherche combien de fois (<b>division</b>, 24 ÷ 4 = 6).</li><li>Ce qui reste : <b>soustraction</b>.</li></ul>`,
+  'angle-droit': `<p>Un <b>angle droit</b> a la forme exacte du coin de l'équerre (ou d'une feuille).</p>
+<ul><li>Plus fermé que l'équerre : angle <b>aigu</b> (plus petit qu'un angle droit).</li><li>Plus ouvert : angle <b>obtus</b> (plus grand qu'un angle droit).</li></ul>
+<p>Sur une figure, un petit carré marque l'angle droit.</p>`,
 });
