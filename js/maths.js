@@ -35,6 +35,57 @@
   var DE = [['On lance un dé à 6 faces. Obtenir 7, c\'est…', 'impossible', 'Un dé à 6 faces va de 1 à 6 : le 7 ne peut pas sortir.'], ['On lance un dé à 6 faces. Obtenir un nombre entre 1 et 6, c\'est…', 'certain', 'Toutes les faces vont de 1 à 6 : ça arrive à coup sûr.'], ['On lance un dé à 6 faces. Obtenir un nombre pair, c\'est…', 'une chance sur deux', '3 faces paires (2, 4, 6) sur 6 faces : une chance sur deux.'], ['On lance un dé à 6 faces. Obtenir 6, c\'est…', 'peu probable', 'Une seule face sur 6.'], ['On lance un dé à 6 faces. Obtenir plus que 1, c\'est…', 'probable', '5 faces sur 6 conviennent (2, 3, 4, 5, 6).'], ['On lance une pièce. Obtenir pile, c\'est…', 'une chance sur deux', 'Pile ou face : deux issues qui ont autant de chances.'], ['On lance un dé à 6 faces. Obtenir 0, c\'est…', 'impossible', 'Il n\'y a pas de 0 sur un dé.']];
   function sac(l) { return '<div style="font-size:30px;line-height:1.3;letter-spacing:3px;max-width:300px;margin:auto;padding:8px 10px;border:3px solid #a0522d;border-radius:18px 18px 40px 40px">' + l.join('') + '</div>'; }
 
+  /* ---------- 08/12/2026 (Matthieu : « rendre les jeux assez visuels, avec des schémas ou des animations ») ---------- */
+  /* Corrections animées : après une erreur, l'enfant VOIT le calcul se faire (on compte, on complète la boîte de 10, on distribue, on barre). */
+  (function () {
+    if (typeof document === 'undefined' || document.getElementById('an-css')) return;
+    var st = document.createElement('style'); st.id = 'an-css';
+    st.textContent = '.an{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:4px 8px;margin:10px auto 6px;font-size:clamp(24px,6.5vw,32px);line-height:1.15}'
+      + '.an .rg{width:100%;height:0}'
+      + '.an .it{display:inline-block;position:relative;opacity:0;animation:an-pop .35s ease-out forwards}'
+      + '.an .it.vu{opacity:1;animation:none}'
+      + '.an .it i{position:absolute;right:-6px;top:-8px;font-style:normal;font-size:12px;font-weight:700;background:#3b82f6;color:#fff;border-radius:9px;padding:0 5px;line-height:17px;font-family:system-ui,sans-serif}'
+      + '.an .it.out{opacity:1;animation:an-out .5s ease-in forwards}'
+      + '.an .it.out::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;border-top:4px solid #e0457b;transform:rotate(-30deg);opacity:0;animation:an-pop .3s ease-out forwards;animation-delay:inherit}'
+      + '.an .bx{display:inline-flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px;min-width:3.2em;max-width:6.6em;min-height:1.6em;padding:6px 5px;font-size:.88em;border:3px solid #3b82f6;border-radius:16px;background:rgba(59,130,246,.08)}'
+      + '.an .bx.b2{border-color:#f59e0b;background:rgba(245,158,11,.1)}'
+      + '.an .dix{display:grid;grid-template-columns:repeat(5,1.45em);gap:3px;padding:5px;border:3px solid #334155;border-radius:10px}'
+      + '.an .dix>span{height:1.4em;display:flex;align-items:center;justify-content:center;border:2px dashed #cbd5e1;border-radius:8px}'
+      + '.an .col{display:inline-flex;flex-direction:column;align-items:center;gap:3px}'
+      + '.an .col b{font-size:14px;font-family:system-ui,sans-serif;color:#334155;opacity:0;animation:an-pop .3s ease-out forwards;animation-delay:inherit}'
+      + '.an .b10,.an .c1{display:inline-block}.an .b10{width:16px;height:150px;border-radius:3px;background:repeating-linear-gradient(#4d96ff 0 13px,#fff 13px 15px);border:1px solid #2563eb}'
+      + '.an .c1{width:16px;height:16px;border-radius:3px;background:#ff8c42;border:1px solid #c2410c}'
+      + '.an .it.mq{border:2px dashed #f59e0b;border-radius:50%;background:rgba(253,230,138,.5);padding:0 2px}'
+      + '.an .eg{width:100%;text-align:center;font-size:18px;font-weight:700;font-family:system-ui,sans-serif;opacity:0;animation:an-pop .4s ease-out forwards}'
+      + '@keyframes an-pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}'
+      + '@keyframes an-out{to{opacity:.3}}'
+      + '@media (prefers-reduced-motion:reduce){.an .it,.an .col b,.an .eg{animation:none;opacity:1}.an .it.out{opacity:.3}}';
+    document.head.appendChild(st);
+  })();
+  var AN_pas = function (n) { return Math.min(0.3, 3.2 / Math.max(n, 1)); };
+  var AN_it = function (e, t, badge, cls) { return '<span class="it' + (cls ? ' ' + cls : '') + '" style="animation-delay:' + t.toFixed(2) + 's">' + e + (badge != null ? '<i>' + badge + '</i>' : '') + '</span>'; };
+  var AN_fin = function (txt, t) { return '<span class="eg" style="animation-delay:' + t.toFixed(2) + 's">' + txt + '</span>'; };
+  var AN = function (c) { return '<span class="an" aria-hidden="true">' + c + '</span>'; };
+  /* compter un à un, rangés par 5 */
+  function anCompter(e, n) { var p = AN_pas(n), c = ''; for (var i = 0; i < n; i++) c += (i && i % 5 === 0 ? '<span class="rg"></span>' : '') + AN_it(e, i * p, i + 1); return AN(c + AN_fin('Il y en a ' + n + '.', n * p + .2)); }
+  /* la boîte de 10 : a déjà là, on complète en comptant */
+  function anDix(e, a) { var p = .35, c = ''; for (var i = 0; i < 10; i++) c += '<span>' + (i < a ? AN_it(e, 0, null, 'vu') : AN_it('🟠', (i - a) * p, i - a + 1)) + '</span>'; return AN('<span class="dix">' + c + '</span>' + AN_fin(a + ' + ' + (10 - a) + ' = 10', (10 - a) * p + .2)); }
+  /* le double : un paquet, le même paquet, on compte tout */
+  function anDouble(e, n) { var p = AN_pas(2 * n), A = '', B = ''; for (var i = 0; i < n; i++) { A += AN_it(e, i * p, i + 1); B += AN_it(e, (n + i) * p, n + i + 1); } return AN('<span class="bx">' + A + '</span><span class="bx b2">' + B + '</span>' + AN_fin(n + ' + ' + n + ' = ' + 2 * n, 2 * n * p + .2)); }
+  /* la moitié : on distribue un à un, chacun son tour */
+  function anMoitie(e, n) { var p = AN_pas(2 * n), A = '', B = ''; for (var i = 0; i < 2 * n; i++) { var x = AN_it(e, i * p, Math.floor(i / 2) + 1); if (i % 2) B += x; else A += x; } return AN('<span class="bx">' + A + '</span><span class="bx b2">' + B + '</span>' + AN_fin('Chaque part : ' + n, 2 * n * p + .2)); }
+  /* dizaines : 10, 20, 30… puis 31, 32… */
+  function anDizaines(n) { var d = Math.floor(n / 10), u = n % 10, p = .45, c = '', t = 0;
+    for (var i = 0; i < d; i++, t += p) c += '<span class="col" style="animation-delay:' + t.toFixed(2) + 's"><span class="it" style="animation-delay:' + t.toFixed(2) + 's"><span class="b10"></span></span><b>' + (i + 1) * 10 + '</b></span>';
+    for (var k = 0; k < u; k++, t += p) c += '<span class="col" style="animation-delay:' + t.toFixed(2) + 's"><span class="it" style="animation-delay:' + t.toFixed(2) + 's"><span class="c1"></span></span><b>' + (d * 10 + k + 1) + '</b></span>';
+    return AN(c + AN_fin(n, t + .2)); }
+  /* petits problèmes CP : on voit ce qui arrive, part ou manque */
+  function anProbleme(e, t, a, b, rep) { var p, c = '', i;
+    if (t === 0) { p = AN_pas(b); for (i = 0; i < a; i++) c += AN_it(e, 0, null, 'vu'); c += '<span class="rg"></span>'; for (i = 0; i < b; i++) c += AN_it(e, .3 + i * p, a + i + 1, 'mq'); return AN(c + AN_fin(a + ' + ' + b + ' = ' + (a + b), .5 + b * p)); }
+    if (t === 1) { p = AN_pas(b); for (i = 0; i < a; i++) c += (i && i % 5 === 0 ? '<span class="rg"></span>' : '') + (i < a - b ? AN_it(e, 0, null, 'vu') : AN_it(e, .3 + (i - a + b) * p, null, 'out')); return AN(c + AN_fin('Il en reste ' + (a - b) + '.', .6 + b * p)); }
+    if (t === 2) { p = AN_pas(a + b); var A = '', B = ''; for (i = 0; i < a; i++) A += AN_it(e, i * p, i + 1); for (i = 0; i < b; i++) B += AN_it(e, (a + i) * p, a + i + 1); return AN('<span class="bx">' + A + '</span><span class="bx b2">' + B + '</span>' + AN_fin(a + ' + ' + b + ' = ' + (a + b), (a + b) * p + .2)); }
+    p = AN_pas(rep); for (i = 0; i < b; i++) c += AN_it(e, 0, null, 'vu'); c += '<span class="rg"></span>'; for (i = 0; i < rep; i++) c += AN_it(e, .3 + i * p, i + 1, 'mq'); return AN(c + AN_fin(b + ' + ' + rep + ' = ' + (b + rep), .5 + rep * p)); }
+
   /* ---------- dessins ---------- */
   function dizaines(n) {
     var d = Math.floor(n / 10), u = n % 10, c = '', x = 6, s = 14;
@@ -202,6 +253,7 @@
   function grille(e, n) { var s = ''; for (var i = 0; i < n; i++) s += (i && i % 5 === 0 ? '<span style="width:100%"></span>' : '') + '<span>' + e + '</span>'; return '<div class="em-grille">' + s + '</div>'; }
   /* doubles et moitiés (CP) : deux paquets pareils, côte à côte, rangés par 5 pour compter d'un coup d'œil ; « + » pour le double, trait de partage pour la moitié */
   function paquet(e, n, coul) { var s = ''; for (var i = 0; i < n; i++) s += '<span>' + e + '</span>'; return '<div style="display:grid;grid-template-columns:repeat(' + Math.min(n, 5) + ',auto);justify-content:center;align-content:center;gap:2px;font-size:clamp(18px,4.6vw,32px);line-height:1.15;padding:8px 4px;border:3px solid ' + coul + ';border-radius:16px;background:color-mix(in srgb,' + coul + ' 12%,transparent)">' + s + '</div>'; }
+  function deuxPaquets2(e, a, b) { return '<div style="display:flex;justify-content:center;align-items:center;gap:6px">' + paquet(e, a, '#3b82f6') + paquet(e, b, '#f59e0b') + '</div>'; }
   function deuxPaquets(e, n, signe) { var milieu = signe === '+' ? '<b style="font-size:clamp(28px,7vw,40px)">+</b>' : '<span style="align-self:stretch;border-left:4px dashed #e0457b;margin:0 2px"></span>'; return '<div style="display:flex;justify-content:center;align-items:center;gap:6px">' + paquet(e, n, '#3b82f6') + milieu + paquet(e, n, '#f59e0b') + '</div>'; }
   var ch = function (l) { return l.map(function (v) { return { t: nb(v), v: v }; }); };
   /* accords : 1 dizaine, 0 unité, 2 dizaines ; « de » élidé devant une voyelle */
@@ -286,16 +338,16 @@
     /* ===================== CP ===================== */
     { id: 'noel', niv: 'CP', emoji: '🎄', titre: 'Calculs de Noël', desc: 'Cadeaux, boules et chaussettes', audio: true, gen: noel('CP') },
     { id: 'compter', niv: 'CP', emoji: '🍎', titre: 'Compter', desc: 'Combien d\'objets ?', audio: true,
-      gen: function (R) { var o = R.un(OBJ), n = R.ent(3, 20); return { cle: 'c' + n + o[0], vis: grille(o[0], n), q: 'Combien y a-t-il ' + de(o[1]) + ' ?', rep: n, choix: ch(R.qcm(n, R.mel([n - 1, n + 1, n - 2, n + 2, n + 5].filter(function (x) { return x > 0; })), 4)) }; } },
+      gen: function (R) { var o = R.un(OBJ), n = R.ent(3, 20); return { cle: 'c' + n + o[0], vis: grille(o[0], n), q: 'Combien y a-t-il ' + de(o[1]) + ' ?', rep: n, choix: ch(R.qcm(n, R.mel([n - 1, n + 1, n - 2, n + 2, n + 5].filter(function (x) { return x > 0; })), 4)), expl: 'On compte un par un, sans en oublier.' + anCompter(o[0], n) }; } },
     { id: 'entendre', niv: 'CP', emoji: '👂', titre: 'Les nombres jusqu\'à 100', desc: 'J\'entends un nombre, je le trouve', audio: true,
       gen: function (R) { var n = R.ent(11, 99); return { cle: 'e' + n, vis: '<span aria-hidden="true">🔊</span>', q: 'Touche le nombre que tu entends.', dit: R.lettres(n), rep: n, choix: ch(R.qcm(n, [permute(n), n + 10 < 100 ? n + 10 : n - 10, n % 10 ? n - 1 : n + 1, n + 2], 4)) }; } },
     { id: 'dizaines', niv: 'CP', emoji: '🧱', titre: 'Dizaines et unités', desc: 'Les barres de 10 et les cubes', audio: true,
-      gen: function (R) { var n = R.ent(12, 69); return { cle: 'd' + n, vis: dizaines(n), q: 'Quel nombre est dessiné ?', dit: 'Une barre, c\'est une dizaine. Un cube, c\'est une unité. Quel nombre est dessiné ?', rep: n, choix: ch(R.qcm(n, [permute(n), n + 10, n - 1, n + 1], 4)), expl: pl(Math.floor(n / 10), 'dizaine') + ' et ' + pl(n % 10, 'unité') + ' font ' + n + '.' }; } },
+      gen: function (R) { var n = R.ent(12, 69); return { cle: 'd' + n, vis: dizaines(n), q: 'Quel nombre est dessiné ?', dit: 'Une barre, c\'est une dizaine. Un cube, c\'est une unité. Quel nombre est dessiné ?', rep: n, choix: ch(R.qcm(n, [permute(n), n + 10, n - 1, n + 1], 4)), expl: pl(Math.floor(n / 10), 'dizaine') + ' et ' + pl(n % 10, 'unité') + ' font ' + n + '.' + anDizaines(n) }; } },
     { id: 'complements', niv: 'CP', emoji: '🔟', titre: 'Faire 10', desc: 'Combien pour aller à 10 ?', audio: true,
       gen: function (R) { var a = R.ent(1, 9), f = R.ent(0, 2);
-        if (f === 1) return { cle: 'k1' + a, vis: grille('🔵', a) + '<div class="petit">? + ' + a + ' = 10</div>', q: '? + ' + a + ' = 10', dit: 'Combien plus ' + a + ' égale dix ?', rep: 10 - a, saisie: 'nombre', expl: (10 - a) + ' + ' + a + ' = 10' };
-        if (f === 2 && a > 1) { var o = R.un([['🍓', 'fraises'], ['🌰', 'marrons'], ['⭐', 'étoiles'], ['🐚', 'coquillages'], ['🍬', 'bonbons']]); return { cle: 'k2' + a + o[1], vis: grille(o[0], a), q: 'J\'ai ' + a + ' ' + o[1] + '. Combien m\'en manque-t-il pour en avoir 10 ?', rep: 10 - a, saisie: 'nombre', expl: a + ' + ' + (10 - a) + ' = 10 : il en manque ' + (10 - a) + '.' }; }
-        return { cle: 'k' + a, vis: grille('🔵', a) + '<div class="petit">+ ? = 10</div>', q: a + ' + ? = 10', dit: a + ' plus combien égale dix ?', rep: 10 - a, saisie: 'nombre', expl: a + ' + ' + (10 - a) + ' = 10' }; } },
+        if (f === 1) return { cle: 'k1' + a, vis: grille('🔵', a) + '<div class="petit">? + ' + a + ' = 10</div>', q: '? + ' + a + ' = 10', dit: 'Combien plus ' + a + ' égale dix ?', rep: 10 - a, saisie: 'nombre', expl: (10 - a) + ' + ' + a + ' = 10' + anDix('🔵', a) };
+        if (f === 2 && a > 1) { var o = R.un([['🍓', 'fraises'], ['🌰', 'marrons'], ['⭐', 'étoiles'], ['🐚', 'coquillages'], ['🍬', 'bonbons']]); return { cle: 'k2' + a + o[1], vis: grille(o[0], a), q: 'J\'ai ' + a + ' ' + o[1] + '. Combien m\'en manque-t-il pour en avoir 10 ?', rep: 10 - a, saisie: 'nombre', expl: a + ' + ' + (10 - a) + ' = 10 : il en manque ' + (10 - a) + '.' + anDix(o[0], a) }; }
+        return { cle: 'k' + a, vis: grille('🔵', a) + '<div class="petit">+ ? = 10</div>', q: a + ' + ? = 10', dit: a + ' plus combien égale dix ?', rep: 10 - a, saisie: 'nombre', expl: a + ' + ' + (10 - a) + ' = 10' + anDix('🔵', a) }; } },
     { id: 'problemes', niv: 'CP', emoji: '🧺', titre: 'Petits problèmes', desc: 'Il en reste combien ? Combien en tout ?', audio: true,
       gen: function (R) {
         var noms = ['Léa', 'Tom', 'Inès', 'Hugo', 'Jade', 'Noé'], o = R.un([['🍬', 'bonbons'], ['🍎', 'pommes'], ['🎈', 'ballons'], ['🐟', 'poissons'], ['⭐', 'étoiles']]), n = R.un(noms), e = o[0], mot = o[1], t = R.ent(0, 3), a, b, q, rep, ex;
@@ -303,7 +355,7 @@
         else if (t === 1) { a = R.ent(4, 15); b = R.ent(1, a - 1); q = n + ' a ' + a + ' ' + mot + '. ' + (n === 'Léa' || n === 'Inès' || n === 'Jade' ? 'Elle' : 'Il') + ' en donne ' + b + '. Combien lui en reste-t-il ?'; rep = a - b; ex = a + ' − ' + b + ' = ' + rep; }
         else if (t === 2) { a = R.ent(2, 9); b = R.ent(2, 9); q = 'Il y a ' + a + ' ' + mot + ' dans une boîte et ' + b + ' dans une autre. Combien y en a-t-il en tout ?'; rep = a + b; ex = a + ' + ' + b + ' = ' + rep; }
         else { b = R.ent(2, 9); rep = R.ent(1, 9); a = b + rep; q = n + ' veut ' + a + ' ' + mot + '. ' + (n === 'Léa' || n === 'Inès' || n === 'Jade' ? 'Elle' : 'Il') + ' en a déjà ' + b + '. Combien lui en manque-t-il ?'; ex = b + ' + ' + rep + ' = ' + a; }
-        return { cle: 'pb' + t + n + a + '-' + b, vis: grille(e, Math.min(a, 20)), q: q, rep: rep, saisie: 'nombre', expl: ex };
+        return { cle: 'pb' + t + n + a + '-' + b, vis: t === 2 ? deuxPaquets2(e, a, b) : grille(e, Math.min(t === 3 ? b : a, 20)), q: q, rep: rep, saisie: 'nombre', expl: ex + anProbleme(e, t, a, b, rep) };
       } },
     { id: 'formes', niv: 'CP', emoji: '🔷', titre: 'Les formes', desc: 'Carré, rectangle, triangle, rond', audio: true,
       gen: function (R) {
@@ -316,7 +368,7 @@
     { id: 'pluspetit', niv: 'CP', emoji: '⚖️', titre: 'Le plus grand', desc: 'Comparer deux nombres', audio: true,
       gen: function (R) { var a = R.ent(5, 99), b = R.un([permute(a), a + R.ent(1, 9), a - R.ent(1, 9)]); if (b === a || b < 0 || b > 100) b = a + 3; var g = R.ent(0, 1); return { cle: 'g' + Math.min(a, b) + '-' + Math.max(a, b) + g, q: g ? 'Touche le nombre le plus <b>grand</b>.' : 'Touche le nombre le plus <b>petit</b>.', rep: g ? Math.max(a, b) : Math.min(a, b), choix: ch(R.mel([a, b])), cols: 2 }; } },
     { id: 'doubles', niv: 'CP', emoji: '👯', titre: 'Doubles et moitiés', desc: '2 fois plus, 2 fois moins', audio: true,
-      gen: function (R) { var n = R.ent(1, 10); if (R.ent(0, 2) === 0) return { cle: 'mp' + n, vis: deuxPaquets('🍬', n, '|'), q: 'On partage ces ' + 2 * n + ' bonbons en deux parts égales. Combien de bonbons y a-t-il dans chaque part ?', rep: n, saisie: 'nombre', expl: 'Chaque part a la moitié : ' + n + ' + ' + n + ' = ' + 2 * n + '.' }; return R.ent(0, 1) ? { cle: 'db' + n, vis: deuxPaquets('🟣', n, '+'), q: 'Quel est le double de ' + n + ' ?', rep: 2 * n, saisie: 'nombre', expl: n + ' + ' + n + ' = ' + 2 * n } : { cle: 'mo' + n, vis: deuxPaquets('🟢', n, '|'), q: 'Quelle est la moitié de ' + 2 * n + ' ?', rep: n, saisie: 'nombre', expl: 'On coupe ' + 2 * n + ' en deux paquets pareils : ' + n + ' et ' + n + '. ' + n + ' + ' + n + ' = ' + n + ' = ' + 2 * n + ', donc la moitié de ' + 2 * n + ' est ' + n + '.' }; } },
+      gen: function (R) { var n = R.ent(1, 10); if (R.ent(0, 2) === 0) return { cle: 'mp' + n, vis: deuxPaquets('🍬', n, '|'), q: 'On partage ces ' + 2 * n + ' bonbons en deux parts égales. Combien de bonbons y a-t-il dans chaque part ?', rep: n, saisie: 'nombre', expl: 'On distribue un bonbon à chaque part, chacun son tour : ' + n + ' + ' + n + ' = ' + 2 * n + '.' + anMoitie('🍬', n) }; return R.ent(0, 1) ? { cle: 'db' + n, vis: deuxPaquets('🟣', n, '+'), q: 'Quel est le double de ' + n + ' ?', rep: 2 * n, saisie: 'nombre', expl: 'Le double, c\'est deux fois le même paquet : ' + n + ' + ' + n + ' = ' + 2 * n + '.' + anDouble('🟣', n) } : { cle: 'mo' + n, vis: deuxPaquets('🟢', n, '|'), q: 'Quelle est la moitié de ' + 2 * n + ' ?', rep: n, saisie: 'nombre', expl: 'On coupe ' + 2 * n + ' en deux paquets pareils : ' + n + ' et ' + n + '. ' + n + ' + ' + n + ' = ' + 2 * n + ', donc la moitié de ' + 2 * n + ' est ' + n + '.' + anMoitie('🟢', n) }; } },
     { id: 'motifs', niv: 'CP', emoji: '🔁', titre: 'Les suites de motifs', desc: 'Qui vient après ? Le 3e, le 5e…', audio: true,
       gen: function (R) { var set = R.mel(R.un(MOTIFS));
         if (R.ent(0, 2) === 0) { var l = R.tirer(MOTIFS[0].concat(MOTIFS[1]), R.ent(5, 6)), k = R.ent(1, l.length);
