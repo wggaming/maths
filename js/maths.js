@@ -1092,5 +1092,67 @@
     ['On lance un dé à 6 faces. Combien d\'issues donnent un nombre plus grand que 6 ?', 0, 'Aucune face ne dépasse 6 : 0 issue. C\'est un événement impossible.'],
     ['On lance un dé à 6 faces. Combien d\'issues donnent un nombre plus petit que 7 ?', 6, 'Toutes les faces conviennent : 6 issues. C\'est un événement certain.'],
     ['On fait tourner une roue de 8 cases numérotées de 1 à 8. Combien d\'issues donnent un nombre impair ?', 4, '1, 3, 5 et 7 : 4 issues.']);
-  window.MATIERE = { id: 'maths', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'], ateliers: A };
+
+  /* ---------- 6e (08/12/2026, Matthieu : « commencer à faire des jeux pour la 6e ») ----------
+     Programme de mathématiques du cycle 3 (arrêté du 10 octobre 2024, en vigueur en 6e depuis la rentrée 2025) :
+     décimaux, produit de deux décimaux, fractions (dénominateurs multiples), somme des angles d'un triangle (nouveau),
+     proportionnalité par le retour à l'unité (nouveau), probabilités en équiprobabilité (nouveau), pré-algèbre, volume par dénombrement de cubes (cm³). */
+  var S6_eur = function (x) { return nb(x.toFixed(2)) + ' €'; };
+  /* prix lu à voix haute : 1,60 € → « un euro 60 », 2,50 € → « 2 euros 50 » */
+  var S6_dit = function (x) { var e = Math.floor(x + 1e-9), c = Math.round((x - e) * 100); return (e === 1 ? 'un euro' : e + ' euros') + (c ? ' ' + c : ''); };
+  var S6_nbr = function (x) { return Number(x.toFixed(3)); };
+  var S6_OBJ = [['croissants', 'Un croissant'], ['stylos', 'Un stylo'], ['cahiers', 'Un cahier'], ['tickets de bus', 'Un ticket'], ['baguettes', 'Une baguette'], ['bouteilles de jus', 'Une bouteille']];
+  A.push(
+    { id: 'decimaux-6e', niv: '6E', emoji: '🔢', titre: 'Ranger les décimaux', desc: 'Le plus grand : 2,7 ou 2,15 ?',
+      gen: function (R) { var u = R.ent(0, 20), l = [], vu = {}, k = 0;
+        while (l.length < 4 && k++ < 50) { var t = l.length % 3, x = S6_nbr(u + (t === 0 ? R.ent(1, 9) / 10 : t === 1 ? R.ent(11, 99) / 100 : R.ent(101, 999) / 1000)); if (!vu[x] && x % 1 !== 0) { vu[x] = 1; l.push(x); } }
+        var grand = R.ent(0, 1), tri = l.slice().sort(function (a, b) { return a - b; }), rep = grand ? tri[3] : tri[0];
+        return { cle: 'd6' + grand + l.join('|'), q: 'Quel est le nombre le plus ' + (grand ? 'grand' : 'petit') + ' ?', rep: rep, choix: ch(R.mel(l)), cols: 2,
+          expl: 'On compare d\'abord la partie entière, puis les dixièmes, puis les centièmes. Ajouter des zéros aide : ' + tri.map(function (x) { return nb(x.toFixed(3)); }).join(' < ') + '. Le plus ' + (grand ? 'grand' : 'petit') + ' est ' + nb(rep) + '.' }; } },
+    { id: 'produit-decimaux-6e', niv: '6E', emoji: '✖️', titre: 'Multiplier des décimaux', desc: '0,3 × 0,2 = 0,06',
+      gen: function (R) { var t = R.ent(0, 2), a, b, na, nbv, ka, kb;
+        if (t === 0) { na = R.ent(2, 9); ka = 1; nbv = R.ent(2, 9); kb = 1; }
+        else if (t === 1) { na = R.ent(11, 49); ka = 1; nbv = R.ent(2, 9); kb = 0; }
+        else { na = R.ent(2, 9); ka = 2; nbv = R.ent(2, 9); kb = 0; }
+        a = na / Math.pow(10, ka); b = nbv / Math.pow(10, kb); var p = na * nbv, k = ka + kb, rep = S6_nbr(p / Math.pow(10, k));
+        return { cle: 'pd' + a + 'x' + b, vis: '<div style="font-size:34px">' + nb(a) + ' × ' + nb(b) + ' = ?</div>', q: 'Calcule.', rep: rep, saisie: 'decimal',
+          expl: 'On calcule sans les virgules : ' + na + ' × ' + nbv + ' = ' + p + '. Puis on met autant de chiffres après la virgule qu\'il y en a dans les deux nombres réunis (' + k + ') : ' + nb(a) + ' × ' + nb(b) + ' = ' + nb(rep) + '.' }; } },
+    { id: 'fractions-6e', niv: '6E', emoji: '🍕', titre: 'Fractions : additionner', desc: '1/2 + 1/4, 2/3 − 1/6',
+      gen: function (R) { var d = R.un([2, 3, 4, 5]), k = R.un([2, 3, 4]), D = d * k, a = R.ent(1, d - 1), b = R.ent(1, D - 1), plus = R.ent(0, 1);
+        if (!plus && a * k <= b) plus = 1;
+        var n = plus ? a * k + b : a * k - b, bon = n + '/' + D, cs = [{ t: fr(n, D), v: bon }], vu = {}; vu[n / D] = 1;
+        [[plus ? a + b : Math.abs(a - b), d + D], [plus ? a + b : Math.abs(a - b), D], [plus ? a + b : Math.abs(a - b), d], [n + 1, D], [n, D + d]].forEach(function (x) { if (x[0] > 0 && !vu[x[0] / x[1]] && cs.length < 4) { vu[x[0] / x[1]] = 1; cs.push({ t: fr(x[0], x[1]), v: x[0] + '/' + x[1] }); } });
+        return { cle: 'f6' + a + '/' + d + (plus ? '+' : '-') + b + '/' + D, vis: '<div style="font-size:30px">' + fr(a, d) + (plus ? ' + ' : ' − ') + fr(b, D) + ' = ?</div>', q: 'Quel est le résultat ?', rep: bon, choix: R.mel(cs), cols: 2,
+          expl: 'On écrit d\'abord les deux fractions avec le même dénominateur : ' + fr(a, d) + ' = ' + fr(a * k, D) + ' (on multiplie en haut et en bas par ' + k + '). Puis ' + a * k + (plus ? ' + ' : ' − ') + b + ' = ' + n + ' : le résultat est ' + fr(n, D) + '. On n\'additionne jamais les dénominateurs.' }; } },
+    { id: 'angles-triangle-6e', niv: '6E', emoji: '📐', titre: 'Les angles du triangle', desc: 'Leur somme fait toujours 180°',
+      gen: function (R) { var t = R.ent(0, 3), a, b, rep, q, ex;
+        if (t === 3) { a = R.ent(20, 80); rep = 180 - 2 * a; q = 'Un triangle isocèle a deux angles de ' + a + '° chacun. Combien mesure le troisième angle ?'; ex = 'La somme des angles d\'un triangle fait 180°. ' + a + ' + ' + a + ' = ' + 2 * a + ', et 180 − ' + 2 * a + ' = ' + rep + '°.'; }
+        else if (t === 2) { a = R.ent(15, 75); rep = 90 - a; q = 'Un triangle rectangle a un angle de ' + a + '°. Combien mesure son autre angle aigu ?'; ex = 'L\'angle droit fait 90°, et la somme des trois angles fait 180°. Il reste 90° pour les deux autres : 90 − ' + a + ' = ' + rep + '°.'; }
+        else { a = R.ent(25, 110); b = R.ent(20, 150 - a); rep = 180 - a - b; q = 'Dans le triangle ABC, l\'angle en A mesure ' + a + '° et l\'angle en B mesure ' + b + '°. Combien mesure l\'angle en C ?'; ex = 'La somme des angles d\'un triangle fait toujours 180°. ' + a + ' + ' + b + ' = ' + (a + b) + ', et 180 − ' + (a + b) + ' = ' + rep + '°.'; }
+        return { cle: 'at' + t + a + '-' + b, vis: '<span style="font-size:56px" aria-hidden="true">📐</span>', q: q, rep: rep, saisie: 'nombre', expl: ex }; } },
+    { id: 'retour-unite-6e', niv: '6E', emoji: '🥐', titre: 'Le retour à l\'unité', desc: 'Le prix d\'un seul, puis de plusieurs',
+      gen: function (R) { var o = R.un(S6_OBJ), u = R.un([0.8, 0.9, 1.2, 1.4, 1.5, 1.6, 2.5, 3.5]), a = R.ent(2, 6), b = R.ent(3, 9), k = 0;
+        while ((b === a || b % a === 0) && k++ < 20) b = R.ent(3, 9);
+        if (b === a || b % a === 0) b = a + 1;
+        var tot = S6_nbr(a * u), rep = S6_nbr(b * u);
+        return { cle: 'ru' + o[0] + a + 'x' + u + 'x' + b, vis: '<span style="font-size:56px" aria-hidden="true">🛒</span>', q: a + ' ' + o[0] + ' coûtent <b>' + S6_eur(tot) + '</b>. Combien coûtent <b>' + b + ' ' + o[0] + '</b> ? (en euros)', dit: a + ' ' + o[0] + ' coûtent ' + S6_dit(tot) + '. Combien coûtent ' + b + ' ' + o[0] + ' ?', rep: rep, saisie: 'decimal',
+          expl: 'On cherche d\'abord le prix d\'un seul : ' + nb(tot) + ' ÷ ' + a + ' = ' + nb(u) + ' €. ' + o[1] + ' coûte ' + S6_eur(u) + '. Puis ' + b + ' × ' + nb(u) + ' = ' + nb(rep) + ' : ' + S6_eur(rep) + '.' }; } },
+    { id: 'probabilites-6e', niv: '6E', emoji: '🎲', titre: 'Calculer une probabilité', desc: '3 boules rouges sur 10 : 3/10',
+      gen: function (R) { var r = R.ent(1, 6), b = R.ent(1, 6), v = R.ent(0, 4), n = r + b + v, c = R.un([['rouge', r, '🔴'], ['bleue', b, '🔵']].concat(v ? [['verte', v, '🟢']] : [])), bon = c[1] + '/' + n, cs = [{ t: fr(c[1], n), v: bon }], vu = {}; vu[c[1] / n] = 1;
+        [[c[1], n - c[1]], [n - c[1], n], [1, c[1]], [c[1], n + 1], [1, n]].forEach(function (x) { if (x[0] > 0 && x[1] > 0 && !vu[x[0] / x[1]] && cs.length < 4) { vu[x[0] / x[1]] = 1; cs.push({ t: fr(x[0], x[1]), v: x[0] + '/' + x[1] }); } });
+        var boules = []; for (var i = 0; i < r; i++) boules.push('🔴'); for (i = 0; i < b; i++) boules.push('🔵'); for (i = 0; i < v; i++) boules.push('🟢');
+        return { cle: 'pb6' + r + '-' + b + '-' + v + c[0], vis: sac(R.mel(boules)), q: 'Dans ce sac de ' + n + ' boules, on en tire une au hasard. Quelle est la probabilité qu\'elle soit ' + c[0] + ' ?', rep: bon, choix: R.mel(cs), cols: 2,
+          expl: 'Chaque boule a la même chance d\'être tirée. Il y a ' + c[1] + ' boule' + (c[1] > 1 ? 's ' + c[0] + 's' : ' ' + c[0]) + ' sur ' + n + ' boules en tout : la probabilité est ' + fr(c[1], n) + '. Une probabilité est toujours un nombre entre 0 et 1.' }; } },
+    { id: 'programme-calcul-6e', niv: '6E', emoji: '🧠', titre: 'Programmes de calcul', desc: 'Je pense à un nombre…',
+      gen: function (R) { var x = R.ent(2, 12), m = R.ent(2, 5), p = R.ent(1, 15), res = x * m + p, inv = R.ent(0, 1);
+        return inv ? { cle: 'pc1' + x + m + p, vis: '<span style="font-size:56px" aria-hidden="true">🧠</span>', q: 'Je pense à un nombre. Je le multiplie par ' + m + ', puis j\'ajoute ' + p + '. J\'obtiens ' + res + '. À quel nombre ai-je pensé ?', rep: x, saisie: 'nombre',
+            expl: 'On remonte le programme à l\'envers : on enlève ' + p + ' (' + res + ' − ' + p + ' = ' + (res - p) + '), puis on divise par ' + m + ' (' + (res - p) + ' ÷ ' + m + ' = ' + x + '). Vérification : ' + x + ' × ' + m + ' + ' + p + ' = ' + res + '.' }
+          : { cle: 'pc0' + x + m + p, vis: '<span style="font-size:56px" aria-hidden="true">🧠</span>', q: 'Choisis le nombre ' + x + '. Multiplie-le par ' + m + ', puis ajoute ' + p + '. Quel résultat obtiens-tu ?', rep: res, saisie: 'nombre',
+            expl: x + ' × ' + m + ' = ' + x * m + ', puis ' + x * m + ' + ' + p + ' = ' + res + '. On peut l\'écrire ' + x + ' × ' + m + ' + ' + p + ' : la multiplication passe avant l\'addition.' }; } },
+    { id: 'volume-6e', niv: '6E', emoji: '🧊', titre: 'Le volume en cm³', desc: 'Compter les cubes d\'un pavé',
+      gen: function (R) { var l = R.ent(2, 8), w = R.ent(2, 5), h = R.ent(2, 5), rep = l * w * h;
+        return { cle: 'vo' + l + w + h, vis: '<span style="font-size:56px" aria-hidden="true">🧊</span>', q: 'Un pavé mesure ' + l + ' cm de long, ' + w + ' cm de large et ' + h + ' cm de haut. Combien de cubes de 1 cm³ faut-il pour le remplir ?', rep: rep, saisie: 'nombre',
+          expl: 'Une couche du fond contient ' + l + ' × ' + w + ' = ' + l * w + ' cubes. Il y a ' + h + ' couches : ' + l * w + ' × ' + h + ' = ' + rep + ' cubes. Le volume est ' + rep + ' cm³.' }; } }
+  );
+  window.MATIERE = { id: 'maths', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6E'], ateliers: A };
 })();
