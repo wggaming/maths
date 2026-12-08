@@ -57,6 +57,18 @@
       + '.an .c1{width:16px;height:16px;border-radius:3px;background:#ff8c42;border:1px solid #c2410c}'
       + '.an .it.mq{border:2px dashed #f59e0b;border-radius:50%;background:rgba(253,230,138,.5);padding:0 2px}'
       + '.an .eg{width:100%;text-align:center;font-size:18px;font-weight:700;font-family:system-ui,sans-serif;opacity:0;animation:an-pop .4s ease-out forwards}'
+      + '.an .ln{display:flex;align-items:center;justify-content:center;gap:6px;width:100%}'
+      + '.an .ln>b,.an .lb{font:700 14px system-ui,sans-serif;color:#334155;min-width:2em;opacity:0;animation:an-pop .3s ease-out forwards}'
+      + '.an .p100{display:inline-block;width:32px;height:32px;border:1px solid #2563eb;background-color:#4d96ff;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:3.2px 3.2px}'
+      + '.an .b10.pt{width:6px;height:32px;background:repeating-linear-gradient(#4d96ff 0 2.4px,#fff 2.4px 3.2px)}.an .c1.pt{width:9px;height:9px}'
+      + '.an .bil,.an .pc{display:inline-flex;align-items:center;justify-content:center;font:700 13px system-ui,sans-serif}'
+      + '.an .bil{padding:5px 7px;border-radius:5px;background:#bbf7d0;border:2px solid #16a34a;color:#14532d}'
+      + '.an .pc{width:30px;height:30px;border-radius:50%;background:#fde68a;border:2px solid #ca8a04;color:#713f12}'
+      + '.an .cl{display:flex;width:100%;max-width:300px;height:40px;border:2px solid #334155;border-radius:6px;overflow:hidden;background:#fff}'
+      + '.an .cl>span{flex:1;position:relative;border-right:2px solid #334155;display:flex;align-items:center;justify-content:center;font:700 13px system-ui,sans-serif;color:#334155}'
+      + '.an .cl>span:last-child{border-right:0}.an .cl>span>b{position:relative}'
+      + '.an .cl .it{position:absolute;left:0;top:0;right:0;bottom:0;background:#ffd166}'
+      + '.an .sq{display:inline-block;width:14px;height:14px;margin-right:1px;background:#a7f3d0;border:1px solid #059669}'
       + '@keyframes an-pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}'
       + '@keyframes an-out{to{opacity:.3}}'
       + '@media (prefers-reduced-motion:reduce){.an .it,.an .col b,.an .eg{animation:none;opacity:1}.an .it.out{opacity:.3}}';
@@ -85,6 +97,61 @@
     if (t === 1) { p = AN_pas(b); for (i = 0; i < a; i++) c += (i && i % 5 === 0 ? '<span class="rg"></span>' : '') + (i < a - b ? AN_it(e, 0, null, 'vu') : AN_it(e, .3 + (i - a + b) * p, null, 'out')); return AN(c + AN_fin('Il en reste ' + (a - b) + '.', .6 + b * p)); }
     if (t === 2) { p = AN_pas(a + b); var A = '', B = ''; for (i = 0; i < a; i++) A += AN_it(e, i * p, i + 1); for (i = 0; i < b; i++) B += AN_it(e, (a + i) * p, a + i + 1); return AN('<span class="bx">' + A + '</span><span class="bx b2">' + B + '</span>' + AN_fin(a + ' + ' + b + ' = ' + (a + b), (a + b) * p + .2)); }
     p = AN_pas(rep); for (i = 0; i < b; i++) c += AN_it(e, 0, null, 'vu'); c += '<span class="rg"></span>'; for (i = 0; i < rep; i++) c += AN_it(e, .3 + i * p, i + 1, 'mq'); return AN(c + AN_fin(b + ' + ' + rep + ' = ' + (b + rep), .5 + rep * p)); }
+
+
+  /* ---------- corrections animées CE1 → CM2 (08/12/2026, « fais aussi pour les plus grands ») ---------- */
+  var AN_t = function (t) { return 'animation-delay:' + t.toFixed(2) + 's'; };
+  var AN_lb = function (txt, t) { return '<b class="lb" style="' + AN_t(t) + '">' + txt + '</b>'; };
+  /* centaines, dizaines, unités : plaques de 100, barres de 10, cubes, on compte 100, 200… */
+  function anCdu(n) { var c = Math.floor(n / 100), d = Math.floor(n / 10) % 10, u = n % 10, p = .22, h = '', t = 0, v = 0;
+    [[c, 100, 'p100'], [d, 10, 'b10 pt'], [u, 1, 'c1 pt']].forEach(function (x) { if (!x[0]) return; var r = '';
+      for (var i = 0; i < x[0]; i++, t += p) r += '<span class="it" style="' + AN_t(t) + '"><span class="' + x[2] + '"></span></span>';
+      v += x[0] * x[1]; h += '<span class="ln">' + r + '<b style="' + AN_t(t) + '">' + v + '</b></span>'; t += .3; });
+    return AN(h + AN_fin(pl(c, 'centaine') + ', ' + pl(d, 'dizaine') + ', ' + pl(u, 'unité') + ' : ' + n, t)); }
+  /* partager en k parts : on distribue un par un, chacun son tour */
+  function anParts(e, n, k) { var p = AN_pas(n), B = []; for (var j = 0; j < k; j++) B.push('');
+    for (var i = 0; i < n; i++) B[i % k] += AN_it(e, i * p, null);
+    return AN(B.map(function (x, j) { return '<span class="col"><span class="bx' + (j % 2 ? ' b2' : '') + '">' + x + '</span>' + AN_lb(n / k, n * p) + '</span>'; }).join('') + AN_fin('Chacun en a ' + n / k + '.', n * p + .2)); }
+  var AN_eur = function (v, t) { return AN_it('<span class="' + (v >= 5 ? 'bil' : 'pc') + '">' + v + ' €</span>', t, null); };
+  /* argent : billets et pièces arrivent, on garde le total en tête */
+  function anArgent(l) { var p = .5, h = '', s = 0;
+    l.forEach(function (v, i) { s += v; h += '<span class="col">' + AN_eur(v, i * p) + AN_lb(s + ' €', i * p) + '</span>'; });
+    return AN(h + AN_fin('En tout : ' + s + ' €', l.length * p + .2)); }
+  /* rendre la monnaie : on part du prix et on complète jusqu'au billet */
+  function anRendre(prix, b) { var p = .45, h = '', v = prix, t = .2, l = [];
+    while (v < b) { var x = (v % 10 === 0 && b - v >= 10) ? 10 : 1; v += x; l.push([x, v]); }
+    h += '<span class="col"><span class="bil" style="background:#e2e8f0;border-color:#64748b;color:#334155">' + prix + ' €</span><b class="lb" style="opacity:1;animation:none">prix</b></span>';
+    l.forEach(function (x, i) { h += '<span class="col">' + AN_eur(x[0], t + i * p) + AN_lb(x[1] + ' €', t + i * p) + '</span>'; });
+    return AN(h + AN_fin('On rend ' + (b - prix) + ' €', t + l.length * p + .2)); }
+  /* des paquets tous pareils : les paquets arrivent, on compte de b en b */
+  function anGroupes(e, a, b) { var p = .55, h = '';
+    for (var i = 0; i < a; i++) h += '<span class="col"><span class="it" style="' + AN_t(i * p) + '"><span class="bx' + (i % 2 ? ' b2' : '') + '">' + new Array(b + 1).join(e) + '</span></span>' + AN_lb((i + 1) * b, i * p) + '</span>';
+    return AN(h + AN_fin(a + ' × ' + b + ' = ' + a * b, a * p + .2)); }
+  /* faire des paquets de t : chaque paquet se ferme, il reste r */
+  function anPaquets(e, n, t) { var k = Math.floor(n / t), r = n % t, p = .5, h = '', i;
+    for (i = 0; i < k; i++) h += '<span class="col"><span class="it" style="' + AN_t(i * p) + '"><span class="bx' + (i % 2 ? ' b2' : '') + '">' + new Array(t + 1).join(e) + '</span></span>' + AN_lb(i + 1, i * p) + '</span>';
+    for (i = 0; i < r; i++) h += AN_it(e, k * p + .2 + i * .25, null, 'mq');
+    return AN(h + AN_fin(k + ' paquet' + (k > 1 ? 's' : '') + (r ? ', reste ' + r : ', reste 0'), k * p + r * .25 + .4)); }
+  /* division : on avance de d en d, puis le reste */
+  function anSauts(d, q, r) { var p = AN_pas(q) + .1, h = '';
+    for (var i = 0; i < q; i++) h += '<span class="col">' + AN_it('<span class="pc" style="background:#bfdbfe;border-color:#2563eb;color:#1e3a8a">' + d + '</span>', i * p, null) + AN_lb((i + 1) * d, i * p) + '</span>';
+    if (r) h += '<span class="col">' + AN_it('<span class="pc">' + r + '</span>', q * p + .2, null, 'mq') + AN_lb('reste', q * p + .2) + '</span>';
+    return AN(h + AN_fin((d * q + r) + ' = ' + d + ' × ' + q + ' + ' + r, q * p + .6)); }
+  /* une bande partagée en d parts égales, on colorie n parts ; lab(i) écrit dans la part */
+  function anBande(n, d, lab, fin) { var p = Math.min(.45, 3 / d), h = '';
+    for (var i = 0; i < d; i++) h += '<span>' + (i < n ? AN_it('', .3 + i * p, null) : '') + '<b>' + (lab ? lab(i) : '') + '</b></span>';
+    return AN('<span class="cl">' + h + '</span>' + AN_fin(fin, .5 + n * p)); }
+  function anFrac(n, d) { return anBande(n, d, function (i) { return i < n ? i + 1 : ''; }, n + ' part' + (n > 1 ? 's' : '') + ' coloriée' + (n > 1 ? 's' : '') + ' sur ' + d + ' : ' + n + '/' + d); }
+  /* fraction d'une quantité : q partagé en d, chaque part vaut k, on en prend n */
+  function anFracDe(n, d, q, fin) { var k = q / d; return anBande(n, d, function () { return k; }, fin || (q + ' ÷ ' + d + ' = ' + k + ', puis ' + n + ' × ' + k + ' = ' + n * k)); }
+  /* aire : les rangées de carreaux arrivent l'une après l'autre */
+  function anRangees(L, l) { var p = Math.min(.5, 3.5 / l), h = '';
+    for (var i = 0; i < l; i++) h += '<span class="ln"><span class="it" style="' + AN_t(i * p) + '">' + new Array(L + 1).join('<span class="sq"></span>') + '</span><b style="' + AN_t(i * p) + '">' + (i + 1) * L + '</b></span>';
+    return AN(h + AN_fin(l + ' × ' + L + ' = ' + l * L, l * p + .2)); }
+  /* périmètre : on fait le tour, côté après côté */
+  function anTour(L, l) { var p = .6, h = '', s = 0;
+    [L, l, L, l].forEach(function (x, i) { s += x; h += '<span class="col">' + AN_it('<span class="bil" style="background:#e0e7ff;border-color:#4f46e5;color:#312e81">' + ['➡️', '⬇️', '⬅️', '⬆️'][i] + ' ' + x + '</span>', i * p, null) + AN_lb(s + ' cm', i * p) + '</span>'; });
+    return AN(h + AN_fin('Le tour : ' + s + ' cm', 4 * p + .2)); }
 
   /* ---------- dessins ---------- */
   function dizaines(n) {
@@ -409,20 +476,20 @@
         return { cle: 'n1k' + n, vis: '<span aria-hidden="true">🔊</span>', q: 'Touche le nombre que tu entends.', dit: R.lettres(n), rep: n, choix: ch(R.qcm(n, [inv !== n ? inv : n + 100, n + 100 < 1000 ? n + 100 : n - 100, n + 10 < 1000 ? n + 10 : n - 10, n - 1], 4)), expl: nb(n) + ' : ' + R.lettres(n) + '.' }; } },
     { id: 'centaines', niv: 'CE1', emoji: '🧱', titre: 'Centaines, dizaines, unités', desc: 'Que vaut chaque chiffre ?', audio: true,
       gen: function (R) { var c = R.ent(1, 9), d = R.ent(0, 9), u = R.ent(0, 9), n = c * 100 + d * 10 + u, k = R.ent(0, 2), mot = ['centaines', 'dizaines', 'unités'][k], rep = [c, d, u][k];
-        if (R.ent(0, 1)) return { cle: 'cdu' + n + k, vis: '<b style="font-size:44px">' + n + '</b>', q: 'Quel est le chiffre des <b>' + mot + '</b> ?', rep: rep, choix: ch(R.qcm(rep, [c, d, u, (rep + 1) % 10], 4)), cols: 2, expl: n + ' = ' + pl(c, 'centaine') + ', ' + pl(d, 'dizaine') + ' et ' + pl(u, 'unité') + '.' };
-        return { cle: 'cdu2' + n, q: '<b>' + pl(c, 'centaine') + ', ' + pl(d, 'dizaine') + ' et ' + pl(u, 'unité') + '</b>, c\'est…', rep: n, choix: ch(R.qcm(n, [u * 100 + d * 10 + c, c * 100 + u * 10 + d, c * 10 + d + u * 100, n + 100 < 1000 ? n + 100 : n - 100], 4)), cols: 2, expl: c + ' × 100 + ' + d + ' × 10 + ' + u + ' = ' + n + '.' }; } },
+        if (R.ent(0, 1)) return { cle: 'cdu' + n + k, vis: '<b style="font-size:44px">' + n + '</b>', q: 'Quel est le chiffre des <b>' + mot + '</b> ?', rep: rep, choix: ch(R.qcm(rep, [c, d, u, (rep + 1) % 10], 4)), cols: 2, expl: n + ' = ' + pl(c, 'centaine') + ', ' + pl(d, 'dizaine') + ' et ' + pl(u, 'unité') + '.' + anCdu(n) };
+        return { cle: 'cdu2' + n, q: '<b>' + pl(c, 'centaine') + ', ' + pl(d, 'dizaine') + ' et ' + pl(u, 'unité') + '</b>, c\'est…', rep: n, choix: ch(R.qcm(n, [u * 100 + d * 10 + c, c * 100 + u * 10 + d, c * 10 + d + u * 100, n + 100 < 1000 ? n + 100 : n - 100], 4)), cols: 2, expl: c + ' × 100 + ' + d + ' × 10 + ' + u + ' = ' + n + '.' + anCdu(n) }; } },
     { id: 'suites', niv: 'CE1', emoji: '🪜', titre: 'Les suites de nombres', desc: 'De 2 en 2, de 5 en 5, de 10 en 10…', audio: true,
       gen: function (R) { var pas = R.un([2, 5, 10, 100, 3]), a = pas === 100 ? R.ent(1, 5) * 100 + R.un([0, 20, 50]) : R.ent(1, 60), sens = pas === 3 ? 1 : R.un([1, 1, -1]); if (sens < 0) a += 4 * pas;
         var l = [0, 1, 2, 3].map(function (i) { return a + sens * i * pas; }), rep = a + sens * 4 * pas;
         return { cle: 'su' + a + pas + sens, vis: l.join(' · ') + ' · ?', q: 'Quel nombre vient ensuite ?', rep: rep, saisie: 'nombre', expl: 'On ' + (sens > 0 ? 'ajoute ' : 'enlève ') + pas + ' à chaque fois : ' + l[3] + (sens > 0 ? ' + ' : ' − ') + pas + ' = ' + rep + '.' }; } },
     { id: 'partages', niv: 'CE1', emoji: '🍪', titre: 'Partager', desc: 'Des parts égales pour chacun', audio: true,
       gen: function (R) { var k = R.ent(2, 5), p = R.ent(2, 5), n = k * p, o = R.un(OBJ);
-        return { cle: 'pa' + n + '/' + k + o[0], vis: grille(o[0], n), q: 'On partage ces ' + n + ' ' + o[1] + ' entre <b>' + k + ' enfants</b>, chacun autant. Combien chacun en reçoit-il ?', rep: p, saisie: 'nombre', expl: 'On distribue un par un : chaque enfant reçoit ' + p + ' ' + o[1] + ', car ' + k + ' fois ' + p + ' font ' + n + '.' }; } },
+        return { cle: 'pa' + n + '/' + k + o[0], vis: grille(o[0], n), q: 'On partage ces ' + n + ' ' + o[1] + ' entre <b>' + k + ' enfants</b>, chacun autant. Combien chacun en reçoit-il ?', rep: p, saisie: 'nombre', expl: 'On distribue un par un : chaque enfant reçoit ' + p + ' ' + o[1] + ', car ' + k + ' fois ' + p + ' font ' + n + '.' + anParts(o[0], n, k) }; } },
     { id: 'monnaie-ce1', niv: 'CE1', emoji: '💶', titre: 'Payer et rendre la monnaie', desc: 'Les euros et les billets', audio: true,
       gen: function (R) { var prix = R.ent(3, 18), b = prix < 10 ? R.un([10, 20]) : 20, o = R.un([['un livre', '📕'], ['un ballon', '⚽'], ['une peluche', '🧸'], ['un jeu', '🎲'], ['une boîte de feutres', '🖍️']]);
-        if (R.ent(0, 1)) return { cle: 'mr' + prix + '/' + b + o[1], vis: '<span style="font-size:48px">' + o[1] + '</span><div class="petit">' + prix + ' €</div>', q: 'Tu paies ' + o[0] + ' à ' + prix + ' € avec un billet de ' + b + ' €. Combien te rend-on ?', rep: b - prix, saisie: 'nombre', expl: 'On compte de ' + prix + ' jusqu\'à ' + b + ' : ' + prix + ' + ' + (b - prix) + ' = ' + b + '. On te rend ' + (b - prix) + ' €.' };
+        if (R.ent(0, 1)) return { cle: 'mr' + prix + '/' + b + o[1], vis: '<span style="font-size:48px">' + o[1] + '</span><div class="petit">' + prix + ' €</div>', q: 'Tu paies ' + o[0] + ' à ' + prix + ' € avec un billet de ' + b + ' €. Combien te rend-on ?', rep: b - prix, saisie: 'nombre', expl: 'On compte de ' + prix + ' jusqu\'à ' + b + ' : ' + prix + ' + ' + (b - prix) + ' = ' + b + '. On te rend ' + (b - prix) + ' €.' + anRendre(prix, b) };
         var l = [], t = 0; for (var i = R.ent(3, 5); i > 0; i--) { var v = R.un([1, 2, 5, 10, 20]); l.push(v); t += v; } l.sort(function (a, b) { return b - a; });
-        return { cle: 'mt' + l.join(','), vis: argent(l), q: 'Combien d\'euros en tout ?', rep: t, saisie: 'nombre', expl: l.join(' + ') + ' = ' + t + ' €' }; } },
+        return { cle: 'mt' + l.join(','), vis: argent(l), q: 'Combien d\'euros en tout ?', rep: t, saisie: 'nombre', expl: l.join(' + ') + ' = ' + t + ' €' + anArgent(l) }; } },
     { id: 'heure-ce1', niv: 'CE1', emoji: '🕓', titre: 'Lire l\'heure (quarts)', desc: 'Et quart, et demie, moins le quart', audio: true,
       gen: function (R) { var h = R.ent(1, 12), m = R.un([0, 15, 30, 45, 5, 10, 20, 25, 35, 40, 50, 55]); var t = function (h, m) { return h + ' h ' + (m < 10 ? '0' : '') + m; };
         return { cle: 'h1' + h + ':' + m, vis: horloge(h, m), q: 'Quelle heure est-il ?', dit: 'Quelle heure est-il ?', rep: t(h, m), choix: R.qcm(t(h, m), [t(h % 12 + 1, m), t(h, (m + 30) % 60), t(m / 5 || 12, h * 5 % 60), t(h, (m + 5) % 60)], 4).map(function (x) { return { t: x, v: x, dit: ditH(x) }; }), expl: 'La grande aiguille sur le ' + (m / 5 || 12) + ' : ' + (m ? m + ' minutes (5 minutes par chiffre).' : 'c\'est l\'heure pile.') }; } },
@@ -446,7 +513,7 @@
         return { cle: 'en' + n + pas, vis: '<b style="font-size:40px">' + nb(n) + '</b>', q: 'Ce nombre est entre…', rep: t(a), choix: R.qcm(t(a), [t(a + pas), t(a - pas), t(a + pas / 10)].filter(function (x, i) { return i !== 1 || a - pas >= 0; }), 4).map(function (x) { return { t: x, v: x }; }), cols: 1, expl: 'On regarde le chiffre des ' + (big ? 'milliers' : 'centaines') + ' : ' + nb(a) + ' < ' + nb(n) + ' < ' + nb(a + pas) + '.' }; } },
     { id: 'paquets', niv: 'CE2', emoji: '🥚', titre: 'Faire des paquets', desc: 'Combien de paquets, combien en reste ?', audio: true,
       gen: function (R) { var t = R.ent(2, 6), k = R.ent(2, 6), r = R.ent(0, t - 1), n = t * k + r, o = R.un(OBJ), quoi = r ? R.ent(0, 1) : 0;
-        return { cle: 'pq' + n + '/' + t + quoi, vis: grille(o[0], n), q: 'On range ces ' + n + ' ' + o[1] + ' par paquets de <b>' + t + '</b>. ' + (quoi ? 'Combien en <b>reste</b>-t-il ?' : 'Combien de paquets <b>complets</b> ?'), rep: quoi ? r : k, saisie: 'nombre', expl: k + ' paquets de ' + t + ' font ' + t * k + (r ? ', et il en reste ' + r + '.' : ', il n\'en reste aucun.') }; } },
+        return { cle: 'pq' + n + '/' + t + quoi, vis: grille(o[0], n), q: 'On range ces ' + n + ' ' + o[1] + ' par paquets de <b>' + t + '</b>. ' + (quoi ? 'Combien en <b>reste</b>-t-il ?' : 'Combien de paquets <b>complets</b> ?'), rep: quoi ? r : k, saisie: 'nombre', expl: k + ' paquets de ' + t + ' font ' + t * k + (r ? ', et il en reste ' + r + '.' : ', il n\'en reste aucun.') + anPaquets(o[0], n, t) }; } },
     { id: 'mesures-ce2', niv: 'CE2', emoji: '⚖️', titre: 'Masses et contenances', desc: 'g ou kg ? L ou cL ?', audio: true,
       gen: function (R) { var L = [['une pomme', 'g', '150 g'], ['un sac de pommes de terre', 'kg', '5 kg'], ['une plume', 'g', '1 g'], ['un enfant de 8 ans', 'kg', '25 kg'], ['une gomme', 'g', '20 g'], ['une voiture', 'kg', '1 200 kg (ou 1,2 t)'], ['une bouteille d\'eau', 'L', '1 L'], ['une cuillère de sirop', 'cL', '1 cL'], ['une baignoire', 'L', '150 L'], ['un verre', 'cL', '20 cL'], ['un seau', 'L', '10 L'], ['une canette', 'cL', '33 cL']], x = R.un(L), masse = /g$/.test(x[1]);
         if (R.ent(0, 3) === 0) { var a = R.ent(2, 9), kg = R.ent(0, 1); return { cle: 'cv' + a + kg, vis: a + (kg ? ' kg = ? g' : ' L = ? cL'), q: 'Combien de ' + (kg ? 'grammes' : 'centilitres') + ' ?', rep: a * (kg ? 1000 : 100), saisie: 'nombre', expl: kg ? '1 kg = 1 000 g' : '1 L = 100 cL' }; }
@@ -463,7 +530,7 @@
     { id: 'fractions', niv: 'CM1', emoji: '🍕', titre: 'Les fractions', desc: 'Quelle part est coloriée ?',
       gen: function (R) { var d = R.un([2, 3, 4, 5, 6, 8, 10]), n = R.ent(1, d - 1); var c = [[n, d], [d, n], [n, d + 1], [d - n, d], [n + 1, d]].filter(function (x, i) { return i === 0 || x[0] !== n || x[1] !== d; });
         var vu = {}, l = []; c.forEach(function (x) { var k = x[0] + '/' + x[1]; if (!vu[k] && l.length < 4) { vu[k] = 1; l.push({ t: fr(x[0], x[1]), v: k }); } });
-        return { cle: 'f' + n + '/' + d, vis: R.ent(0, 1) ? barre(n, d) : disque(n, d), q: 'Quelle fraction de la figure est coloriée ?', rep: n + '/' + d, choix: R.mel(l), expl: 'La figure est partagée en ' + d + ' parts égales (le dénominateur) et ' + n + ' sont coloriées (le numérateur).' }; } },
+        return { cle: 'f' + n + '/' + d, vis: R.ent(0, 1) ? barre(n, d) : disque(n, d), q: 'Quelle fraction de la figure est coloriée ?', rep: n + '/' + d, choix: R.mel(l), expl: 'La figure est partagée en ' + d + ' parts égales (le dénominateur) et ' + n + ' sont coloriées (le numérateur).' + anFrac(n, d) }; } },
     { id: 'decimaux', niv: 'CM1', emoji: '🔢', titre: 'Écrire un nombre décimal', desc: 'Dixièmes et centièmes',
       gen: function (R) { var u = R.ent(0, 30), d = R.ent(0, 9), c = R.ent(1, 9), dixiemes = R.ent(0, 1) && d;
         if (dixiemes) return { cle: 'dx' + u + '.' + d, q: 'Comment écrit-on <b>' + u + ' unité' + (u > 1 ? 's' : '') + ' et ' + d + ' dixième' + (d > 1 ? 's' : '') + '</b> ?', rep: (u + d / 10).toFixed(1), choix: R.qcm((u + d / 10).toFixed(1), [(u + d / 100).toFixed(2), String(u * 10 + d), (u + d / 1000).toFixed(3), (u + 0.1 * d + 0.01).toFixed(2)], 4).map(function (x) { return { t: nb(x), v: x }; }), expl: 'Le chiffre des dixièmes est juste après la virgule.' };
@@ -487,7 +554,7 @@
         return { cle: 'm' + x + op, vis: nb(x) + ' ' + op.replace('×', '× ').replace('÷', '÷ ') + ' = ?', q: 'Calcule.', rep: v, saisie: 'decimal', expl: op[0] === '×' ? 'Multiplier par ' + nb(op.slice(1)) + ' : chaque chiffre prend une valeur ' + nb(op.slice(1)) + ' fois plus grande, les chiffres se décalent ' + (op.length === 3 ? 'd\'un rang' : 'de ' + (op.length - 2) + ' rangs') + ' vers la gauche.' : 'Diviser par 10 : chaque chiffre prend une valeur 10 fois plus petite, les chiffres se décalent d\'un rang vers la droite.' }; } },
     { id: 'division', niv: 'CM1', emoji: '➗', titre: 'Division : quotient et reste', desc: '47 ÷ 5 = 9, reste 2',
       gen: function (R) { var d = R.ent(2, 9), q = R.ent(3, 12), r = R.ent(0, d - 1), n = d * q + r, quoi = R.ent(0, 1);
-        return { cle: 'dv' + n + '/' + d + quoi, vis: n + ' ÷ ' + d, q: quoi ? 'Quel est le <b>reste</b> ?' : 'Quel est le <b>quotient</b> ?', rep: quoi ? r : q, saisie: 'nombre', expl: n + ' = ' + d + ' × ' + q + ' + ' + r + ' : quotient ' + q + ', reste ' + r + ' (le reste est toujours plus petit que ' + d + ').' }; } },
+        return { cle: 'dv' + n + '/' + d + quoi, vis: n + ' ÷ ' + d, q: quoi ? 'Quel est le <b>reste</b> ?' : 'Quel est le <b>quotient</b> ?', rep: quoi ? r : q, saisie: 'nombre', expl: n + ' = ' + d + ' × ' + q + ' + ' + r + ' : quotient ' + q + ', reste ' + r + ' (le reste est toujours plus petit que ' + d + ').' + anSauts(d, q, r) }; } },
     { id: 'mesures', niv: 'CM1', emoji: '📐', titre: 'Les mesures', desc: 'km, m, cm, kg, g, L, cL',
       gen: function (R) { var t = R.un([['km', 'm', 1000], ['m', 'cm', 100], ['m', 'mm', 1000], ['cm', 'mm', 10], ['kg', 'g', 1000], ['L', 'cL', 100], ['L', 'mL', 1000], ['h', 'min', 60]]), a = R.ent(2, 9), v = a * t[2];
         return { cle: 'ms' + a + t[0] + t[1], vis: a + ' ' + t[0] + ' = ? ' + t[1], q: 'Combien de ' + t[1] + ' ?', rep: v, choix: ch(R.qcm(v, [a * 10, a * 100, a * 1000, a * 60, a * 10000].filter(function (x) { return x !== v; }), 4)), expl: '1 ' + t[0] + ' = ' + nb(t[2]) + ' ' + t[1] + ', donc ' + a + ' ' + t[0] + ' = ' + nb(v) + ' ' + t[1] + '.' }; } },
@@ -520,20 +587,20 @@
         var ac = R.un([['Le film', 'il'], ['Le match', 'il'], ['La balade', 'elle'], ['Le spectacle', 'il'], ['La promenade en bateau', 'elle']]), act = ac[0];
         return { cle: 'du' + h + m + dh + dm, q: act + ' commence à <b>' + t(h * 60 + m) + '</b> et dure <b>' + (dh ? dh + ' h ' : '') + dm + ' min</b>. À quelle heure finit-' + ac[1] + ' ?', rep: t(f), choix: R.qcm(t(f), [t(f - 60), t(h * 60 + m + dh * 100 + dm), t(f + 10), t(f - 40)], 4).map(function (x) { return { t: x, v: x }; }), expl: 'On ajoute d\'abord les heures, puis les minutes ; 60 minutes font une heure.' }; } },
     { id: 'perimetre', niv: 'CM1', emoji: '🟦', titre: 'Périmètre et aire', desc: 'Le tour et la surface',
-      gen: function (R) { var L = R.ent(3, 9), l = R.ent(2, Math.min(L, 5)); if (R.ent(0, 1)) return { cle: 'pe' + L + 'x' + l, vis: rectangle(L, l), q: 'Quel est le <b>périmètre</b> de ce rectangle ?', rep: 2 * (L + l), choix: R.qcm(2 * (L + l), [L * l, L + l, 2 * L + l, 2 * (L + l) + 2].filter(function (x) { return x !== 2 * (L + l); }), 4).map(function (x) { return { t: x + ' cm', v: x }; }), expl: 'Périmètre = le tour : ' + L + ' + ' + l + ' + ' + L + ' + ' + l + ' = ' + 2 * (L + l) + ' cm.' };
-        return { cle: 'ai' + L + 'x' + l, vis: rectangle(L, l, true), q: 'Combien de carreaux mesure l\'<b>aire</b> de ce rectangle ?', rep: L * l, saisie: 'nombre', expl: l + ' rangées de ' + L + ' carreaux : ' + l + ' × ' + L + ' = ' + L * l + '.' }; } },
+      gen: function (R) { var L = R.ent(3, 9), l = R.ent(2, Math.min(L, 5)); if (R.ent(0, 1)) return { cle: 'pe' + L + 'x' + l, vis: rectangle(L, l), q: 'Quel est le <b>périmètre</b> de ce rectangle ?', rep: 2 * (L + l), choix: R.qcm(2 * (L + l), [L * l, L + l, 2 * L + l, 2 * (L + l) + 2].filter(function (x) { return x !== 2 * (L + l); }), 4).map(function (x) { return { t: x + ' cm', v: x }; }), expl: 'Périmètre = le tour : ' + L + ' + ' + l + ' + ' + L + ' + ' + l + ' = ' + 2 * (L + l) + ' cm.' + anTour(L, l) };
+        return { cle: 'ai' + L + 'x' + l, vis: rectangle(L, l, true), q: 'Combien de carreaux mesure l\'<b>aire</b> de ce rectangle ?', rep: L * l, saisie: 'nombre', expl: l + ' rangées de ' + L + ' carreaux : ' + l + ' × ' + L + ' = ' + L * l + '.' + anRangees(L, l) }; } },
 
     /* ===================== CM2 ===================== */
     { id: 'noel-cm2', niv: 'CM2', emoji: '🍰', titre: 'Problèmes de Noël', desc: 'Bûche, soldes et traîneau', gen: noel('CM2') },
     { id: 'fraction-de', niv: 'CM2', emoji: '🍫', titre: 'Fraction d\'une quantité', desc: 'Les 3/4 de 20, c\'est combien ?',
       gen: function (R) { var d = R.un([2, 3, 4, 5, 10]), n = R.ent(1, d - 1), k = R.ent(2, 12), q = d * k;
-        return { cle: 'fq' + n + '/' + d + 'x' + q, vis: fr(n, d) + ' de ' + q, q: n === 1 ? 'Combien fait ' + n + '/' + d + ' de ' + q + ' ?' : 'Combien font les ' + n + '/' + d + ' de ' + q + ' ?', dit: n === 1 ? 'Combien fait ' + ditFr(n, d) + ' de ' + q + ' ?' : 'Combien font les ' + ditFr(n, d) + ' de ' + q + ' ?', rep: n * k, saisie: 'nombre', expl: 'On partage ' + q + ' en ' + d + ' : ' + q + ' ÷ ' + d + ' = ' + k + ', puis on en prend ' + n + ' : ' + n + ' × ' + k + ' = ' + n * k + '.' }; } },
+        return { cle: 'fq' + n + '/' + d + 'x' + q, vis: fr(n, d) + ' de ' + q, q: n === 1 ? 'Combien fait ' + n + '/' + d + ' de ' + q + ' ?' : 'Combien font les ' + n + '/' + d + ' de ' + q + ' ?', dit: n === 1 ? 'Combien fait ' + ditFr(n, d) + ' de ' + q + ' ?' : 'Combien font les ' + ditFr(n, d) + ' de ' + q + ' ?', rep: n * k, saisie: 'nombre', expl: 'On partage ' + q + ' en ' + d + ' : ' + q + ' ÷ ' + d + ' = ' + k + ', puis on en prend ' + n + ' : ' + n + ' × ' + k + ' = ' + n * k + '.' + anFracDe(n, d, q) }; } },
     { id: 'proportion', niv: 'CM2', emoji: '🛒', titre: 'La proportionnalité', desc: '3 cahiers pour 6 euros, et 6 cahiers ?',
       gen: function (R) { var o = R.un([['cahiers', 'coûtent', '€'], ['gâteaux', 'demandent', 'œufs'], ['tours de piste', 'durent', 'minutes'], ['bouteilles', 'contiennent', 'litres']]), a = R.ent(2, 5), u = R.ent(2, 9), f = R.un([2, 3, 4, 5, 10]), b = a * f;
         return { cle: 'pr' + o[0] + a + 'x' + u + 'x' + f, q: a + ' ' + o[0] + ' ' + o[1] + ' <b>' + a * u + ' ' + o[2] + '</b>. Combien pour <b>' + b + ' ' + o[0] + '</b> ?', rep: b * u, saisie: 'nombre', expl: b + ' ' + o[0] + ', c\'est ' + f + ' fois plus que ' + a + ', donc ' + f + ' × ' + a * u + ' = ' + b * u + ' ' + o[2] + '.' }; } },
     { id: 'pourcentages', niv: 'CM2', emoji: '💯', titre: 'Les pourcentages', desc: '50 %, 25 %, 10 % d\'un nombre',
       gen: function (R) { var p = R.un([50, 25, 10, 20, 75]), n = R.un([20, 40, 60, 80, 100, 120, 200, 300, 400]), rep = n * p / 100;
-        return { cle: 'pc' + p + 'x' + n, vis: p + ' % de ' + n, q: 'Combien font ' + p + ' % de ' + n + ' ?', rep: rep, saisie: 'nombre', expl: { 50: '50 % = la moitié', 25: '25 % = le quart', 10: '10 % = un dixième', 20: '20 % = un cinquième', 75: '75 % = les trois quarts' }[p] + ' : ' + rep + '.' }; } },
+        return { cle: 'pc' + p + 'x' + n, vis: p + ' % de ' + n, q: 'Combien font ' + p + ' % de ' + n + ' ?', rep: rep, saisie: 'nombre', expl: { 50: '50 % = la moitié', 25: '25 % = le quart', 10: '10 % = un dixième', 20: '20 % = un cinquième', 75: '75 % = les trois quarts' }[p] + ' : ' + rep + '.' + anFracDe({ 50: 1, 25: 1, 10: 1, 20: 1, 75: 3 }[p], { 50: 2, 25: 4, 10: 10, 20: 5, 75: 4 }[p], n, p + ' % de ' + n + ' = ' + rep) }; } },
     { id: 'arrondir', niv: 'CM2', emoji: '🎯', titre: 'Arrondir un décimal', desc: 'À l\'unité la plus proche',
       gen: function (R) { var u = R.ent(0, 49), d = R.ent(0, 9), c = R.ent(1, 9), x = +(u + d / 10 + c / 100).toFixed(2); if (d === 5 && c === 0) c = 1, x = +(u + 0.51).toFixed(2); var rep = Math.round(x);
         return { cle: 'ar' + x, vis: nb(x.toFixed(2)), q: 'Quel est l\'arrondi de ce nombre <b>à l\'unité</b> ?', rep: rep, choix: ch(R.qcm(rep, [u, u + 1, u + 2, u > 0 ? u - 1 : 3], 4)), cols: 2, expl: 'On regarde le chiffre des dixièmes : ' + d + (d >= 5 ? ' (5 ou plus), on arrondit au-dessus : ' : ' (moins de 5), on garde l\'unité : ') + rep + '.' }; } },
@@ -546,8 +613,8 @@
         return { cle: 'an' + deg, vis: angle(deg), q: 'Cet angle est-il droit, aigu ou obtus ?', rep: rep, choix: ['droit', 'aigu', 'obtus'].map(function (x) { return { t: x, v: x }; }), cols: 1, expl: 'Droit : comme le coin d\'une feuille. Aigu : plus petit (plus « pointu »). Obtus : plus grand, plus ouvert. Celui-ci mesure environ ' + deg + '°.' }; } },
     { id: 'aires', niv: 'CM2', emoji: '🟩', titre: 'Aires en cm²', desc: 'Carré, rectangle, triangle rectangle',
       gen: function (R) { var L = R.ent(3, 12), l = R.ent(2, 9), t = R.ent(0, 2);
-        if (t === 0) return { cle: 'aR' + L + 'x' + l, vis: rectangle(L, l), q: 'Quelle est l\'aire de ce rectangle ?', rep: L * l, choix: R.qcm(L * l, [2 * (L + l), L + l, L * l + L, L * l - l].filter(function (x) { return x !== L * l; }), 4).map(function (x) { return { t: x + ' cm²', v: x }; }), expl: 'Aire du rectangle = longueur × largeur = ' + L + ' × ' + l + ' = ' + L * l + ' cm².' };
-        if (t === 1) return { cle: 'aC' + l, vis: rectangle(l, l), q: 'Quelle est l\'aire de ce carré ?', rep: l * l, choix: R.qcm(l * l, [4 * l, 2 * l, l * l + l, (l + 1) * (l + 1)].filter(function (x) { return x !== l * l; }), 4).map(function (x) { return { t: x + ' cm²', v: x }; }), expl: 'Aire du carré = côté × côté = ' + l + ' × ' + l + ' = ' + l * l + ' cm².' };
+        if (t === 0) return { cle: 'aR' + L + 'x' + l, vis: rectangle(L, l), q: 'Quelle est l\'aire de ce rectangle ?', rep: L * l, choix: R.qcm(L * l, [2 * (L + l), L + l, L * l + L, L * l - l].filter(function (x) { return x !== L * l; }), 4).map(function (x) { return { t: x + ' cm²', v: x }; }), expl: 'Aire du rectangle = longueur × largeur = ' + L + ' × ' + l + ' = ' + L * l + ' cm².' + anRangees(L, l) };
+        if (t === 1) return { cle: 'aC' + l, vis: rectangle(l, l), q: 'Quelle est l\'aire de ce carré ?', rep: l * l, choix: R.qcm(l * l, [4 * l, 2 * l, l * l + l, (l + 1) * (l + 1)].filter(function (x) { return x !== l * l; }), 4).map(function (x) { return { t: x + ' cm²', v: x }; }), expl: 'Aire du carré = côté × côté = ' + l + ' × ' + l + ' = ' + l * l + ' cm².' + anRangees(l, l) };
         L = 2 * R.ent(2, 6); return { cle: 'aT' + L + 'x' + l, q: 'Un triangle rectangle a deux côtés de l\'angle droit de <b>' + L + ' cm</b> et <b>' + l + ' cm</b>. Quelle est son aire ?', rep: L * l / 2, choix: R.qcm(L * l / 2, [L * l, L + l, L * l / 2 + l, L * l / 4].filter(function (x) { return x !== L * l / 2 && x % 1 === 0; }), 4).map(function (x) { return { t: x + ' cm²', v: x }; }), cols: 2, expl: 'C\'est la moitié d\'un rectangle de ' + L + ' sur ' + l + ' : ' + L + ' × ' + l + ' ÷ 2 = ' + L * l / 2 + ' cm².' }; } },
     { id: 'conversions-temps', niv: 'CM2', emoji: '⏳', titre: 'Convertir les durées', desc: 'Heures, minutes, secondes, siècles',
       gen: function (R) { var t = R.ent(0, 3), a, rep, q, ex;
@@ -703,13 +770,13 @@
       gen: function (R) { var D = [2, 3, 4, 5, 6, 8, 10], d = R.un(D);
         if (R.ent(0, 2) === 2) { var p = R.tirer(D, 2), gr = Math.min(p[0], p[1]), pe = Math.max(p[0], p[1]);
           return { cle: 'fc' + p[0] + p[1], q: 'On partage la même tarte en parts égales. Quelle part est la plus <b>grande</b> ?', dit: 'On partage la même tarte en parts égales. Quelle part est la plus grande : ' + CE_FRAC[p[0]] + ' ou ' + CE_FRAC[p[1]] + ' ?', rep: '1/' + gr, choix: p.map(function (x) { return { t: fr(1, x), v: '1/' + x, dit: CE_FRAC[x] }; }), cols: 2, expl: 'Plus on coupe de parts, plus chaque part est petite : ' + CE_FRAC[gr] + ' (' + fr(1, gr) + ') est plus grand qu\'' + CE_FRAC[pe] + ' (' + fr(1, pe) + ').' }; }
-        return { cle: 'fu' + d, vis: R.ent(0, 1) ? barre(1, d) : disque(1, d), q: 'Quelle fraction de la figure est coloriée ?', rep: '1/' + d, choix: R.mel([d].concat(R.tirer(D, 3, d))).map(function (x) { return { t: fr(1, x), v: '1/' + x, dit: CE_FRAC[x] }; }), expl: 'La figure est partagée en ' + d + ' parts égales et une seule est coloriée : c\'est ' + CE_FRAC[d] + ', qui s\'écrit ' + fr(1, d) + '.' }; } },
+        return { cle: 'fu' + d, vis: R.ent(0, 1) ? barre(1, d) : disque(1, d), q: 'Quelle fraction de la figure est coloriée ?', rep: '1/' + d, choix: R.mel([d].concat(R.tirer(D, 3, d))).map(function (x) { return { t: fr(1, x), v: '1/' + x, dit: CE_FRAC[x] }; }), expl: 'La figure est partagée en ' + d + ' parts égales et une seule est coloriée : c\'est ' + CE_FRAC[d] + ', qui s\'écrit ' + fr(1, d) + '.' + anFrac(1, d) }; } },
     { id: 'multiplier-sens', niv: 'CE1', emoji: '✖️', titre: 'Des paquets tous pareils', desc: 'De l\'addition à la multiplication', audio: true,
       gen: function (R) { var a = R.ent(2, 5), b = R.ent(2, 6), o = R.un(PART_CP), n = a * b, paq = '';
         for (var i = 0; i < a; i++) paq += '<div class="em-grille" style="display:inline-flex;border:2px dashed #bbb;border-radius:10px;margin:3px;padding:2px">' + new Array(b + 1).join('<span>' + o[0] + '</span>') + '</div>';
         var add = new Array(a + 1).join(b + ' + ').slice(0, -3);
         if (R.ent(0, 1)) return { cle: 'ms' + a + 'x' + b, vis: paq, q: 'Il y a ' + a + ' paquets de ' + b + ' ' + o[1] + '. Quelle multiplication correspond à ces paquets ?', rep: a + ' × ' + b, choix: R.qcm(a + ' × ' + b, [a + ' + ' + b, (a + 1) + ' × ' + b, a + ' × ' + (b + 1), (a - 1) + ' × ' + b], 4).map(function (x) { return { t: x, v: x, dit: x.replace('×', 'fois').replace('+', 'plus') }; }), cols: 2, expl: a + ' paquets de ' + b + ' : ' + add + ', c\'est ' + a + ' fois ' + b + ', qui s\'écrit ' + a + ' × ' + b + ' = ' + n + '.' };
-        return { cle: 'mt' + a + 'x' + b, vis: paq, q: 'Il y a ' + a + ' paquets de ' + b + ' ' + o[1] + '. Combien en tout ?', rep: n, saisie: 'nombre', expl: add + ' = ' + n + '. On peut aussi écrire ' + a + ' × ' + b + ' = ' + n + '.' }; } },
+        return { cle: 'mt' + a + 'x' + b, vis: paq, q: 'Il y a ' + a + ' paquets de ' + b + ' ' + o[1] + '. Combien en tout ?', rep: n, saisie: 'nombre', expl: add + ' = ' + n + '. On peut aussi écrire ' + a + ' × ' + b + ' = ' + n + '.' + anGroupes(o[0], a, b) }; } },
     { id: 'comparer-1000', niv: 'CE1', emoji: '⚖️', titre: 'Comparer jusqu\'à 1 000', desc: 'Plus petit, plus grand ou égal ?', audio: true,
       gen: function (R) { var a = R.ent(100, 999), t = R.ent(0, 5), b;
         if (t === 0) b = a; else if (t === 1) b = +(String(a)[0] + String(a)[2] + String(a)[1]); else if (t === 2) b = a + R.un([-10, 10, -1, 1]); else if (t === 3) b = Math.floor(a / 100) * 100 + R.ent(0, 99); else b = R.ent(100, 999);
