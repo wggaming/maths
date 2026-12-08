@@ -286,4 +286,21 @@ Object.assign(window.PLUS, {
 <p>On écrit chaque calcul avec son unité (€, min) et on vérifie que la réponse est vraisemblable.</p>`,
   'pb-calcul-ce2': `<p>On ajoute quand on <b>réunit</b> ou qu'on <b>en ajoute</b>, on soustrait quand on <b>enlève</b> ou qu'on cherche un <b>écart</b>.</p>
 <p>On multiplie pour des <b>groupes identiques</b> (5 paquets de 12) et on divise pour <b>partager</b> ou <b>faire des paquets</b>.</p>`,
+  /* ---------- 6e (08/12/2026) ---------- */
+  'decimaux-6e': `<p>Pour comparer deux décimaux, on compare d'abord la <b>partie entière</b>, puis les <b>dixièmes</b>, puis les <b>centièmes</b>… Le nombre de chiffres après la virgule ne compte pas : <b>2,7 &gt; 2,15</b>, car 7 dixièmes &gt; 1 dixième.</p>
+<p>Astuce : on complète avec des zéros pour avoir autant de chiffres : 2,700 et 2,150.</p>`,
+  'produit-decimaux-6e': `<p>On multiplie <b>sans les virgules</b>, puis on place la virgule : le résultat a <b>autant de chiffres après la virgule</b> que les deux nombres réunis.</p>
+<p>0,3 × 0,2 : 3 × 2 = 6, et 1 + 1 = 2 chiffres après la virgule → <b>0,06</b>. Multiplier par un nombre plus petit que 1 donne un résultat plus petit.</p>`,
+  'fractions-6e': `<p>Pour additionner ou soustraire des fractions, il faut le <b>même dénominateur</b>. On transforme l'une d'elles : 1/2 = 2/4 (on multiplie en haut et en bas par 2).</p>
+<p>Ensuite, on additionne les <b>numérateurs</b> et on garde le dénominateur : 2/4 + 1/4 = 3/4.</p>`,
+  'angles-triangle-6e': `<p>Dans <b>tout triangle</b>, la somme des trois angles fait <b>180°</b>.</p>
+<p>Triangle rectangle : 90° + les deux autres = 180°, donc les deux angles aigus font 90° ensemble. Triangle équilatéral : 3 angles de 60°. Triangle isocèle : deux angles égaux.</p>`,
+  'retour-unite-6e': `<p>Le <b>retour à l'unité</b> : on cherche d'abord la valeur pour <b>un seul</b> (division), puis on multiplie pour le nombre voulu.</p>
+<p>5 croissants coûtent 6 € : 1 croissant coûte 6 ÷ 5 = 1,20 €, donc 7 croissants coûtent 7 × 1,20 = 8,40 €.</p>`,
+  'probabilites-6e': `<p>Quand toutes les issues ont la même chance, la <b>probabilité</b> d'un événement = <b>nombre de cas favorables ÷ nombre de cas possibles</b>.</p>
+<p>3 boules rouges sur 10 boules : probabilité 3/10. Une probabilité est toujours entre <b>0</b> (impossible) et <b>1</b> (certain).</p>`,
+  'programme-calcul-6e': `<p>Un <b>programme de calcul</b> enchaîne des opérations. Pour retrouver le nombre de départ, on le remonte <b>à l'envers</b> avec les opérations contraires : − à la place de +, ÷ à la place de ×.</p>
+<p>On peut l'écrire avec une lettre : n × 3 + 5. C'est le début de l'algèbre.</p>`,
+  'volume-6e': `<p>Le <b>volume</b> mesure la place occupée. Un cube de 1 cm de côté a un volume de <b>1 cm³</b>.</p>
+<p>Pour un pavé, on compte les cubes d'une couche (longueur × largeur), puis on multiplie par le nombre de couches (hauteur).</p>`,
 });
