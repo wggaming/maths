@@ -276,4 +276,14 @@ Object.assign(window.PLUS, {
 <p>Au minimum (cars, boîtes) : s'il reste quelqu'un, il faut un car de plus. Au maximum (places, caisses) : on garde seulement les paquets complets.</p>`,
   'pb-ordre-cm2': `<p>Avant de calculer, on <b>estime</b> : 398 × 5, c'est à peu près 400 × 5 = 2 000. Si on trouve 20 000, il y a une erreur.</p>
 <p>Mesures repères : une porte mesure 2 m, un étage 3 m, une bouteille d'eau 1,5 L, un enfant de 10 ans environ 30 kg.</p>`,
+  'pb-barres-ce2': `<p>On dessine le <b>tout</b> (la grande barre) et ses <b>parties</b>. Si on cherche le tout, on ajoute les parties. Si on cherche une partie, on enlève les autres au tout.</p>
+<p>Pour comparer, on dessine deux barres l'une sous l'autre : l'<b>écart</b> se trouve par une soustraction.</p>`,
+  'pb-fois-ce2': `<p>« 3 fois plus » : on <b>multiplie</b> par 3. « 3 fois moins » : on <b>partage</b> en 3 parts égales.</p>
+<p>Sur le schéma, la grande barre est faite de plusieurs petites barres identiques : 4 × 6 = 24, donc 24, c'est 4 fois plus que 6.</p>`,
+  'pb-partage-ce2': `<p><b>Partager</b> (combien chacun ?) et <b>grouper</b> (combien de paquets ?), c'est chercher combien de fois un nombre est dans un autre : 24 = 6 × 4.</p>
+<p>S'il reste des objets, c'est le <b>reste</b>. Pour transporter tout le monde, il faut parfois une voiture de plus pour ceux qui restent.</p>`,
+  'pb-etapes-ce2': `<p>Un problème à deux étapes cache une <b>question intermédiaire</b> : « Combien coûtent les cahiers ? » avant « Combien me rend-on ? ».</p>
+<p>On écrit chaque calcul avec son unité (€, min) et on vérifie que la réponse est vraisemblable.</p>`,
+  'pb-calcul-ce2': `<p>On ajoute quand on <b>réunit</b> ou qu'on <b>en ajoute</b>, on soustrait quand on <b>enlève</b> ou qu'on cherche un <b>écart</b>.</p>
+<p>On multiplie pour des <b>groupes identiques</b> (5 paquets de 12) et on divise pour <b>partager</b> ou <b>faire des paquets</b>.</p>`,
 });
