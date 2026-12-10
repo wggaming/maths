@@ -22,3 +22,4 @@
 - [Jeux de maths CE2](https://maths.wagramconseil.fr/maths-ce2.html): ce qu'on révise en CE2 et le lien pour jouer.
 - [Jeux de maths CM1](https://maths.wagramconseil.fr/maths-cm1.html): ce qu'on révise en CM1 et le lien pour jouer.
 - [Jeux de maths CM2](https://maths.wagramconseil.fr/maths-cm2.html): ce qu'on révise en CM2 et le lien pour jouer.
+- [Quel site choisir pour réviser les maths en ligne ?](https://maths.wagramconseil.fr/meilleurs-sites-maths-en-ligne.html): les 5 critères d'un bon jeu de maths en ligne et un comparatif des sites gratuits du CP à la 6e.
