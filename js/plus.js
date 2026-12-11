@@ -318,3 +318,26 @@ Object.assign(window.PLUS, {
 <p>Pour comparer deux angles, on regarde l'<b>écartement</b> des côtés, jamais leur longueur. On peut vérifier avec un <b>gabarit</b> en papier calque, ou avec l'équerre pour l'angle droit.</p>`,
   'horloge-cm1': `<p>La <b>petite aiguille</b> montre les heures : quand elle est entre 3 et 4, il est 3 h passées. La <b>grande aiguille</b> montre les minutes : 5 minutes par chiffre (sur le 4 : 20 minutes), puis 1 minute par petit trait.</p>`
 });
+/* 11/12/2026 : CE1 et CM1, 2e et 3e trimestres */
+Object.assign(window.PLUS, {
+  'prix-virgule-ce1': `<p>Un prix s'écrit avec une <b>virgule</b> : les <b>euros</b> avant, les <b>centimes</b> après, toujours avec deux chiffres. 3 euros et 50 centimes = 3,50 € ; 3 euros et 5 centimes = 3,05 €.</p>
+<p>100 centimes = 1 euro. Pour comparer deux prix, on regarde d'abord les euros, puis les centimes.</p>`,
+  'fractions-comparer-ce1': `<p>Avec le <b>même dénominateur</b> (des parts de même taille), la plus grande fraction est celle qui a le plus de parts : 3/5 > 2/5.</p>
+<p>Avec le <b>même numérateur</b>, plus on coupe en parts nombreuses, plus elles sont petites : 1/3 > 1/4. Une unité entière, c'est 4/4, 5/5… Pour ajouter des fractions de même dénominateur, on ajoute les parts : 1/5 + 2/5 = 3/5.</p>`,
+  'masses-ce1': `<p>On pèse les objets légers en <b>grammes (g)</b> et les objets lourds en <b>kilogrammes (kg)</b>.</p>
+<p><b>1 kg = 1 000 g.</b> Une pomme pèse environ 150 g ; un enfant de CE1, environ 25 kg.</p>`,
+  'heures-minutes-ce1': `<p><b>1 h = 60 min.</b> Une demi-heure = 30 min ; un quart d'heure = 15 min.</p>
+<p>Pour trouver une durée, on avance sur l'horloge de l'heure du début jusqu'à l'heure de la fin. Après 12 h (midi), c'est l'après-midi : 15 h = 3 heures de l'après-midi.</p>`,
+  'pair-impair-ce1': `<p>Un nombre est <b>pair</b> si on peut le partager en paires sans reste : il finit par 0, 2, 4, 6 ou 8. Sinon il est <b>impair</b> : il finit par 1, 3, 5, 7 ou 9.</p>
+<p>Pour trouver la <b>moitié</b> d'un nombre pair, on peut le décomposer : 46 = 40 + 6, la moitié de 40 est 20, la moitié de 6 est 3, donc la moitié de 46 est 23.</p>`,
+  'decomposer-fois-ce1': `<p>Pour calculer 14 × 3, on <b>décompose</b> 14 en 10 + 4 : 10 × 3 = 30 et 4 × 3 = 12, puis on ajoute : 30 + 12 = 42.</p>`,
+  'nombres-6-chiffres-cm1': `<p>On lit les grands nombres par <b>classes de trois chiffres</b> : la classe des mille, puis la classe des unités. 452 718 se lit « quatre cent cinquante-deux mille sept cent dix-huit ».</p>
+<p>Dans 452 718, il y a <b>452 milliers</b> en tout ; le chiffre des dizaines de mille est 5.</p>`,
+  'multiplier-decimal-cm1': `<p>Pour multiplier un nombre décimal par un entier, on peut compter en <b>dixièmes</b> ou en <b>centièmes</b> : 2,5 = 25 dixièmes ; 25 × 3 = 75 dixièmes = 7,5.</p>
+<p>On vérifie toujours l'<b>ordre de grandeur</b> : 2,5 × 3, c'est entre 2 × 3 = 6 et 3 × 3 = 9.</p>`,
+  'calcul-malin-cm1': `<p><b>× 4</b> : le double du double. <b>× 8</b> : le double, trois fois de suite. <b>× 5</b> : multiplier par 10, puis prendre la moitié (36 × 5 = 360 ÷ 2 = 180).</p>`,
+  'aire-carreaux-cm1': `<p>L'<b>aire</b> mesure la surface ; le <b>périmètre</b> mesure le tour. Sur un quadrillage de 1 cm, chaque carreau a une aire de <b>1 cm²</b>.</p>
+<p>Un triangle rectangle tracé sur le quadrillage est la moitié d'un rectangle : on compte le rectangle, puis on prend la moitié.</p>`,
+  'fractions-ajouter-cm1': `<p>Avec le même dénominateur, on ajoute ou on soustrait les <b>numérateurs</b> et on garde le dénominateur : 2/5 + 1/5 = 3/5.</p>
+<p>1 = 8/8, donc 1 − 3/8 = 5/8. Et 7/4 = 4/4 + 3/4 = 1 + 3/4.</p>`
+});
