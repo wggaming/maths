@@ -1170,5 +1170,150 @@
         return { cle: 'vo' + l + w + h, vis: '<span style="font-size:56px" aria-hidden="true">🧊</span>', q: 'Un pavé mesure ' + l + ' cm de long, ' + w + ' cm de large et ' + h + ' cm de haut. Combien de cubes de 1 cm³ faut-il pour le remplir ?', rep: rep, saisie: 'nombre',
           expl: 'Une couche du fond contient ' + l + ' × ' + w + ' = ' + l * w + ' cubes. Il y a ' + h + ' couches : ' + l * w + ' × ' + h + ' = ' + rep + ' cubes. Le volume est ' + rep + ' cm³.' }; } }
   );
+  /* ---------- 11/12/2026 (Matthieu : « étoffer les jeux CP et CM1 ») ----------
+     CP : programme de mathématiques du cycle 2 (annexe 4, BO n° 41 du 31 octobre 2024) : suite des nombres de 1 en 1, de 2 en 2, de 10 en 10 et à rebours ;
+          ordonner des nombres ; mètre et centimètre, longueurs de référence.
+     CM1 : programme du cycle 3 (annexe 2, rentrée 2025) : nommer cube, boule, pavé, cône, pyramide, cylindre, prisme droit et la nature de leurs faces ;
+          partie entière et arrondi à l'entier d'un décimal ; comparer des angles et leurs notations ; lire l'heure à la minute sur une horloge à aiguilles. */
+  var SUITE_CP = function (R) {
+    var t = R.ent(0, 2), pas, debut, sens = 1;
+    if (t === 0) { pas = 2; debut = R.ent(0, 40); }
+    else if (t === 1) { pas = 10; debut = R.ent(0, 9) + 10 * R.ent(0, 4); }
+    else { pas = 1; sens = -1; debut = R.ent(10, 100); }
+    var l = [0, 1, 2, 3, 4].map(function (i) { return debut + sens * pas * i; }), k = R.ent(1, 4);
+    return { t: t, pas: pas, sens: sens, l: l, k: k };
+  };
+  var CASE = function (x, vide) { return '<span style="display:inline-block;min-width:48px;margin:3px;padding:8px 6px;border:3px solid ' + (vide ? '#f59e0b' : '#4d96ff') + ';border-radius:12px;font-size:26px;font-weight:700">' + (vide ? '?' : x) + '</span>'; };
+  var MESURES_CP = [
+    ['la hauteur d\'une porte', 'm', 'environ 2 m'], ['un crayon de couleur', 'cm', 'environ 17 cm'], ['la longueur de la cour de récréation', 'm', 'environ 40 m'],
+    ['une gomme', 'cm', 'environ 5 cm'], ['la longueur du couloir de l\'école', 'm', 'environ 30 m'], ['un doigt', 'cm', 'environ 6 cm'],
+    ['la longueur d\'un autobus', 'm', 'environ 12 m'], ['une petite cuillère', 'cm', 'environ 13 cm'], ['la hauteur d\'un arbre', 'm', 'environ 10 m'],
+    ['un cahier', 'cm', 'environ 30 cm'], ['la largeur d\'une piscine', 'm', 'environ 15 m'], ['une coccinelle', 'cm', 'moins de 1 cm'],
+    ['la longueur d\'un lit', 'm', 'environ 2 m'], ['une banane', 'cm', 'environ 20 cm'], ['la hauteur de ta maison', 'm', 'environ 8 m'],
+    ['un trombone', 'cm', 'environ 3 cm'], ['la longueur d\'un camion', 'm', 'environ 15 m'], ['ta main', 'cm', 'environ 12 cm'],
+    ['un terrain de football', 'm', 'environ 100 m'], ['une feuille d\'arbre', 'cm', 'environ 8 cm'], ['la longueur de la classe', 'm', 'environ 9 m'],
+    ['un pinceau', 'cm', 'environ 20 cm'], ['la hauteur d\'une girafe', 'm', 'environ 5 m'], ['un bouton de chemise', 'cm', 'environ 1 cm'],
+    ['la longueur d\'un train', 'm', 'environ 200 m'], ['une chaussure d\'enfant', 'cm', 'environ 18 cm'], ['la hauteur d\'un immeuble', 'm', 'environ 30 m'], ['une fourchette', 'cm', 'environ 19 cm']
+  ];
+  var REF_CP = [
+    ['1 mètre, c\'est…', '100 centimètres', ['10 centimètres', '1 000 centimètres', '50 centimètres'], '1 m = 100 cm : une règle de 1 mètre a 100 petits centimètres.'],
+    ['Quelle est la hauteur d\'une porte ?', 'environ 2 mètres', ['environ 2 centimètres', 'environ 20 mètres', 'environ 200 mètres'], 'Une grande personne passe sous une porte : un peu plus de 2 mètres.'],
+    ['Quelle est la longueur d\'un crayon neuf ?', 'environ 17 centimètres', ['environ 17 mètres', 'environ 1 centimètre', 'environ 2 mètres'], 'Un crayon tient dans la main : on le mesure en centimètres.'],
+    ['Quelle est la taille d\'un enfant de CP ?', 'environ 1 mètre 20', ['environ 12 centimètres', 'environ 10 mètres', 'environ 3 mètres'], 'Un enfant de 6 ans mesure à peu près 1 mètre et 20 centimètres.'],
+    ['Avec quoi mesure-t-on un trait sur le cahier ?', 'une règle graduée', ['une balance', 'une horloge', 'un thermomètre'], 'La règle graduée mesure les longueurs en centimètres.'],
+    ['Sur la règle, on place le début du trait…', 'sur le 0', ['sur le 1', 'au milieu de la règle', 'n\'importe où'], 'On part toujours du 0 de la règle, puis on lit le nombre au bout du trait.'],
+    ['Quel objet est le plus long ?', 'une table de 2 mètres', ['un stylo de 15 centimètres', 'une gomme de 5 centimètres', 'une règle de 30 centimètres'], '2 mètres, c\'est 200 centimètres : bien plus que 30 centimètres.'],
+    ['Quelle est la longueur d\'une grande enjambée d\'adulte ?', 'environ 1 mètre', ['environ 1 centimètre', 'environ 10 mètres', 'environ 100 mètres'], 'Un grand pas d\'adulte mesure à peu près 1 mètre : pratique pour estimer.'],
+    ['Combien de centimètres y a-t-il dans 2 mètres ?', '200 centimètres', ['20 centimètres', '2 centimètres', '102 centimètres'], '1 m = 100 cm, donc 2 m = 200 cm.'],
+    ['Que veut dire « cm » ?', 'centimètre', ['mètre', 'kilomètre', 'kilogramme'], 'Le symbole du centimètre est cm ; celui du mètre est m.']
+  ];
+  var SOLIDES_CM1 = [
+    ['Combien de faces a un cube ?', '6', ['4', '8', '12'], 'Un cube a 6 faces : ce sont toutes des carrés identiques.', '🎲'],
+    ['Quelle est la nature des faces d\'un cube ?', 'des carrés', ['des rectangles qui ne sont pas des carrés', 'des triangles', 'des disques'], 'Les 6 faces du cube sont des carrés de même taille.', '🎲'],
+    ['Combien de faces a un pavé droit ?', '6', ['4', '5', '8'], 'Comme le cube, le pavé droit a 6 faces.', '📦'],
+    ['Quelle est la nature des faces d\'un pavé droit ?', 'des rectangles', ['des triangles', 'des disques', 'des cercles'], 'Les faces du pavé droit sont des rectangles (parfois deux d\'entre elles sont des carrés).', '📦'],
+    ['Une boîte à chaussures a la forme…', 'd\'un pavé droit', ['d\'un cube', 'd\'un cylindre', 'd\'une pyramide'], 'Ses 6 faces sont des rectangles : c\'est un pavé droit.', '👟'],
+    ['Une boîte de conserve a la forme…', 'd\'un cylindre', ['d\'un cône', 'd\'un pavé droit', 'd\'une boule'], 'Deux disques reliés par une surface courbe : c\'est un cylindre.', '🥫'],
+    ['Un cornet de glace a la forme…', 'd\'un cône', ['d\'un cylindre', 'd\'une pyramide', 'd\'un prisme droit'], 'Un disque d\'un côté, une pointe de l\'autre : c\'est un cône.', '🍦'],
+    ['Un ballon de football a la forme…', 'd\'une boule', ['d\'un cylindre', 'd\'un cône', 'd\'un cube'], 'La boule n\'a aucune face plane : elle roule dans tous les sens.', '⚽'],
+    ['Quelle forme a une tente canadienne ?', 'un prisme droit à base triangulaire', ['une pyramide', 'un cube', 'un cylindre'], 'Ses deux bases sont des triangles identiques, reliées par des rectangles.', '⛺'],
+    ['Quels solides peuvent rouler ?', 'la boule, le cylindre et le cône', ['le cube et le pavé droit', 'la pyramide et le prisme droit', 'aucun solide'], 'Ils ont une surface courbe : ils peuvent rouler.', '🛞'],
+    ['Les faces latérales d\'une pyramide sont…', 'des triangles', ['des rectangles', 'des disques', 'des carrés'], 'Elles se rejoignent toutes en un même point, au sommet de la pyramide.', '🔺'],
+    ['Combien de faces a une pyramide à base carrée ?', '5', ['4', '6', '8'], 'Une base carrée et 4 faces triangulaires : 1 + 4 = 5 faces.', '🔺'],
+    ['Quelle est la base d\'une pyramide à base carrée ?', 'un carré', ['un triangle', 'un disque', 'un rectangle allongé'], 'Son nom le dit : la base est un carré, les autres faces sont des triangles.', '🔺'],
+    ['Les faces latérales d\'un prisme droit sont…', 'des rectangles', ['des triangles', 'des disques', 'des losanges'], 'Un prisme droit a deux bases identiques et parallèles, reliées par des faces rectangulaires.', '⛺'],
+    ['Combien de faces a un prisme droit à base triangulaire ?', '5', ['3', '6', '9'], 'Deux bases triangulaires et 3 faces rectangulaires : 2 + 3 = 5 faces.', '⛺'],
+    ['Un prisme droit a deux bases…', 'identiques et parallèles', ['de tailles différentes', 'en forme de disque', 'qui se touchent'], 'Les deux bases d\'un prisme droit sont superposables et face à face.', '⛺'],
+    ['Quel solide a deux bases en forme de disque ?', 'le cylindre', ['le cône', 'la boule', 'la pyramide'], 'Le cylindre a deux disques ; le cône n\'en a qu\'un.', '🥫'],
+    ['Quel solide a une seule base en forme de disque et une pointe ?', 'le cône', ['le cylindre', 'la pyramide', 'la boule'], 'Le cône : un disque et une pointe, son sommet.', '🍦'],
+    ['Quel solide n\'a aucune face plane ?', 'la boule', ['le cube', 'le cône', 'le cylindre'], 'La boule est entièrement courbe : elle n\'a pas de face plane.', '⚽'],
+    ['Un dé à jouer a la forme…', 'd\'un cube', ['d\'un pavé droit', 'd\'une pyramide', 'd\'une boule'], 'Ses 6 faces sont des carrés identiques : c\'est un cube.', '🎲'],
+    ['Un rouleau d\'essuie-tout a la forme…', 'd\'un cylindre', ['d\'un cône', 'd\'un cube', 'd\'une pyramide'], 'Il roule et ses deux bouts sont des disques : c\'est un cylindre.', '🧻'],
+    ['Un chapeau pointu de fête a la forme…', 'd\'un cône', ['d\'un cylindre', 'd\'un pavé droit', 'd\'une boule'], 'Un disque en bas, une pointe en haut : c\'est un cône.', '🥳'],
+    ['La pyramide du Louvre, à Paris, a une base…', 'carrée', ['ronde', 'triangulaire', 'en forme d\'étoile'], 'C\'est une pyramide à base carrée : 4 faces triangulaires en verre et une base carrée.', '🔺'],
+    ['Quel solide a 6 faces qui sont toutes des carrés ?', 'le cube', ['le pavé droit', 'la pyramide', 'le prisme droit'], 'Le cube est un pavé droit particulier : toutes ses faces sont des carrés.', '🎲'],
+    ['Une brique de lait a la forme…', 'd\'un pavé droit', ['d\'un cube', 'd\'un cylindre', 'd\'un cône'], 'Ses faces sont des rectangles : c\'est un pavé droit.', '🥛'],
+    ['Une bougie de Noël bien droite a souvent la forme…', 'd\'un cylindre', ['d\'un cube', 'd\'un cône', 'd\'une pyramide'], 'Ronde et droite, avec deux disques aux bouts : c\'est un cylindre.', '🕯️'],
+    ['Un dé à quatre faces, toutes des triangles, a la forme…', 'd\'une pyramide à base triangulaire', ['d\'un cube', 'd\'un cône', 'd\'un prisme droit'], 'Quatre faces triangulaires : c\'est une pyramide dont la base est aussi un triangle.', '🔺'],
+    ['Pour fabriquer un cube, on peut plier…', 'un patron de 6 carrés', ['un patron de 4 triangles', 'un disque', 'un patron de 5 carrés'], 'Le patron d\'un cube est fait de 6 carrés bien placés.', '✂️']
+  ];
+  var ARRONDI_CM1 = function (R) {
+    var u = R.ent(0, 99), d = R.un([1, 2, 3, 4, 6, 7, 8, 9]), deux = R.ent(0, 2) === 0, c = deux ? R.ent(1, 9) : 0, x = +(u + d / 10 + c / 100).toFixed(2);
+    return { u: u, d: d, x: x, s: nb(deux ? x.toFixed(2) : x.toFixed(1)) };
+  };
+  function deuxAngles(d1, r1, d2, r2) {
+    var c = '';
+    [[d1, r1, 0, 'A'], [d2, r2, 160, 'B']].forEach(function (g) {
+      var ox = g[2] + 58, oy = 118, a = -g[0] * Math.PI / 180, x = ox + g[1] * Math.cos(a), y = oy + g[1] * Math.sin(a);
+      c += '<line x1="' + ox + '" y1="' + oy + '" x2="' + (ox + g[1]) + '" y2="' + oy + '" class="t" stroke-width="4"/><line x1="' + ox + '" y1="' + oy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" class="t" stroke-width="4"/>';
+      c += '<path d="M' + (ox + 20) + ' ' + oy + ' A20 20 0 0 0 ' + (ox + 20 * Math.cos(a)).toFixed(1) + ' ' + (oy + 20 * Math.sin(a)).toFixed(1) + '" fill="none" stroke="#ef476f" stroke-width="3"/>';
+      c += '<text x="' + (g[2] + 80) + '" y="146" text-anchor="middle" style="font-size:18px;font-weight:700">angle ' + g[3] + '</text>';
+    });
+    return svg(320, 152, c);
+  }
+  var NOTATION_ANG = [
+    ['Le point où les deux côtés d\'un angle se rejoignent s\'appelle…', 'le sommet', ['le côté', 'le centre', 'le milieu'], 'Un angle a un sommet et deux côtés.'],
+    ['Un angle est formé par…', 'deux demi-droites qui ont la même origine', ['deux points', 'un cercle et son centre', 'trois droites parallèles'], 'Les deux côtés de l\'angle partent du même point : le sommet.'],
+    ['Pour comparer deux angles, on regarde…', 'l\'écartement de leurs côtés', ['la longueur de leurs côtés', 'la couleur du dessin', 'la place du sommet sur la feuille'], 'La longueur des côtés ne change rien : seul compte l\'écartement.'],
+    ['Si on allonge les côtés d\'un angle, l\'angle…', 'ne change pas', ['devient plus grand', 'devient plus petit', 'devient droit'], 'L\'écartement reste le même : l\'angle ne change pas.'],
+    ['Quel outil permet de vérifier qu\'un angle est droit ?', 'l\'équerre', ['la règle', 'le compas', 'la balance'], 'On place le coin de l\'équerre sur le sommet de l\'angle.'],
+    ['Un gabarit d\'angle sert à…', 'comparer des angles ou reproduire un angle', ['mesurer une longueur', 'tracer un cercle', 'peser un objet'], 'On découpe l\'angle dans du papier calque, puis on le pose sur l\'autre angle.'],
+    ['Dans l\'angle noté ABC, le sommet est le point…', 'B', ['A', 'C', 'O'], 'La lettre du milieu désigne le sommet de l\'angle.'],
+    ['Dans l\'angle noté MNP, le sommet est le point…', 'N', ['M', 'P', 'O'], 'La lettre du milieu désigne le sommet de l\'angle.'],
+    ['Dans l\'angle noté RST, les côtés sont…', 'les demi-droites [SR) et [ST)', ['les points R et T', 'les segments [RT] et [ST]', 'la droite (RT)'], 'Les deux côtés partent du sommet S.'],
+    ['Dans l\'angle noté EFG, le sommet est le point…', 'F', ['E', 'G', 'O'], 'La lettre du milieu désigne le sommet de l\'angle.'],
+    ['Un angle plus petit qu\'un angle droit est…', 'plus fermé, plus « pointu »', ['plus ouvert', 'toujours plat', 'toujours égal à un angle droit'], 'On peut le glisser à l\'intérieur du coin de l\'équerre.'],
+    ['Quel angle est le plus ouvert ?', 'l\'angle formé par un livre grand ouvert', ['l\'angle d\'un ciseau presque fermé', 'l\'angle d\'une pointe de flèche', 'l\'angle d\'une part de pizza fine'], 'Un livre grand ouvert forme un angle très écarté.']
+  ];
+  var HEURE_M = function (h, m) { return h + ' h ' + (m < 10 ? '0' : '') + m; };
+
+  A.push(
+    { id: 'compter-par-cp', niv: 'CP', emoji: '🦘', titre: 'De 2 en 2, de 10 en 10', desc: 'Et à rebours de 1 en 1', audio: true,
+      gen: function (R) { var s = SUITE_CP(R), rep = s.l[s.k], regle = s.t === 0 ? 'On avance de 2 en 2' : s.t === 1 ? 'On avance de 10 en 10' : 'On compte à rebours, de 1 en 1';
+        var leurres = [rep + 1, rep - 1, rep + s.pas * s.sens + (s.pas === 1 ? 1 : 0), rep + (s.pas === 10 ? 1 : 10), rep - (s.pas === 10 ? 1 : 10)].filter(function (x) { return x >= 0 && x !== rep; });
+        return { cle: 'cpp' + s.l.join(','), vis: '<div>' + s.l.map(function (x, i) { return CASE(x, i === s.k); }).join('') + '</div>', q: regle + '. Quel nombre manque ?', dit: regle + '. Quel nombre manque ?', rep: rep, choix: ch(R.qcm(rep, R.mel(leurres), 4)), cols: 2,
+          expl: regle + ' : ' + s.l.join(', ') + '.' + (s.t === 1 ? ' Seul le chiffre des dizaines change.' : s.t === 2 ? ' Chaque nombre est 1 de moins que le précédent.' : ' On ajoute 2 à chaque fois.') }; } },
+    { id: 'ranger-cp', niv: 'CP', emoji: '🪜', titre: 'Ranger les nombres', desc: 'Du plus petit au plus grand', audio: true,
+      gen: function (R) { var d = R.ent(0, 2) === 0 ? R.ent(1, 8) : -1, l = [];
+        while (l.length < 4) { var x = d >= 0 && l.length < 2 ? d * 10 + R.ent(0, 9) : R.ent(0, 99); if (l.indexOf(x) < 0) l.push(x); }
+        var cr = R.ent(0, 2) > 0, ok = l.slice().sort(function (a, b) { return cr ? a - b : b - a; }), txt = function (t) { return t.join(', '); }, rep = txt(ok), leur = [];
+        var essais = 0; while (leur.length < 3 && essais++ < 50) { var m = txt(R.mel(l.slice())); if (m !== rep && leur.indexOf(m) < 0) leur.push(m); }
+        if (leur.length < 3) leur.push(txt(ok.slice().reverse()));
+        var qq = 'Quelle liste est rangée du plus ' + (cr ? 'petit au plus grand' : 'grand au plus petit') + ' ?';
+        return { cle: 'rg' + rep + cr, q: qq, dit: qq, rep: rep, choix: R.mel([rep].concat(leur.slice(0, 3))).map(function (x) { return { t: x, v: x, dit: x }; }), cols: 1,
+          expl: (cr ? 'Du plus petit au plus grand : ' : 'Du plus grand au plus petit : ') + rep + '. On compare d\'abord les dizaines ; si elles sont pareilles, on compare les unités.' }; } },
+    { id: 'metre-cp', niv: 'CP', emoji: '📏', titre: 'Mètre ou centimètre ?', desc: 'Estimer une longueur', audio: true,
+      gen: function (R) {
+        if (R.ent(0, 3) === 0) { var r = R.un(REF_CP); return { cle: 'mr' + r[0], q: esc(r[0]), rep: r[1], choix: R.mel([r[1]].concat(r[2])).map(function (x) { return { t: esc(x), v: x }; }), cols: 1, expl: esc(r[3]) }; }
+        var x = R.un(MESURES_CP), qq = 'Pour mesurer ' + x[0] + ', on compte plutôt en…';
+        return { cle: 'mc' + x[0], q: 'Pour mesurer <b>' + esc(x[0]) + '</b>, on compte plutôt en…', dit: qq, rep: x[1], choix: [{ t: 'centimètres (cm)', v: 'cm', dit: 'centimètres' }, { t: 'mètres (m)', v: 'm', dit: 'mètres' }], cols: 1,
+          expl: (x[0].charAt(0).toUpperCase() + x[0].slice(1)) + ' : ' + x[2] + '. Les petits objets se mesurent en centimètres, les grandes longueurs en mètres (1 m = 100 cm).' }; } },
+    { id: 'solides-cm1', niv: 'CM1', emoji: '🔺', titre: 'Prismes, pyramides, cônes', desc: 'Nommer les solides et leurs faces',
+      gen: function (R) { var x = R.un(SOLIDES_CM1); return { cle: 'sc' + x[0], vis: '<span style="font-size:64px;line-height:1" aria-hidden="true">' + x[4] + '</span>', q: esc(x[0]), rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(function (y) { return { t: esc(y), v: y }; }), cols: x[1].length > 12 ? 1 : 2, expl: esc(x[3]) }; } },
+    { id: 'arrondi-cm1', niv: 'CM1', emoji: '🎯', titre: 'Partie entière et arrondi', desc: '7,6 est entre 7 et 8, plus près de 8',
+      gen: function (R) { var a = ARRONDI_CM1(R), t = R.ent(0, 2), u = a.u, ar = a.d >= 5 ? u + 1 : u;
+        if (t === 0) return { cle: 'pe' + a.s, vis: a.s, q: 'Quelle est la <b>partie entière</b> de ce nombre ?', dit: 'Quelle est la partie entière de ' + a.s + ' ?', rep: u, choix: ch(R.qcm(u, [u + 1, a.d, u > 0 ? u - 1 : u + 2, u * 10 + a.d], 4)), cols: 2,
+          expl: 'La partie entière, c\'est le nombre avant la virgule : ' + u + '.' };
+        if (t === 1) return { cle: 'ae' + a.s, vis: a.s, q: 'Quel est l\'<b>arrondi à l\'unité</b> de ce nombre ?', dit: 'Quel est l\'arrondi à l\'unité de ' + a.s + ' ?', rep: ar, choix: ch(R.qcm(ar, [u, u + 1, u + 2, u > 0 ? u - 1 : u + 3], 4)), cols: 2,
+          expl: a.s + ' est entre ' + u + ' et ' + (u + 1) + '. Le chiffre des dixièmes est ' + a.d + (a.d >= 5 ? ' : on est plus près de ' + (u + 1) + ', l\'arrondi est ' + ar + '.' : ' : on est plus près de ' + u + ', l\'arrondi est ' + ar + '.') };
+        var bon = u + ' < ' + a.s + ' < ' + (u + 1), f = function (p, q) { return p + ' < ' + a.s + ' < ' + q; };
+        return { cle: 'en' + a.s, vis: a.s, q: 'Entre quels nombres entiers qui se suivent ce nombre est-il placé ?', dit: 'Entre quels nombres entiers qui se suivent ' + a.s + ' est-il placé ?', rep: bon, choix: R.mel([bon, f(u + 1, u + 2), f(a.d, a.d + 1) === bon ? f(u + 2, u + 3) : f(a.d, a.d + 1), f(u * 10 + a.d - 1, u * 10 + a.d)]).map(function (x) { return { t: x, v: x }; }), cols: 1,
+          expl: 'On regarde la partie entière : ' + u + '. Donc ' + a.s + ' est plus grand que ' + u + ' et plus petit que ' + (u + 1) + '.' }; } },
+    { id: 'angles-cm1', niv: 'CM1', emoji: '📐', titre: 'Comparer des angles', desc: 'Sommet, côtés, le plus ouvert',
+      gen: function (R) {
+        if (R.ent(0, 2) === 0) { var x = R.un(NOTATION_ANG); return { cle: 'na' + x[0], q: esc(x[0]), rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(function (y) { return { t: esc(y), v: y }; }), cols: 1, expl: esc(x[3]) }; }
+        var egal = R.ent(0, 5) === 0, d1 = R.ent(4, 24) * 5, d2 = egal ? d1 : d1 + R.un([-1, 1]) * R.ent(3, 6) * 5;
+        if (d2 < 20 || d2 > 120) d2 = d1 + (d1 > 70 ? -25 : 25);
+        var grand = d1 > d2 ? 0 : 1, r1 = 55 + R.ent(0, 40), r2 = 55 + R.ent(0, 40);
+        if (!egal) { if (grand === 0) { r1 = 55; r2 = 95; } else { r1 = 95; r2 = 55; } if (R.ent(0, 2) === 0) { var t = r1; r1 = r2; r2 = t; } }
+        var rep = egal ? 'égaux' : grand === 0 ? 'A' : 'B';
+        return { cle: 'ca' + d1 + '-' + d2 + '-' + r1 + r2, vis: deuxAngles(d1, r1, d2, r2), q: 'Quel angle est le plus grand ?', rep: rep, choix: [{ t: 'l\'angle A', v: 'A' }, { t: 'l\'angle B', v: 'B' }, { t: 'ils sont égaux', v: 'égaux' }], cols: 1,
+          expl: egal ? 'Les deux angles ont le même écartement : ils sont égaux, même si leurs côtés n\'ont pas la même longueur.' : 'On compare l\'écartement des côtés, pas leur longueur : l\'angle ' + rep + ' est le plus ouvert. Avec un gabarit en papier calque, on le vérifie.' }; } },
+    { id: 'horloge-cm1', niv: 'CM1', emoji: '🕰️', titre: 'Lire l\'heure à la minute', desc: 'Les deux aiguilles, minute par minute',
+      gen: function (R) { var h = R.ent(1, 12), m = R.ent(1, 59); if (m % 5 === 0) m += R.un([1, 2, 3, 4]); if (m > 59) m = 58;
+        var rep = HEURE_M(h, m), hm = Math.round(m / 5) % 12 || 12, l = [HEURE_M(h % 12 + 1, m), HEURE_M(h, (m + 5) % 60), HEURE_M(hm, h * 5 % 60), HEURE_M(h, (m + 59) % 60), HEURE_M(h > 1 ? h - 1 : 12, m)].filter(function (x) { return x !== rep; });
+        return { cle: 'hm' + rep, vis: horloge(h, m), q: 'Quelle heure est-il ?', dit: 'Quelle heure est-il ?', rep: rep, choix: R.qcm(rep, l, 4).map(function (x) { return { t: x, v: x, dit: ditH(x) }; }), cols: 2,
+          expl: 'La petite aiguille (rouge) est entre le ' + h + ' et le ' + (h % 12 + 1) + ' : l\'heure est ' + h + ' h. La grande aiguille (bleue) compte 5 minutes par chiffre, puis une minute par petit trait : ' + m + (m > 1 ? ' minutes' : ' minute') + '. Il est ' + rep + '.' }; } }
+  );
   window.MATIERE = { id: 'maths', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6E'], ateliers: A };
 })();

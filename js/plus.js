@@ -304,3 +304,17 @@ Object.assign(window.PLUS, {
   'volume-6e': `<p>Le <b>volume</b> mesure la place occupée. Un cube de 1 cm de côté a un volume de <b>1 cm³</b>.</p>
 <p>Pour un pavé, on compte les cubes d'une couche (longueur × largeur), puis on multiplie par le nombre de couches (hauteur).</p>`,
 });
+
+/* 11/12/2026 : nouveaux jeux CP et CM1 */
+Object.assign(window.PLUS, {
+  'compter-par-cp': `<p>De <b>2 en 2</b> : 0, 2, 4, 6, 8, 10… on saute un nombre à chaque fois. De <b>10 en 10</b> : 3, 13, 23, 33… seul le chiffre des <b>dizaines</b> change. À <b>rebours</b> : 20, 19, 18… on enlève 1 à chaque fois.</p>`,
+  'ranger-cp': `<p>Pour ranger des nombres, on regarde d'abord le chiffre des <b>dizaines</b> : 52 est plus grand que 39, car 5 dizaines, c'est plus que 3 dizaines. Si les dizaines sont pareilles, on regarde les <b>unités</b> : 45 est plus grand que 42.</p>`,
+  'metre-cp': `<p><b>1 mètre = 100 centimètres.</b> On mesure les petits objets (crayon, gomme, main) en <b>centimètres</b> avec une règle, et les grandes longueurs (porte, classe, cour) en <b>mètres</b>. Repère : une porte mesure environ 2 m, un grand pas d'adulte environ 1 m.</p>`,
+  'solides-cm1': `<p>Le <b>cube</b> : 6 faces carrées. Le <b>pavé droit</b> : 6 faces rectangulaires. La <b>pyramide</b> : une base et des faces triangulaires qui se rejoignent au sommet. Le <b>prisme droit</b> : deux bases identiques et parallèles, reliées par des rectangles.</p>
+<p>Le <b>cylindre</b> (deux disques), le <b>cône</b> (un disque et une pointe) et la <b>boule</b> ont une surface courbe : ils roulent.</p>`,
+  'arrondi-cm1': `<p>La <b>partie entière</b> de 7,6 est 7 : c'est le nombre avant la virgule. 7,6 est entre 7 et 8 : 7 &lt; 7,6 &lt; 8.</p>
+<p>Pour l'<b>arrondi à l'unité</b>, on regarde le chiffre des dixièmes : 5 ou plus, on prend l'entier du dessus (7,6 → 8) ; moins de 5, on garde la partie entière (7,3 → 7).</p>`,
+  'angles-cm1': `<p>Un angle a un <b>sommet</b> et deux <b>côtés</b>. Dans l'angle noté ABC, le sommet est la lettre du milieu : B.</p>
+<p>Pour comparer deux angles, on regarde l'<b>écartement</b> des côtés, jamais leur longueur. On peut vérifier avec un <b>gabarit</b> en papier calque, ou avec l'équerre pour l'angle droit.</p>`,
+  'horloge-cm1': `<p>La <b>petite aiguille</b> montre les heures : quand elle est entre 3 et 4, il est 3 h passées. La <b>grande aiguille</b> montre les minutes : 5 minutes par chiffre (sur le 4 : 20 minutes), puis 1 minute par petit trait.</p>`
+});
