@@ -1416,7 +1416,7 @@
             expl: 'De droite à gauche : unités, dizaines, centaines, puis unités de mille, dizaines de mille, centaines de mille. Le chiffre des ' + RANGS[k] + ' est ' + dg + '.' }; }
         if (t === 1) { var mi = Math.floor(n / 1000);
           return { cle: 'mi' + n, vis: '<b style="font-size:40px">' + nb(n) + '</b>', q: 'Combien y a-t-il de <b>milliers</b> en tout dans ce nombre ?', dit: 'Combien y a-t-il de milliers en tout dans ' + nb(n) + ' ?', rep: mi, choix: ch(R.qcm(mi, [mi % 10, Math.floor(n / 100), Math.floor(n / 10000), n % 1000].filter(function (x) { return x > 0; }), 4)), cols: 2,
-            expl: 'On lit tout ce qui est à gauche du chiffre des unités de mille : ' + nb(n) + ' contient ' + nb(mi) + ' milliers (et encore ' + n % 1000 + ' unités).' }; }
+            expl: 'On lit tout ce qui est à gauche du chiffre des unités de mille : ' + nb(n) + ' contient ' + nb(mi) + ' milliers' + (n % 1000 ? ' (et encore ' + nb(n % 1000) + (n % 1000 > 1 ? ' unités' : ' unité') + ')' : '') + '.' }; }
         if (t === 2) { var parts = s.split('').map(function (c, i) { return +c * Math.pow(10, s.length - 1 - i); }).filter(Boolean), m2 = +(s.split('').reverse().join('')), m3 = Math.floor(n / 10) + (n % 10) * 100000;
           return { cle: 'dc' + n, q: 'Quel nombre est égal à : <b>' + parts.map(nb).join(' + ') + '</b> ?', dit: 'Quel nombre est égal à ' + parts.map(nb).join(' plus ') + ' ?', rep: n, choix: ch(R.qcm(n, [m2, m3, n + 1000, n - 10000, n * 10].filter(function (x) { return x > 9999 && x < 10000000; }), 4)), cols: 2,
             expl: 'On place chaque chiffre à son rang : ' + nb(n) + '.' + (s.indexOf('0') >= 0 ? ' Un rang vide s\'écrit avec un 0.' : '') }; }
