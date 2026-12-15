@@ -1465,5 +1465,118 @@
         return { cle: 'fe' + num + '/' + d, q: 'Écris ' + fr(num, d) + ' comme un nombre entier plus une fraction plus petite que 1.', dit: 'Écris ' + num + ' sur ' + d + ' comme un nombre entier plus une fraction plus petite que 1.', rep: q + '+' + m + '/' + d, choix: R.qcm(q + '+' + m + '/' + d, [(q + 1) + '+' + m + '/' + d, q + '+' + (m + 1) + '/' + d, m + '+' + q + '/' + d, (q > 1 ? q - 1 : q + 2) + '+' + m + '/' + d].filter(function (x) { var z = x.split(/[+/]/); return +z[1] < +z[2]; }), 4).map(function (x) { var z = x.split(/[+/]/); return { t: z[0] + ' + ' + fr(z[1], z[2]), v: x, dit: z[0] + ' plus ' + z[1] + ' sur ' + z[2] }; }), cols: 2,
           expl: d + '/' + d + ' = 1. Dans ' + num + '/' + d + ', il y a ' + q + ' fois ' + d + '/' + d + ' (' + q * d + '/' + d + ') et encore ' + m + '/' + d + ' : ' + num + '/' + d + ' = ' + q + ' + ' + m + '/' + d + '.' }; } }
   );
+  /* ---------- Résoudre pas à pas (15/12/2026) : démarche proposée par une enseignante de GS-CP (typologie de Vergnaud),
+     Matthieu : « applique ce qu'elle a proposé à partir du CP ». L'élève TRIE les nombres utiles de l'énoncé (il y a toujours une donnée inutile),
+     dit CE QU'ON CHERCHE, choisit le SCHÉMA, puis CALCULE ; l'énoncé est lu à voix haute ; le bilan de fin montre l'étape qui bloque (moteur.js).
+     Programme (cycle 2, BO 2024, annexe 4) : CP parties-tout et partage équitable (pas de comparaison avant le CE1, schémas en barres à partir du CE1) ;
+     CE1-CE2 comparaison en une étape ; partage inégal = deux étapes (CE1 et plus). Cycle 3 : mêmes structures avec de grands nombres. ---------- */
+  var PAP_TYPES = [['tout', 'Chercher le tout'], ['partie', 'Chercher une partie'], ['partage', 'Partage équitable'], ['inegal', 'Partage inégal'], ['comparaison', 'Comparaison']];
+  var PAP_O1 = [['🔵', 'billes', 'f'], ['🍬', 'bonbons', 'm'], ['🖼️', 'images', 'f'], ['🌰', 'marrons', 'm'], ['🐚', 'coquillages', 'm']],
+    PAP_O2 = [['🃏', 'cartes', 'f'], ['📿', 'perles', 'f'], ['⭐', 'autocollants', 'm'], ['🔵', 'billes', 'f'], ['🐚', 'coquillages', 'm']],
+    PAP_O3 = [['✉️', 'timbres', 'm'], ['🃏', 'cartes', 'f'], ['🎮', 'points', 'm'], ['📿', 'perles', 'f']];
+  /* lieux : [phrase du lieu, groupe 1, groupe 2, tous, « Tous les … » (ce qu'on cherche), fin de question] */
+  var PAP_LIEUX = { p: [['Dans le car', 'filles', 'garçons', 'enfants', 'Tous les enfants du car', 'dans le car']],
+    m: [['À la fête de l\'école', 'adultes', 'enfants', 'personnes', 'Toutes les personnes de la fête', 'à la fête']],
+    g: [['Au stade', 'adultes', 'enfants', 'spectateurs', 'Tous les spectateurs du stade', 'au stade'], ['Au festival', 'adultes', 'enfants', 'visiteurs', 'Tous les visiteurs du festival', 'au festival']] };
+  var PAP_NIV = {
+    CP: { nt: 3, o: PAP_O1, l: 'p', tout: [2, 14], tot: [9, 30], part: [2, 6], k: [2, 5], age: [6, 7] },
+    CE1: { nt: 5, o: PAP_O2, l: 'm', tout: [10, 60], tot: [30, 99], part: [3, 10], k: [2, 5], comp: [10, 60], d: [3, 25], s: [5, 35], age: [7, 8] },
+    CE2: { nt: 5, o: PAP_O2, l: 'm', tout: [100, 600], tot: [200, 999], part: [4, 12], k: [2, 9], comp: [100, 500], d: [20, 200], s: [20, 300], age: [8, 9] },
+    CM1: { nt: 5, o: PAP_O3, l: 'g', tout: [1000, 6000], tot: [2000, 9999], part: [12, 120], k: [3, 9], comp: [500, 5000], d: [100, 2000], s: [100, 3000], age: [9, 10] },
+    CM2: { nt: 5, o: PAP_O3, l: 'g', tout: [2000, 40000], tot: [10000, 99999], part: [25, 500], k: [3, 9], comp: [2000, 30000], d: [300, 9000], s: [1000, 30000], age: [10, 11] }
+  };
+  /* schéma « le tout et ses deux parties » : étiquettes des deux parties et du tout (wa, wb : longueurs) */
+  function PAP_pt(wa, wb, ea, eb, et) { return PB_schema([{ segs: [{ w: wa, t: ea }, { w: wb, t: eb, autre: 1 }] }], { w: wa + wb, t: et }); }
+  /* schéma de comparaison : le petit (n1, longueur s, étiquette e1), le grand (n2) = s + l'écart (longueur d, étiquette ed), fin du grand (ef) */
+  function PAP_cmp(n1, n2, s, d, e1, ed, ef) { return PB_schema([{ nom: n1, segs: [{ w: s, t: e1 }] }, { nom: n2, segs: [{ w: s, t: '' }, { w: Math.max(d, s / 4), t: ed, vide: 1 }], fin: ef }]); }
+  function PAP(niv) {
+    var C = PAP_NIV[niv];
+    return function (R) {
+      var types = R.opt('types', PAP_TYPES.slice(0, C.nt).map(function (x) { return x[0]; }));
+      if (!Array.isArray(types)) types = [types];
+      var type = R.un(types), o = R.un(C.o), on = o[1], P = R.tirer(CE_ENF, 2), p = P[0][0], q2 = P[1][0], N = R.nb, tok = [], ph, qu, ch, sc, rep, ex, exs, inut;
+      var T = function (x, u, inutile) { tok.push({ t: N(x) + ' ' + u, v: 'n' + tok.length, inutile: inutile }); return N(x); };
+      var Les = 'Les ' + on + ' ';
+      var lieu = R.un(PAP_LIEUX[C.l]);
+      if (type === 'tout') {
+        var t = R.ent(0, 2), a = R.ent(C.tout[0], C.tout[1]), b = R.ent(C.tout[0], C.tout[1]);
+        if (niv === 'CP') { while (a + b > 30 || a === b) { a = R.ent(2, 14); b = R.ent(2, 14); } }
+        else if (a === b) b++;
+        rep = a + b;
+        if (t === 0) { ph = [p + ' a ' + T(a, on) + ' ' + on + '.', q2 + ' a ' + T(b, on) + ' ' + on + '.']; qu = 'Combien ' + de(on) + ' ont ' + p + ' et ' + q2 + ' ensemble ?'; ch = [Les + de(p) + ' et ' + de(q2) + ' ensemble', Les + de(p), Les + de(q2)]; }
+        else if (t === 1) { ph = [lieu[0] + ', il y a ' + T(a, lieu[1]) + ' ' + lieu[1] + ' et ' + T(b, lieu[2]) + ' ' + lieu[2] + '.']; qu = 'Combien ' + de(lieu[3]) + ' y a-t-il ' + lieu[5] + ' ?'; ch = [lieu[4], 'Les ' + lieu[1], 'Les ' + lieu[2]]; }
+        else { ph = [p + ' a ' + T(a, on) + ' ' + on + '.', 'Pour son anniversaire, on lui en donne ' + T(b, on) + '.']; qu = 'Combien ' + de(on) + ' ' + p + ' a-t-' + PB_il(P[0]) + ' maintenant ?'; ch = [Les + de(p) + ' maintenant', Les + de(p) + ' au début', Les + 'qu\'on lui donne']; }
+        sc = [PAP_pt(a, b, N(a), N(b), '?'), PAP_pt(a, b, N(a), '?', N(b)), PAP_pt(a, b, '?', N(a), N(b))];
+        exs = 'On connaît les deux parties : on cherche le tout, le point d\'interrogation va au-dessus, sur toute la barre.';
+        ex = 'On cherche le tout : on ajoute les deux parties. ' + N(a) + ' + ' + N(b) + ' = ' + N(rep) + '.';
+      } else if (type === 'partie') {
+        var t2 = R.ent(0, 2), tot = R.ent(C.tot[0], C.tot[1]), a2 = R.ent(Math.max(2, Math.round(tot * 0.2)), Math.round(tot * 0.8));
+        if (a2 * 2 === tot) a2++;
+        rep = tot - a2;
+        if (t2 === 0) { ph = [p + ' et ' + q2 + ' ont ' + T(tot, on) + ' ' + on + ' en tout.', p + ' en a ' + T(a2, on) + '.']; qu = 'Combien ' + de(on) + ' a ' + q2 + ' ?'; ch = [Les + de(q2), Les + de(p), Les + de(p) + ' et ' + de(q2) + ' ensemble']; }
+        else if (t2 === 1) { ph = [lieu[0] + ', il y a ' + T(tot, lieu[3]) + ' ' + lieu[3] + ' : ' + T(a2, lieu[1]) + ' ' + lieu[1] + ' et des ' + lieu[2] + '.']; qu = 'Combien ' + de(lieu[2]) + ' y a-t-il ' + lieu[5] + ' ?'; ch = ['Les ' + lieu[2], 'Les ' + lieu[1], lieu[4]]; }
+        else { ph = [p + ' a ' + T(tot, on) + ' ' + on + '.', PB_Il(P[0]) + ' en donne ' + T(a2, on) + ' à ' + q2 + '.']; qu = 'Combien ' + de(on) + ' lui reste-t-il ?'; ch = [Les + 'qui restent à ' + p, Les + de(p) + ' au début', Les + (o[2] === 'f' ? 'données' : 'donnés') + ' à ' + q2]; }
+        sc = [PAP_pt(a2, rep, N(a2), '?', N(tot)), PAP_pt(a2, rep, N(a2), N(tot), '?'), PAP_pt(a2, rep, N(tot), '?', N(a2))];
+        exs = 'On connaît le tout (' + N(tot) + ') et une partie (' + N(a2) + ') : le point d\'interrogation va sur l\'autre partie.';
+        ex = 'On connaît le tout et une partie : on enlève. ' + N(tot) + ' − ' + N(a2) + ' = ' + N(rep) + '.';
+      } else if (type === 'partage') {
+        var k = R.ent(C.k[0], C.k[1]), m = R.ent(C.part[0], C.part[1]);
+        if (niv === 'CP') while (k * m > 30) m--;
+        var n = k * m, segs = function (l) { var s = []; for (var i = 0; i < k; i++) s.push({ w: 1, t: i && l !== '?' ? '' : l, autre: i % 2 }); return s; };
+        rep = m;
+        if (R.ent(0, 1)) { ph = [p + ' partage ' + T(n, on) + ' ' + on + ' entre ' + T(k, 'amis') + ' amis.', 'Chaque ami en reçoit le même nombre.']; qu = 'Combien ' + de(on) + ' reçoit chaque ami ?'; ch = [Les + 'de chaque ami', 'Le nombre d\'amis', Les + 'à partager']; }
+        else { ph = ['On range ' + T(n, on) + ' ' + on + ' dans ' + T(k, 'boîtes') + ' boîtes.', 'Il y en a autant dans chaque boîte.']; qu = 'Combien ' + de(on) + ' y a-t-il dans chaque boîte ?'; ch = [Les + 'd\'une boîte', 'Le nombre de boîtes', Les + 'à ranger']; }
+        sc = [PB_schema([{ segs: segs('?') }], { w: k, t: N(n) }), PB_schema([{ segs: segs(N(n)) }], { w: k, t: '?' }), PAP_pt(n, Math.max(k, n / 4), N(n), N(k), '?')];
+        exs = 'On partage ' + N(n) + ' en ' + k + ' parts égales : la barre du tout (' + N(n) + ') est coupée en ' + k + ' parts, et on cherche une part.';
+        ex = 'On partage ' + N(n) + ' en ' + k + ' parts égales : ' + (niv === 'CP' ? new Array(k + 1).join(m + ' + ').slice(0, -3) : k + ' × ' + N(m)) + ' = ' + N(n) + ', donc chaque part vaut ' + N(m) + '.';
+      } else if (type === 'inegal') {
+        var s = R.ent(C.s[0], C.s[1]), d = R.ent(C.d[0], Math.min(C.d[1], Math.max(C.d[0], s))), tt = 2 * s + d, gr = R.ent(0, 1), X = gr ? P[1] : P[0];
+        rep = gr ? s + d : s;
+        var tot2 = function (e) { return '<div class="petit">En tout : ' + e + '</div>'; };
+        ph = [p + ' et ' + q2 + ' se partagent ' + T(tt, on) + ' ' + on + '.', q2 + ' en a ' + T(d, on) + ' de plus ' + PB_que(p) + '.']; qu = 'Combien ' + de(on) + ' a ' + X[0] + ' ?';
+        ch = [Les + de(X[0]), Les + de(gr ? p : q2), Les + PB_que(q2) + ' a de plus'];
+        sc = gr ? [PAP_cmp(p, q2, s, d, '', N(d), '?') + tot2(N(tt)), PAP_cmp(p, q2, s, d, '', N(tt), '?') + tot2(N(d)), PAP_pt(tt, Math.max(d, tt / 6), N(tt), N(d), '?')]
+          : [PAP_cmp(p, q2, s, d, '?', N(d), '') + tot2(N(tt)), PAP_cmp(p, q2, s, d, '?', N(tt), '') + tot2(N(d)), PAP_pt(tt, Math.max(d, tt / 6), N(tt), N(d), '?')];
+        exs = q2 + ' a la même part ' + PB_que(p) + ', plus ' + N(d) + ' (en pointillés). Les deux barres ensemble font ' + N(tt) + '.';
+        ex = 'On enlève d\'abord les ' + N(d) + ' de plus : ' + N(tt) + ' − ' + N(d) + ' = ' + N(tt - d) + '. Il reste deux parts égales : la moitié de ' + N(tt - d) + ', c\'est ' + N(s) + '.' + (gr ? ' ' + q2 + ' en a ' + N(d) + ' de plus : ' + N(s) + ' + ' + N(d) + ' = ' + N(rep) + '.' : '');
+      } else {
+        var t3 = R.ent(0, 2), a3 = R.ent(C.comp[0], C.comp[1]), d3 = R.ent(C.d[0], Math.min(C.d[1], Math.round(a3 * 0.7)));
+        if (d3 === a3) d3--;
+        if (t3 === 0) { rep = a3 + d3; ph = [p + ' a ' + T(a3, on) + ' ' + on + '.', q2 + ' en a ' + T(d3, on) + ' de plus.']; qu = 'Combien ' + de(on) + ' a ' + q2 + ' ?'; ch = [Les + de(q2), Les + de(p), Les + de(p) + ' et ' + de(q2) + ' ensemble'];
+          sc = [PAP_cmp(p, q2, a3, d3, N(a3), N(d3), '?'), PAP_cmp(q2, p, a3, d3, '?', N(d3), N(a3)), PAP_cmp(p, q2, a3, d3, N(a3), '?', N(d3))];
+          ex = q2 + ' en a ' + N(d3) + ' de plus : on ajoute. ' + N(a3) + ' + ' + N(d3) + ' = ' + N(rep) + '.'; }
+        else if (t3 === 1) { rep = a3 - d3; ph = [p + ' a ' + T(a3, on) + ' ' + on + '.', q2 + ' en a ' + T(d3, on) + ' de moins.']; qu = 'Combien ' + de(on) + ' a ' + q2 + ' ?'; ch = [Les + de(q2), Les + de(p), Les + de(p) + ' et ' + de(q2) + ' ensemble'];
+          sc = [PAP_cmp(q2, p, rep, d3, '?', N(d3), N(a3)), PAP_cmp(p, q2, rep, d3, N(a3), N(d3), '?'), PAP_cmp(q2, p, rep, d3, '?', N(a3), N(d3))];
+          ex = q2 + ' en a ' + N(d3) + ' de moins : on enlève. ' + N(a3) + ' − ' + N(d3) + ' = ' + N(rep) + '.'; }
+        else { var b3 = a3 + d3; rep = d3; ph = [p + ' a ' + T(a3, on) + ' ' + on + '.', q2 + ' en a ' + T(b3, on) + '.']; qu = 'Combien ' + de(on) + ' ' + q2 + ' a-t-' + PB_il(P[1]) + ' de plus ' + PB_que(p) + ' ?'; ch = [Les + PB_que(q2) + ' a de plus', Les + de(q2), Les + de(p) + ' et ' + de(q2) + ' ensemble'];
+          sc = [PAP_cmp(p, q2, a3, d3, N(a3), '?', N(b3)), PAP_pt(a3, b3, N(a3), N(b3), '?'), PAP_cmp(p, q2, a3, d3, N(a3), N(b3), '?')];
+          ex = 'On cherche l\'écart : ' + N(b3) + ' − ' + N(a3) + ' = ' + N(rep) + '. Vérification : ' + N(a3) + ' + ' + N(rep) + ' = ' + N(b3) + '.'; }
+        exs = 'Dans une comparaison, on dessine une barre par personne : la plus longue est celle qui en a le plus, et les pointillés montrent l\'écart.';
+      }
+      /* donnée inutile, juste avant la question (après les phrases : un « en » renvoie toujours au bon nom) */
+      var u = R.ent(0, 2), aged = R.ent(C.age[0], C.age[1]);
+      inut = u === 0 && ph.join(' ').indexOf(p) >= 0 ? p + ' a ' + T(aged, 'ans', 1) + ' ans.' : u === 1 ? 'La récréation dure ' + T(R.un([10, 15, 20]), 'minutes', 1) + ' minutes.' : 'Il est ' + T(R.ent(8, 11), 'heures', 1) + ' heures.';
+      ph.push(inut);
+      var enonce = ph.join(' ') + ' ' + qu;
+      var cap = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); }, chx = R.mel(ch.map(function (x, i) { return { t: esc(cap(x)), v: i ? 'l' + i : 'ok', dit: cap(x) }; }));
+      var dch = chx.map(function (c) { return c.dit.charAt(0).toLowerCase() + c.dit.slice(1); });
+      return { cle: 'pap' + type + enonce, type: type, enonce: esc(enonce), enonceDit: enonce,
+        etapes: [
+          { e: 'tri', nom: 'Trier', q: 'Touche les nombres qui servent à répondre.', multi: true, cols: tok.length > 3 ? 2 : tok.length,
+            choix: R.mel(tok.map(function (x) { return { t: esc(x.t), v: x.v, expl: x.inutile ? '« ' + esc(x.t) + ' » ne sert pas à répondre à la question.' : undefined }; })),
+            rep: tok.filter(function (x) { return !x.inutile; }).map(function (x) { return x.v; }) },
+          { e: 'cherche', nom: 'Chercher', q: 'Qu\'est-ce qu\'on cherche\u00a0?', dit: 'Qu\'est-ce qu\'on cherche ? ' + dch.slice(0, -1).join(', ') + ', ou ' + dch[dch.length - 1] + ' ?', choix: chx, rep: 'ok', cols: 1, expl: 'Relis la question : « ' + esc(qu) + ' »' },
+          { e: 'schema', nom: 'Schéma', q: 'Quel schéma correspond à l\'histoire\u00a0?', choix: R.mel(sc.map(function (x, i) { return { t: x, v: i ? 's' + i : 'ok', dit: i ? 'un autre schéma' : 'ce schéma' }; })), rep: 'ok', cols: 1, expl: exs }
+        ],
+        nomCalcul: 'Calcul', vis: sc[0], q: esc(qu).replace(/ \?$/, '\u00a0?'), dit: qu, rep: rep, saisie: 'nombre', expl: ex };
+    };
+  }
+  A.push(
+    { id: 'pb-pasapas-cp', niv: 'CP', emoji: '🧩', titre: 'Résoudre pas à pas', desc: 'Trier, chercher, schématiser, calculer', audio: true, n: 6, options: [{ id: 'types', titre: 'Quels problèmes ?', choix: PAP_TYPES.slice(0, 3) }], gen: PAP('CP') },
+    { id: 'pb-pasapas-ce1', niv: 'CE1', emoji: '🧩', titre: 'Résoudre pas à pas', desc: 'Trier, chercher, schématiser, calculer', audio: true, n: 6, options: [{ id: 'types', titre: 'Quels problèmes ?', choix: PAP_TYPES }], gen: PAP('CE1') },
+    { id: 'pb-pasapas-ce2', niv: 'CE2', emoji: '🧩', titre: 'Résoudre pas à pas', desc: 'Trier, chercher, schématiser, calculer', audio: true, n: 6, options: [{ id: 'types', titre: 'Quels problèmes ?', choix: PAP_TYPES }], gen: PAP('CE2') },
+    { id: 'pb-pasapas-cm1', niv: 'CM1', emoji: '🧩', titre: 'Résoudre pas à pas', desc: 'Trier, chercher, schématiser, calculer', audio: true, n: 6, options: [{ id: 'types', titre: 'Quels problèmes ?', choix: PAP_TYPES }], gen: PAP('CM1') },
+    { id: 'pb-pasapas-cm2', niv: 'CM2', emoji: '🧩', titre: 'Résoudre pas à pas', desc: 'Trier, chercher, schématiser, calculer', audio: true, n: 6, options: [{ id: 'types', titre: 'Quels problèmes ?', choix: PAP_TYPES }], gen: PAP('CM2') }
+  );
   window.MATIERE = { id: 'maths', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6E'], ateliers: A };
 })();

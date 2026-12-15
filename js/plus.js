@@ -341,3 +341,16 @@ Object.assign(window.PLUS, {
   'fractions-ajouter-cm1': `<p>Avec le même dénominateur, on ajoute ou on soustrait les <b>numérateurs</b> et on garde le dénominateur : 2/5 + 1/5 = 3/5.</p>
 <p>1 = 8/8, donc 1 − 3/8 = 5/8. Et 7/4 = 4/4 + 3/4 = 1 + 3/4.</p>`
 });
+/* Résoudre pas à pas (15/12/2026) : la démarche d'une enseignante de GS-CP, en quatre étapes */
+(function () {
+  var base = `<p>Pour résoudre un problème, on avance <b>pas à pas</b> :</p>
+<p>1. <b>Trier</b> : on garde seulement les nombres utiles. Un problème peut contenir un nombre qui ne sert à rien (l'âge, l'heure…).<br>
+2. <b>Chercher</b> : on relit la question, c'est elle qui dit ce qu'on cherche.<br>
+3. <b>Schéma</b> : on dessine l'histoire, et on met un point d'interrogation à la place de ce qu'on cherche.<br>
+4. <b>Calcul</b> : le schéma aide à choisir le calcul.</p>`;
+  var cp = `<p>Le <b>tout</b>, c'est l'ensemble ; les <b>parties</b>, ce sont les morceaux. On cherche le tout : on ajoute les parties. On cherche une partie : on enlève l'autre partie au tout. Dans un <b>partage équitable</b>, chacun reçoit le même nombre.</p>`;
+  var ce = `<p>Le <b>tout</b> et ses <b>parties</b> : on ajoute pour trouver le tout, on soustrait pour trouver une partie. <b>Partage équitable</b> : des parts égales. <b>Partage inégal</b> : on enlève d'abord ce que l'un a de plus, puis on partage en deux. <b>Comparaison</b> : une barre par personne, les pointillés montrent l'écart.</p>`;
+  var fin = `<p class="petit">Le point n'est gagné que si toutes les étapes sont réussies du premier coup. À la fin, « Mes étapes » montre l'étape qui coince, et l'adulte voit la réussite par type de problème.</p>`;
+  window.PLUS['pb-pasapas-cp'] = base + cp + fin;
+  ['ce1', 'ce2', 'cm1', 'cm2'].forEach(function (n) { window.PLUS['pb-pasapas-' + n] = base + ce + fin; });
+})();

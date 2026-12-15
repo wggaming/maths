@@ -37,6 +37,10 @@ const textes = await p.evaluate(TOURS => {
       if (window.__moteur.optHasard) window.__moteur.R.o = a.options && i % 2 ? window.__moteur.optHasard(a) : window.__moteur.optDefaut(a);
       let g; try { g = a.gen(window.__moteur.R); } catch (e) { out.push({ id: a.id, champ: 'erreur', t: String(e) }); break; }
       add('q', g.q); add('expl', g.expl); add('dit', g.dit, g.lang ? /^en/.test(g.lang) : undefined); add('vis', g.vis);
+      /* problème pas à pas (15/12/2026) : l'énoncé, puis chaque étape (consigne, choix, explications), affichés ET lus */
+      add('enonce', g.enonce); if (!en && g.enonceDit) add('parole', g.enonceDit, false);
+      (g.etapes || []).forEach(et => { add('q', et.q); add('expl', et.expl); add('dit', et.dit); if (!en) add('parole', et.dit !== undefined ? et.dit : et.q, false);
+        (et.choix || []).forEach(c => { add('choix', typeof c === 'object' ? c.t : c); if (c && c.expl) add('expl', c.expl); if (c && c.dit) add('dit-choix', c.dit); }); });
       let bonne = null;
       (g.choix || []).forEach(c => { const v = typeof c === 'object' ? c.v : c, ok = String(v) === String(g.rep); if (ok) bonne = c; add(ok ? 'choix' : 'leurre', typeof c === 'object' ? c.t : c); if (typeof c === 'object' && c.dit) add(ok ? 'dit-choix' : 'dit-leurre', c.dit); });
       // Ce que la voix dit vraiment (moteur.js) : la consigne, puis « La bonne réponse : … » après une erreur.
