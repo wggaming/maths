@@ -29,3 +29,8 @@ Fautes de français : `node test/accords.mjs` (génère 400 questions par atelie
 ## Pages « notion » (nouveaux programmes CP et CM1)
 
 Une page par nouveau jeu (ex. `probabilites-cm1.html`, `conducteurs-isolants-cm1.html`) : règle, exemples tirés du vrai jeu, FAQ, bouton « Jouer » vers `./?jeu=<id>#<classe>` (moteur.js ouvre la bonne classe et met le jeu en avant, mesure `lien-jeu-<id>`). Générées par `romulus/seo/pages-notions.py` (fichiers du projet), qui ajoute aussi le bloc « une fiche par notion » dans les pages de classe et les URL du sitemap. À relancer APRÈS `pages-classes.py`.
+
+## Résoudre pas à pas (15/12/2026)
+
+Démarche proposée par une enseignante de GS-CP (typologie de Vergnaud) : jeux `pb-pasapas-cp` … `pb-pasapas-cm2` (fin de `js/maths.js`, fonction `PAP`). L'élève trie les nombres utiles (une donnée inutile à chaque fois), dit ce qu'on cherche, choisit le schéma, puis calcule ; l'énoncé est lu à voix haute. Types réglables : chercher le tout, une partie, partage équitable (CP) ; partage inégal et comparaison en plus dès le CE1 (programme : pas de comparaison au CP).
+Le moteur gère les questions à étapes (`etapes` dans `js/moteur.js`, commun aux 4 dépôts) et la mesure par enfant (`etapes` dans les données du profil) : écran de fin « Mes étapes », tableau par type pour l'adulte, bouton « Retravailler » sur le type le moins réussi.
