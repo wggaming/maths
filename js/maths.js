@@ -1579,5 +1579,40 @@
     { id: 'pb-pasapas-cm1', niv: 'CM1', emoji: '🧩', titre: 'Résoudre pas à pas', desc: 'Trier, chercher, schématiser, calculer', audio: true, n: 6, options: [{ id: 'types', titre: 'Quels problèmes ?', choix: PAP_TYPES }], gen: PAP('CM1') },
     { id: 'pb-pasapas-cm2', niv: 'CM2', emoji: '🧩', titre: 'Résoudre pas à pas', desc: 'Trier, chercher, schématiser, calculer', audio: true, n: 6, options: [{ id: 'types', titre: 'Quels problèmes ?', choix: PAP_TYPES }], gen: PAP('CM2') }
   );
+  /* 22/12 : programme du CE2 (additionner des fractions, calcul mental). */
+  A.push(
+    { id: 'fractions-ajouter-ce2', niv: 'CE2', emoji: '➕', titre: 'Ajouter des fractions', desc: '1/4 + 2/4 = 3/4', audio: true,
+      gen: function (R) { var d, a, b, da, op = R.ent(0, 1) ? '+' : '−';
+        if (R.ent(0, 2)) { d = R.un([3, 4, 5, 6, 8, 10]); da = d; a = R.ent(1, d - 1); b = R.ent(1, d - 1); }
+        else { var c = R.un([[2, 4], [2, 6], [2, 8], [2, 10], [3, 6], [4, 8], [5, 10], [3, 12], [4, 12]]); da = c[0]; d = c[1]; a = R.ent(1, da - 1); b = R.ent(1, d - 1); }
+        var na = a * d / da; if (op === '+') { if (na + b > d) b = d - na; } else if (na - b < 1) { b = R.ent(1, na - 1 || 1); if (na - b < 1) op = '+'; }
+        var n = op === '+' ? na + b : na - b, bon = n + '/' + d;
+        var faux = [(n + 1) + '/' + d, (n - 1) + '/' + d, (op === '+' ? a + b : Math.abs(a - b)) + '/' + (da + d), n + '/' + (2 * d), (n + 2) + '/' + d].filter(function (x) { var p = x.split('/'); return +p[0] > 0 && p[0] * d !== n * p[1]; });
+        var l = R.qcm(bon, faux, 4);
+        return { cle: 'fa' + da + '-' + d + '-' + a + op + b, vis: '<span class="ph">' + fr(a, da) + ' ' + op + ' ' + fr(b, d) + ' = ?</span>', q: 'Calcule.', dit: 'Calcule : ' + ditFr(a, da) + (op === '+' ? ' plus ' : ' moins ') + ditFr(b, d) + '.', rep: bon,
+          choix: l.map(function (x) { var p = x.split('/'); return { t: fr(p[0], p[1]), v: x, dit: ditFr(p[0], p[1]) }; }), cols: 2,
+          expl: (da !== d ? fr(a, da) + ' = ' + fr(na, d) + '. ' : '') + 'Quand le nombre du bas est le même, on calcule seulement les nombres du haut : ' + fr(na, d) + ' ' + op + ' ' + fr(b, d) + ' = ' + fr(n, d) + '.' }; } },
+    { id: 'calcul-malin-ce2', niv: 'CE2', emoji: '🧠', titre: 'Calcul malin', desc: '+ 38, c\'est + 40 puis − 2',
+      gen: function (R) { var k = R.ent(0, 2), a, b, r, q, e;
+        if (k === 0) { a = R.ent(12, 89) * R.un([1, 1, 10]); b = R.un([19, 29, 38, 39, 48, 49]); var h = Math.ceil(b / 10) * 10, plus = R.ent(0, 1) || a <= h; r = plus ? a + b : a - b; q = a + (plus ? ' + ' : ' − ') + b; e = (plus ? 'On ajoute ' : 'On enlève ') + h + ', puis on ' + (plus ? 'enlève ' : 'rajoute ') + (h - b) + ' : ' + q + ' = ' + r + '.'; }
+        else if (k === 1) { a = R.ent(12, 45); b = R.un([4, 8]); r = a * b; q = a + ' × ' + b; e = b === 4 ? 'Fois 4, c\'est le double du double : ' + a + ' → ' + 2 * a + ' → ' + r + '.' : 'Fois 8, c\'est doubler trois fois : ' + a + ' → ' + 2 * a + ' → ' + 4 * a + ' → ' + r + '.'; }
+        else { a = R.ent(3, 9); b = R.un([20, 30, 40, 50, 60]); r = a * b; q = a + ' × ' + b; e = a + ' × ' + b / 10 + ' = ' + a * b / 10 + ', puis fois 10 : ' + r + '.'; }
+        var l = R.qcm(String(r), [r + 10, r - 10, r + 2, r - 2, r + 4].filter(function (x) { return x > 0; }).map(String), 4);
+        return { cle: 'cm' + q, vis: '<span class="ph">' + q + ' = ?</span>', q: 'Calcule de tête.', rep: String(r), choix: l.map(function (x) { return { t: x, v: x }; }), cols: 2, expl: e }; } }
+  );
+  /* 22/12 : programme du CM2 (diviser un décimal par un entier à un chiffre, suites et motifs). */
+  A.push(
+    { id: 'diviser-decimal-cm2', niv: 'CM2', emoji: '➗', titre: 'Diviser un décimal', desc: '7,5 ÷ 3 = 2,5',
+      gen: function (R) { var d = R.ent(2, 9), q = R.ent(11, 99); if (q % 10 === 0) q++; var v = function (n) { return (n / 10).toFixed(1).replace('.', ',').replace(/,0$/, ''); };
+        var D = v(q * d), bon = v(q), l = R.qcm(bon, [v(q + 1), v(q - 1), v(q + 10), v(q * 10), v(q + 2)], 4);
+        return { cle: 'dv' + q + '-' + d, vis: '<span class="ph">' + D + ' ÷ ' + d + ' = ?</span>', q: 'Calcule.', rep: bon, choix: l.map(function (x) { return { t: x, v: x }; }), cols: 2, expl: 'On vérifie en multipliant : ' + bon + ' × ' + d + ' = ' + D + '.' }; } },
+    { id: 'suites-cm2', niv: 'CM2', emoji: '🔁', titre: 'Continuer la suite', desc: 'Trouver la règle',
+      gen: function (R) { var k = R.ent(0, 2), s = [], a = R.ent(2, 20), p = R.ent(3, 12), i, regle;
+        if (k === 0) { for (i = 0; i < 5; i++) s.push(a + i * p); regle = 'on ajoute ' + p + ' à chaque fois'; }
+        else if (k === 1) { a = R.ent(2, 9); p = R.un([2, 3]); for (i = 0; i < 5; i++) s.push(a * Math.pow(p, i)); regle = 'on multiplie par ' + p + ' à chaque fois'; }
+        else { p = R.ent(1, 4); s = [a]; for (i = 1; i < 5; i++) s.push(s[i - 1] + p * i); regle = 'on ajoute ' + [1, 2, 3, 4].map(function (n) { return p * n; }).join(', puis ') + ' : l\'écart grandit de ' + p; }
+        var bon = s[4], ec = s[3] - s[2], l = R.qcm(String(bon), [bon + 1, bon - 1, s[3] + ec, bon + p, bon + 10, bon - 2].filter(function (x) { return x !== bon && x > 0; }).map(String), 4);
+        return { cle: 'su' + k + '-' + a + '-' + p, vis: '<span class="ph">' + s.slice(0, 4).join(' · ') + ' · ?</span>', q: 'Quel nombre vient ensuite ?', rep: String(bon), choix: l.map(function (x) { return { t: x, v: x }; }), cols: 2, expl: 'La règle : ' + regle + '. Après ' + s[3] + ' vient ' + bon + '.' }; } }
+  );
   window.MATIERE = { id: 'maths', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6E'], ateliers: A };
 })();

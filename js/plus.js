@@ -213,6 +213,10 @@ Object.assign(window.PLUS, {
 <p>On vérifie un angle droit avec le coin de l'<b>équerre</b>. Le carré est un rectangle particulier, avec ses 4 côtés égaux.</p>`,
   'tableau-ce1': `<p>Pour lire un <b>tableau</b>, on cherche d'abord la bonne <b>colonne</b> (ou la bonne ligne), puis on lit le nombre dans la case.</p>
 <p>Le titre sous le tableau dit de quoi on parle : livres, élèves, points…</p>`,
+  'fractions-ajouter-ce2': `<p>Pour ajouter des fractions qui ont le même nombre du bas, on ajoute seulement les nombres du haut : 1/4 + 2/4 = 3/4.</p>`,
+  'calcul-malin-ce2': `<p>Pour calculer de tête, on passe par un nombre rond : ajouter 38, c'est ajouter 40 puis enlever 2. Multiplier par 4, c'est doubler deux fois.</p>`,
+  'diviser-decimal-cm2': `<p>Pour diviser un décimal par un nombre entier, on peut compter en dixièmes : 7,5 ÷ 3, c'est 75 dixièmes ÷ 3 = 25 dixièmes, soit 2,5.</p>`,
+  'suites-cm2': `<p>Pour continuer une suite, on cherche comment on passe d'un nombre au suivant : on ajoute, on multiplie, ou l'écart grandit.</p>`,
   'fractions-regle': `<p>Sur une règle, l'<b>unité</b> va de 0 à 1. Si on la partage en 4 parts égales, chaque petit trait avance d'<b>un quart</b>.</p>
 <p>La flèche à 3 traits du 0 montre <b>3/4</b> (trois quarts). Au trait 4, on arrive à 4/4 = 1. Après 1, on continue : 5/4, 6/4…</p>
 <p>Le nombre du bas (dénominateur) dit en combien de parts on coupe l'unité ; celui du haut (numérateur) combien on en prend.</p>`,
