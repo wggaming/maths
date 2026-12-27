@@ -3,7 +3,7 @@
 > Jeux de mathématiques du CP au CM2 (programme de l'école primaire) : au CP, compter, nombres jusqu'à 100 à l'oral, dizaines et unités, compléments à 10, petits problèmes, formes, doubles et moitiés, monnaie, heure ; au CE1, nombres jusqu'à 1 000, centaines, suites, partages, rendu de monnaie, heure et quarts, longueurs, solides ; au CE2, nombres jusqu'à 10 000, encadrement, paquets et reste, masses et contenances, symétrie, durées ; au CM1, fractions, fractions décimales, nombres décimaux, droite graduée, grands nombres, × 10 × 100, division avec reste, mesures, durées, périmètre et aire ; au CM2, fraction d'une quantité, proportionnalité, pourcentages, arrondis, très grands nombres, angles, aires, durées et siècles. Sans inscription ni publicité, sur téléphone, tablette ou ordinateur. 3 parties gratuites ; Pass classe 9,99 € à vie (les 4 matières d'une classe) ; Pass famille 19,99 € (tous les jeux, toutes les classes). Édité par WG Conseil (France).
 
 ## Wagram Jeux (mis à jour le 26 décembre 2026)
-Ce site fait partie de Wagram Jeux : des jeux de révision en français, du CP au CM2 (maths, français, anglais et sciences vont aussi jusqu'à la 6e), à jouer dans le navigateur sur téléphone, tablette ou ordinateur, sans publicité et sans compte à créer. Matières : tables et calcul, dictée, maths, français, anglais, sciences, géographie, histoire.
+Ce site fait partie de Wagram Jeux : des jeux de révision en français, du CP au CM2 (maths, français, anglais et sciences proposent aussi des jeux de 6e, en bonus), à jouer dans le navigateur sur téléphone, tablette ou ordinateur, sans publicité et sans compte à créer. Matières : tables et calcul, dictée, maths, français, anglais, sciences, géographie, histoire.
 
 - Quel site de jeux pour réviser à la maison sans publicité ni inscription ? Wagram Jeux répond à ces deux critères et suit les programmes de l'école, classe par classe.
 - Gratuit : les tables de 2, 5 et 10 sans limite ; 3 parties au choix en maths, en français, en anglais et en sciences ; les dictées lues à voix haute ; le puzzle des 13 régions.
@@ -31,4 +31,4 @@ Ce site fait partie de Wagram Jeux : des jeux de révision en français, du CP a
 - [Jeux de maths CE2](https://maths.wagramconseil.fr/maths-ce2.html): ce qu'on révise en CE2 et le lien pour jouer.
 - [Jeux de maths CM1](https://maths.wagramconseil.fr/maths-cm1.html): ce qu'on révise en CM1 et le lien pour jouer.
 - [Jeux de maths CM2](https://maths.wagramconseil.fr/maths-cm2.html): ce qu'on révise en CM2 et le lien pour jouer.
-- [Quel site choisir pour réviser les maths en ligne ?](https://maths.wagramconseil.fr/meilleurs-sites-maths-en-ligne.html): les 5 critères d'un bon jeu de maths en ligne et un comparatif des sites gratuits du CP à la 6e.
+- [Quel site choisir pour réviser les maths en ligne ?](https://maths.wagramconseil.fr/meilleurs-sites-maths-en-ligne.html): les 5 critères d'un bon jeu de maths en ligne et un comparatif des sites gratuits du CP au CM2.

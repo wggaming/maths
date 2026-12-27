@@ -1614,5 +1614,14 @@
         var bon = s[4], ec = s[3] - s[2], l = R.qcm(String(bon), [bon + 1, bon - 1, s[3] + ec, bon + p, bon + 10, bon - 2].filter(function (x) { return x !== bon && x > 0; }).map(String), 4);
         return { cle: 'su' + k + '-' + a + '-' + p, vis: '<span class="ph">' + s.slice(0, 4).join(' · ') + ' · ?</span>', q: 'Quel nombre vient ensuite ?', rep: String(bon), choix: l.map(function (x) { return { t: x, v: x }; }), cols: 2, expl: 'La règle : ' + regle + '. Après ' + s[3] + ' vient ' + bon + '.' }; } }
   );
-  window.MATIERE = { id: 'maths', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6E'], ateliers: A };
+  /* question d'exemple de l'accueil, à la première visite (moteur.js) : une par classe, avec l'explication qui aide à comprendre */
+  var EXEMPLES = {
+    CP: { q: 'Léo a 8 billes. Il en perd 3. Combien de billes lui reste-t-il ?', choix: ['11', '5', '4', '6'], rep: '5', expl: 'Il en perd : il en a donc moins qu\'avant. On enlève : 8 − 3 = 5.' },
+    CE1: { q: 'Mia a 12 images. Tom en a 5 de plus que Mia. Combien d\'images a Tom ?', choix: ['7', '15', '17', '5'], rep: '17', expl: 'Tom en a plus que Mia. On ajoute : 12 + 5 = 17.' },
+    CE2: { q: '24 élèves forment des équipes de 6. Combien d\'équipes en tout ?', choix: ['18', '4', '30', '6'], rep: '4', expl: 'On cherche combien de fois il y a 6 dans 24. 4 × 6 = 24, donc 4 équipes.' },
+    CM1: { q: 'Quel est le plus grand de ces nombres ?', choix: ['3,45', '3,09', '3,7', '3,5'], rep: '3,7', dit: 'Quel est le plus grand de ces nombres ? 3,45 ; 3,09 ; 3,7 ; ou 3,5 ?', expl: 'On compare d\'abord les dixièmes : 7 est le plus grand. Avoir plus de chiffres après la virgule ne rend pas un nombre plus grand.' },
+    CM2: { q: 'Un jeu coûte 40 €. Son prix baisse de 25 %. Combien coûte-t-il maintenant ?', choix: ['15 €', '10 €', '30 €', '35 €'], rep: '30 €', expl: '25 %, c\'est un quart : 40 ÷ 4 = 10. Le prix baisse de 10 €, le jeu coûte donc 30 €.' },
+    '6E': { q: '3 cahiers coûtent 4,50 €. Combien coûtent 5 cahiers ?', choix: ['6,50 €', '7,50 €', '9 €', '22,50 €'], rep: '7,50 €', expl: 'Un cahier coûte 4,50 ÷ 3 = 1,50 €. Cinq cahiers coûtent 5 × 1,50 = 7,50 €.' }
+  };
+  window.MATIERE = { id: 'maths', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6E'], ateliers: A, exemples: EXEMPLES };
 })();
